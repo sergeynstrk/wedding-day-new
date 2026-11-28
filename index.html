@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129u">
+  <link rel="stylesheet" href="editorial.css?v=20261129v">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -5098,14 +5098,32 @@
         lastNavWidth = window.innerWidth;
       }
 
-      function updateNavState() {
+      let hideTimer = null;
+      let isInteracting = false;
+
+      function scheduleHide() {
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!isInteracting) {
+            wasVisible = false;
+            nav.classList.remove('is-visible');
+            nav.inert = true;
+          }
+        }, 1800);
+      }
+
+      function updateNavState(fromScroll) {
         navRaf = null;
         const sy = window.scrollY || window.pageYOffset || 0;
-        const show = sy > 260;
+        const canShow = sy > 260;
+        const show = canShow && (fromScroll || isInteracting);
         const becameVisible = !wasVisible && show;
         wasVisible = show;
         nav.classList.toggle('is-visible', show);
         nav.inert = !show;
+
+        if (show) scheduleHide();
+        else if (hideTimer) clearTimeout(hideTimer);
 
         if (!sectionDocTops.length) cacheSectionTops();
         const marker = sy + window.innerHeight * 0.35;
@@ -5116,13 +5134,18 @@
         setActive(current, becameVisible);
       }
 
-      function queueNav() {
-        if (navRaf === null) navRaf = window.requestAnimationFrame(updateNavState);
+      function queueNav(fromScroll = false) {
+        if (navRaf === null) navRaf = window.requestAnimationFrame(() => updateNavState(fromScroll));
       }
 
+      nav.addEventListener('pointerenter', () => { isInteracting = true; if (hideTimer) clearTimeout(hideTimer); });
+      nav.addEventListener('pointerleave', () => { isInteracting = false; if (wasVisible) scheduleHide(); });
+      nav.addEventListener('touchstart', () => { isInteracting = true; if (hideTimer) clearTimeout(hideTimer); }, { passive: true });
+      nav.addEventListener('touchend', () => { isInteracting = false; if (wasVisible) scheduleHide(); }, { passive: true });
+
       cacheSectionTops();
-      updateNavState();
-      window.addEventListener('scroll', queueNav, { passive: true });
+      updateNavState(false);
+      window.addEventListener('scroll', () => queueNav(true), { passive: true });
       window.addEventListener('resize', () => {
         if (Math.abs(window.innerWidth - lastNavWidth) > 2) {
           cacheSectionTops();

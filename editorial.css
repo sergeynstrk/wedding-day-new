@@ -6973,8 +6973,10 @@ p,
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 4px !important;
-    padding: 4px 6px !important;
-    border-radius: 0 !important;
+    padding: 5px 8px !important;
+    background-color: #f6f1e8 !important;
+    background-image: var(--cut-paper-grain) !important;
+    clip-path: var(--scissor-a) !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
