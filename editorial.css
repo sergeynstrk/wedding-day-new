@@ -6845,18 +6845,16 @@ p,
   .timing-section .sm-timing__item {
     width: 100% !important;
     min-height: 0 !important;
-    padding: 0 0 18px 0 !important;
+    padding: 0 !important;
     border: 0 !important;
-    border-bottom: 1px dashed rgba(241, 236, 228, 0.28) !important;
     background: transparent !important;
     border-radius: 0 !important;
     align-items: flex-start !important;
     text-align: left !important;
   }
 
-  .timing-section .sm-timing__item:last-child {
-    border-bottom: 0 !important;
-    padding-bottom: 0 !important;
+  .ll-timeline {
+    gap: 28px !important;
   }
 
   .timing-section .sm-timing__item .item-top-row {
@@ -6996,5 +6994,131 @@ p,
 @media (max-width: 365px) {
   .story-photos-grid {
     margin-inline: -12px !important;
+  }
+}
+
+/* ========================================================
+   МИНИМАЛИСТИЧНАЯ ПОЛИРОВКА МОБИЛЬНОЙ ВЕРСИИ:
+   - Просторный журнальный ритм (72px между секциями, единые отступы)
+   - Точки-маркеры под фото «Нашей истории» (1:1 в стиле карусели дресс-кода)
+   - Мягкий тактильный :active-отклик кнопок на тач-экранах
+   ======================================================== */
+.story-photos-markers {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  /* Просторный журнальный вертикальный ритм */
+  .hero-section {
+    margin-bottom: 64px !important;
+  }
+
+  .story-section,
+  .venue-card-frame,
+  .timing-section,
+  .dresscode-section,
+  .details-faq-section,
+  .rsvp-section,
+  .guest-chat-section {
+    margin-block: 72px !important;
+  }
+
+  .countdown-section {
+    margin: 72px auto 48px !important;
+  }
+
+  .story-header,
+  .timing-header-box,
+  .details-faq-header,
+  .rsvp-section > div:first-child {
+    margin-bottom: 24px !important;
+  }
+
+  .venue-locations-stack {
+    gap: 56px !important;
+  }
+
+  .story-ticket-text,
+  .venue-location-desc,
+  .faq-scrap-text,
+  .guest-chat-text,
+  .manor-stickers-grid .manor-sticker-inner {
+    line-height: 1.62 !important;
+  }
+
+  /* Точки-маркеры под фото «Нашей истории» */
+  .story-photos-markers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 10px;
+  }
+
+  .story-photos-dot {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    padding: 9px 5px;
+    border: 0;
+    border-radius: 0;
+    background-color: rgba(241, 236, 228, 0.4);
+    background-clip: content-box;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .story-photos-dot[aria-current="true"] {
+    width: 38px;
+    background-color: #f1ece4;
+  }
+
+  .story-photos-dot:focus-visible {
+    outline: 2px solid #c9e0ec;
+    outline-offset: 1px;
+  }
+
+  /* Мягкий тактильный отклик нажатия (:active) на тач-элементах */
+  .btn-paper-scrap,
+  .venue-copy-btn,
+  .choice-box,
+  .chip-box,
+  .dress-tab-btn,
+  .dress-swatches-large .swatch-card,
+  .floating-nav-link,
+  .btn-submit-collage,
+  .reopen-envelope-btn,
+  .story-video-toggle {
+    transition: transform 0.12s ease-out, opacity 0.12s ease-out, background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .btn-paper-scrap:active,
+  .venue-copy-btn:active,
+  .choice-btn:active .choice-box,
+  .chip-btn:active .chip-box,
+  .dress-tab-btn:active,
+  .dress-swatches-large .swatch-card:active,
+  .floating-nav-link:active,
+  .btn-submit-collage:active,
+  .reopen-envelope-btn:active,
+  .story-video-toggle:active {
+    transform: scale(0.97) !important;
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 780px) and (prefers-reduced-motion: reduce) {
+  .btn-paper-scrap:active,
+  .venue-copy-btn:active,
+  .choice-btn:active .choice-box,
+  .chip-btn:active .chip-box,
+  .dress-tab-btn:active,
+  .dress-swatches-large .swatch-card:active,
+  .floating-nav-link:active,
+  .btn-submit-collage:active,
+  .reopen-envelope-btn:active,
+  .story-video-toggle:active {
+    transform: none !important;
   }
 }

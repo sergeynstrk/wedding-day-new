@@ -1587,6 +1587,7 @@
           <figcaption class="photo-slot-caption">Наше фото · 04 ♡</figcaption>
         </figure>
       </div>
+      <nav class="story-photos-markers" id="storyPhotosMarkers" aria-label="Выбрать фотографию пары"></nav>
     </section>
 
     <!-- ==========================================
@@ -5184,18 +5185,81 @@
       syncLabel();
     }
 
+    function initStoryPhotosMarkers() {
+      const track = document.querySelector('.story-photos-grid');
+      const markersNav = document.getElementById('storyPhotosMarkers');
+      if (!track || !markersNav) return;
+
+      const slides = Array.from(track.querySelectorAll('.photo-slot-card'));
+      if (slides.length < 2) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      markersNav.innerHTML = '';
+      const dots = slides.map((slide, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'story-photos-dot';
+        btn.setAttribute('aria-label', `Фото ${idx + 1} из ${slides.length}`);
+        if (idx === 0) btn.setAttribute('aria-current', 'true');
+        btn.addEventListener('click', () => {
+          const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+          track.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: reducedMotion.matches ? 'auto' : 'smooth'
+          });
+          setActive(idx);
+        });
+        markersNav.appendChild(btn);
+        return btn;
+      });
+
+      let activeIdx = 0;
+      let raf = null;
+
+      function setActive(idx) {
+        if (idx === activeIdx) return;
+        activeIdx = idx;
+        dots.forEach((dot, i) => {
+          if (i === idx) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+
+      function syncFromScroll() {
+        raf = null;
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < slides.length; i += 1) {
+          const sCenter = slides[i].offsetLeft + slides[i].offsetWidth / 2;
+          const dist = Math.abs(sCenter - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        setActive(bestIdx);
+      }
+
+      track.addEventListener('scroll', () => {
+        if (raf === null) raf = requestAnimationFrame(syncFromScroll);
+      }, { passive: true });
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         initCopyButtons();
         initDresscodePaletteSync();
         initFloatingNav();
         initStoryVideoControls();
+        initStoryPhotosMarkers();
       });
     } else {
       initCopyButtons();
       initDresscodePaletteSync();
       initFloatingNav();
       initStoryVideoControls();
+      initStoryPhotosMarkers();
     }
   </script>
   <!-- Вспомогательные библиотеки для 3D-анимации конверта и салюта конфетти -->
