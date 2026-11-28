@@ -5743,19 +5743,28 @@ dialog.dress-lightbox::backdrop {
 
 @media (max-width: 780px) {
   .venue-route-car {
-    width: 64px;
-    height: 105px;
+    width: 48px;
+    height: 78px;
     filter: none !important;
+    contain: layout style;
   }
 
   .venue-route-car svg {
-    width: 64px;
-    height: 105px;
+    width: 48px;
+    height: 78px;
+  }
+
+  /* На мобильном не перерисовываем гигантский 2600px SVG через stroke-dashoffset каждый кадр:
+     оставляем чёткую статичную пунктирную дорогу, а двигаются только два маленьких GPU-слоя (машинка и пара) -> чистые 60fps */
+  .venue-route-track,
+  .couple-connector-track {
+    stroke: rgba(241, 236, 228, 0.48);
+    stroke-width: 2.6;
   }
 
   .venue-route-progress,
   .couple-connector-progress {
-    filter: none !important;
+    display: none !important;
   }
 }
 
@@ -5870,21 +5879,23 @@ dialog.dress-lightbox::backdrop {
 
 @media (max-width: 780px) {
   .wedding-couple-walker {
-    width: 54px;
-    height: 60px;
+    width: 48px;
+    height: 54px;
     filter: none !important;
+    contain: layout style;
   }
 
   .wedding-couple-walker svg {
-    width: 54px;
-    height: 60px;
+    width: 48px;
+    height: 54px;
   }
 
-  /* Единая левая 60px-полоса для пары на мобильном: от заголовка «Тайминг» до 6-го этапа без наезда на текст */
+  /* Единая вертикальная 60px-полоса слева от Братцево через «Тайминг» до 6-го этапа:
+     ничего не накладывается на машинку, пару или текст */
   .timing-header-box {
-    padding-left: 58px !important;
+    padding-left: 64px !important;
     text-align: left !important;
-    margin-bottom: 18px !important;
+    margin-bottom: 20px !important;
   }
 
   .timing-header-box > div:nth-child(2) {
@@ -5897,28 +5908,42 @@ dialog.dress-lightbox::backdrop {
   }
 
   .ll-timeline {
-    grid-template-columns: 60px minmax(0, 1fr) !important;
-    column-gap: 10px !important;
-    row-gap: 26px !important;
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+    column-gap: 6px !important;
+    row-gap: 28px !important;
   }
 
   .ob-timeline-line {
-    width: 28px !important;
+    width: 24px !important;
     justify-self: center !important;
   }
 
+  /* Иконка этапа аккуратно сидит в правом верхнем углу рядом с номером и временем, а текст ниже занимает всю ширину без наложений */
   .timing-section .sm-timing__item {
-    padding-right: 80px !important;
+    padding-right: 0 !important;
+  }
+
+  .timing-section .sm-timing__item .item-top-row {
+    padding-right: 72px;
+    min-height: 54px;
+    align-items: center;
   }
 
   .timing-section .sm-timing__item .timing-icon-cutout {
-    width: 74px !important;
-    height: 64px !important;
+    top: -4px !important;
+    right: 0 !important;
+    width: 64px !important;
+    height: 54px !important;
   }
 
   .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
-    width: 86px !important;
-    height: 54px !important;
+    width: 72px !important;
+    height: 46px !important;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box .clip-body {
+    max-width: 100%;
+    white-space: normal;
   }
 
   /* Мобильная оптимизация рендеринга:
@@ -5978,25 +6003,44 @@ dialog.dress-lightbox::backdrop {
 
 @media (max-width: 780px) {
   .venue-locations-stack {
-    gap: 92px;
+    gap: 58px;
   }
 
   .venue-location-secondary {
-    padding-bottom: 10px;
+    padding-bottom: 8px;
   }
 
-  /* Свободная правая полоса для дороги машинки вдоль Братцево + просторная площадка парковки и выхода пары снизу */
+  /* Единая свободная 64px-полоса слева для проезда и парковки машинки вдоль Усадьбы Братцево (0 наложений!) */
   .venue-location-main {
-    padding-right: 26px;
-    padding-bottom: 138px;
+    padding-left: 64px;
+    padding-right: 0;
+    padding-bottom: 24px;
+    text-align: left;
+  }
+
+  .venue-location-main .venue-heading,
+  .venue-location-main .venue-location-kicker,
+  .venue-location-main .venue-location-desc {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .venue-location-main .venue-address-bar,
+  .venue-location-main .venue-location-actions {
+    justify-content: flex-start;
+  }
+
+  .venue-location-main .venue-photo-wrapper.venue-illustration {
+    margin: 14px 0 !important;
+    max-width: 100%;
   }
 
   .venue-kicker-badge {
-    font-size: 15px !important;
-    padding: 6px 14px !important;
+    font-size: 14.5px !important;
+    padding: 6px 13px !important;
   }
 
   .venue-location-desc {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
   }
 }

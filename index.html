@@ -3560,31 +3560,30 @@
           pathLength = trackPath.getTotalLength();
           exitStartFrac = pathLength > 0 ? clamp01(preExitLen / pathLength) : 0.8;
         } else {
-          // Мобильный маршрут: от Муравьёвых плавно уходим в свободную правую полосу вдоль Братцево
-          // и заезжаем в центр площадки под Братцево строго курсом вниз (90°) для разворота передом и выхода пары
-          const yStart = (fRect.bottom - sRect.top) + 22;
-          const xStart = W * 0.16;
-          const xRight = W - 8;
-          const yTurn1 = Math.max(yStart + 62, (secRect.top - sRect.top) + 14);
-          const yTurn2 = Math.max(yTurn1 + 80, (secRect.bottom - sRect.top) - 116);
-          const xPark = W * 0.50;
-          const yPark = Math.max(yTurn2 + 64, (secRect.bottom - sRect.top) - 42);
+          // Единая свободная 60px-полоса слева вдоль Братцево:
+          // сверхгладкий плавный заезд от Муравьёвых (R > 200px) -> мягкая дуга вдоль Братцево (R > 500px) -> парковка строго вниз (90°)
+          const xLane = 29;
+          const xStart = xLane + 40;
+          const yStart = (fRect.bottom - sRect.top) + 10;
+          const yEnter = Math.max(yStart + 128, (secRect.top - sRect.top) + 64);
+          const yPark = Math.max(yEnter + 180, (secRect.bottom - sRect.top) - 34);
+          const yMid = (yEnter + yPark) * 0.5;
           carStartLocal = [xStart, yStart];
-          carEndLocal = [xPark, yPark];
+          carEndLocal = [xLane, yPark];
 
           const preParkD = [
             `M ${xStart.toFixed(1)} ${yStart.toFixed(1)}`,
-            `C ${(xStart + (xRight - xStart) * 0.62).toFixed(1)} ${yStart.toFixed(1)}, ${xRight.toFixed(1)} ${(yStart + (yTurn1 - yStart) * 0.18).toFixed(1)}, ${xRight.toFixed(1)} ${yTurn1.toFixed(1)}`,
-            `L ${xRight.toFixed(1)} ${yTurn2.toFixed(1)}`
+            `C ${xStart.toFixed(1)} ${(yStart + (yEnter - yStart) * 0.48).toFixed(1)}, ${xLane.toFixed(1)} ${(yStart + (yEnter - yStart) * 0.52).toFixed(1)}, ${xLane.toFixed(1)} ${yEnter.toFixed(1)}`,
+            `C ${(xLane - 6).toFixed(1)} ${(yEnter + (yMid - yEnter) * 0.5).toFixed(1)}, ${(xLane + 6).toFixed(1)} ${(yEnter + (yMid - yEnter) * 0.5).toFixed(1)}, ${xLane.toFixed(1)} ${yMid.toFixed(1)}`
           ].join(" ");
           trackPath.setAttribute("d", preParkD);
           const preParkLen = trackPath.getTotalLength();
 
-          const parkSeg = `C ${xRight.toFixed(1)} ${(yTurn2 + (yPark - yTurn2) * 0.56).toFixed(1)}, ${xPark.toFixed(1)} ${(yTurn2 + (yPark - yTurn2) * 0.34).toFixed(1)}, ${xPark.toFixed(1)} ${yPark.toFixed(1)}`;
+          const parkSeg = `C ${(xLane - 4).toFixed(1)} ${(yMid + (yPark - yMid) * 0.5).toFixed(1)}, ${xLane.toFixed(1)} ${(yPark - (yPark - yMid) * 0.35).toFixed(1)}, ${xLane.toFixed(1)} ${yPark.toFixed(1)}`;
           d = `${preParkD} ${parkSeg}`;
           trackPath.setAttribute("d", d);
           pathLength = trackPath.getTotalLength();
-          exitStartFrac = pathLength > 0 ? clamp01(preParkLen / pathLength) : 0.78;
+          exitStartFrac = pathLength > 0 ? clamp01(preParkLen / pathLength) : 0.72;
         }
 
         progressPath.setAttribute("d", d);
@@ -3688,18 +3687,17 @@
               }
               connD = segs.join(" ");
             } else {
-              // На мобильном соединяем машинку и пару точно так же, как на ПК:
-              // от бампера припаркованной машинки (по центру под Братцево) плавно уходим в левую 60px-полосу
-              // мимо заголовка «Тайминг» и бесшовно вливаемся во все 7 волн тайминга!
+              // На мобильном пара выходит прямо перед капотом в той же левой 60px-полосе
+              // и бесшовно с огромным радиусом кривизны (R > 350px) переходит в волны тайминга!
               const p0x = (sRect.left - cRect.left) + carEndLocal[0];
-              const p0y = (sRect.top - cRect.top) + carEndLocal[1] + 24;
+              const p0y = (sRect.top - cRect.top) + carEndLocal[1] + 22;
               const tlStartX = tlX(41.19);
               const tlStartY = tlY(4.43);
-              const dyMob = Math.max(60, tlStartY - p0y);
+              const dyMob = Math.max(80, tlStartY - p0y);
 
               const mobBypass = [
                 `M ${p0x.toFixed(1)} ${p0y.toFixed(1)}`,
-                `C ${p0x.toFixed(1)} ${(p0y + dyMob * 0.36).toFixed(1)}, ${tlStartX.toFixed(1)} ${(p0y + dyMob * 0.24).toFixed(1)}, ${tlStartX.toFixed(1)} ${tlStartY.toFixed(1)}`
+                `C ${p0x.toFixed(1)} ${(p0y + dyMob * 0.45).toFixed(1)}, ${tlStartX.toFixed(1)} ${(tlStartY - dyMob * 0.45).toFixed(1)}, ${tlStartX.toFixed(1)} ${tlStartY.toFixed(1)}`
               ];
               coupleTrack.setAttribute("d", mobBypass.join(" "));
               bypassLen = coupleTrack.getTotalLength();
@@ -3766,7 +3764,9 @@
 
         car.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(2)}deg)`;
         car.hidden = false;
-        progressPath.style.strokeDashoffset = `${(pathLength * (1 - p)).toFixed(1)}`;
+        if (isDesktopMode) {
+          progressPath.style.strokeDashoffset = `${(pathLength * (1 - p)).toFixed(1)}`;
+        }
       }
 
       function placeCouple(wx, wy, opacity, scale, walking) {
@@ -3845,8 +3845,9 @@
           carCurrent = carTarget;
         } else {
           const carGap = carTarget - carCurrent;
-          const desiredCarDelta = carGap * (1 - Math.exp(-elapsed / 420));
-          const maxCarStep = (elapsed / 1000) * 0.36;
+          const carTau = isDesktopMode ? 420 : 210;
+          const desiredCarDelta = carGap * (1 - Math.exp(-elapsed / carTau));
+          const maxCarStep = (elapsed / 1000) * (isDesktopMode ? 0.36 : 0.52);
           carCurrent += Math.max(-maxCarStep, Math.min(maxCarStep, desiredCarDelta));
         }
 
@@ -3857,7 +3858,7 @@
         // 2) ЖЕНИХ И НЕВЕСТА (единый сценарий и на ПК, и на мобильном — выходят из машинки и идут по таймингу!)
         if (hasTimeline && geo.tlHeight > 0 && connLength > 0 && coupleProgress) {
           const cTop = geo.canvasTop - sy;
-          const walkAnchorY = isDesktopMode ? vh * 0.54 : vh * 0.56;
+          const walkAnchorY = isDesktopMode ? vh * 0.54 : vh * 0.54;
           const anchorCanvasY = walkAnchorY - cTop;
           const rawTargetS = arcLengthAtY(anchorCanvasY);
           const carReadyGate = smoothstep(0.90, 0.99, carCurrent);
@@ -3865,11 +3866,15 @@
 
           if (connCurrent === null || isInitial) {
             connCurrent = targetS;
-          } else {
+          } else if (isDesktopMode) {
             const sGap = targetS - connCurrent;
-            const desiredS = sGap * (1 - Math.exp(-elapsed / (isDesktopMode ? 185 : 155)));
+            const desiredS = sGap * (1 - Math.exp(-elapsed / 185));
             const maxStepS = (elapsed / 1000) * (360 + Math.abs(sGap) * 1.45);
             connCurrent += Math.max(-maxStepS, Math.min(maxStepS, desiredS));
+          } else {
+            // На мобильном — чёткий, отзывчивый шаг без «вязкого» отставания от пальца
+            const sGap = targetS - connCurrent;
+            connCurrent += sGap * (1 - Math.exp(-elapsed / 55));
           }
 
           if (Math.abs(targetS - connCurrent) > 0.4) {
@@ -3878,7 +3883,9 @@
 
           const visible = smoothstep(0.89, 0.985, carCurrent);
 
-          coupleProgress.style.strokeDashoffset = `${Math.max(0, connLength - connCurrent).toFixed(1)}`;
+          if (isDesktopMode) {
+            coupleProgress.style.strokeDashoffset = `${Math.max(0, connLength - connCurrent).toFixed(1)}`;
+          }
 
           const pt = sampleCoupleAt(connCurrent);
           const wx = pt.x;
