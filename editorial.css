@@ -7142,18 +7142,20 @@ p,
   }
 
   .timing-section .sm-timing__item .item-top-row {
-    min-height: 68px !important;
-    padding-right: 88px !important;
+    min-height: 96px !important;
+    padding-right: 124px !important;
   }
 
   .timing-section .sm-timing__item .timing-icon-cutout {
-    width: 76px !important;
-    height: 64px !important;
+    top: 0 !important;
+    right: 8px !important;
+    width: 112px !important;
+    height: 88px !important;
   }
 
   .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
-    width: 84px !important;
-    height: 58px !important;
+    width: 120px !important;
+    height: 80px !important;
   }
 
   .venue-address-text,
@@ -7233,6 +7235,16 @@ p,
     z-index: 2;
     margin-top: -26px;
   }
+
+  .timing-section .sm-timing__item.item-active {
+    transform: none !important;
+  }
+
+  .timing-section .sm-timing__item .timing-icon-cutout,
+  .timing-section .sm-timing__item.item-active .timing-icon-cutout {
+    transform: none !important;
+    transition: filter 0.3s ease !important;
+  }
 }
 
 @media (max-width: 365px) {
@@ -7241,18 +7253,19 @@ p,
   }
 
   .timing-section .sm-timing__item .item-top-row {
-    min-height: 60px !important;
-    padding-right: 78px !important;
+    min-height: 84px !important;
+    padding-right: 108px !important;
   }
 
   .timing-section .sm-timing__item .timing-icon-cutout {
-    width: 68px !important;
-    height: 56px !important;
+    right: 4px !important;
+    width: 96px !important;
+    height: 76px !important;
   }
 
   .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
-    width: 74px !important;
-    height: 50px !important;
+    width: 106px !important;
+    height: 70px !important;
   }
 }
 
