@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description"
     content="Приглашение на свадьбу Сергея и Юлии — 5 августа 2027 года, Москва, усадьба Братцево. Будем счастливы разделить этот день с вами!">
   <meta name="theme-color" content="#681427">
@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="editorial.css?v=20261128m">
   <link rel="stylesheet" href="envelope.css">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -2906,7 +2906,7 @@
         <button type="button" id="dressLightboxPrev" class="dress-lightbox-nav is-prev" aria-label="Предыдущий образ">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <img id="dressLightboxImg" class="dress-lightbox-img" src="./assets/dress-blue.webp" alt="">
+        <img id="dressLightboxImg" class="dress-lightbox-img" src="./assets/dress-blue.webp" alt="" width="600" height="800" decoding="async">
         <button type="button" id="dressLightboxNext" class="dress-lightbox-nav is-next" aria-label="Следующий образ">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
@@ -3562,7 +3562,7 @@
         } else {
           // Единая свободная 60px-полоса слева вдоль Братцево:
           // сверхгладкий плавный заезд от Муравьёвых (R > 200px) -> мягкая дуга вдоль Братцево (R > 500px) -> парковка строго вниз (90°)
-          const xLane = 29;
+          const xLane = window.innerWidth <= 365 ? 25 : 29;
           const xStart = xLane + 40;
           const yStart = (fRect.bottom - sRect.top) + 10;
           const yEnter = Math.max(yStart + 128, (secRect.top - sRect.top) + 64);
@@ -5167,7 +5167,7 @@
   <script src="vendor/confetti.browser.js" defer></script>
   <script src="envelope.js" defer></script>
   <script src="layout-defaults.js" defer></script>
-  <script src="layout-editor.js" defer></script>
+  <script src="layout-editor.js?v=20261128m" defer></script>
 </body>
 
 </html>

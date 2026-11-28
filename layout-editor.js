@@ -99,6 +99,10 @@
   }
 
   function render(item) {
+    if (!editing && profile() === 'mobile') {
+      item.style.display = 'none';
+      return;
+    }
     const id = item.dataset.layoutId;
     if (item.dataset.layoutCustom === '1') {
       const existsInProfile = Boolean(layouts[profile()]?.[id] || defaults[profile()]?.[id]);
@@ -176,6 +180,7 @@
   }
 
   function syncCustomElements() {
+    if (!editing && profile() === 'mobile') return;
     const combined = { ...(defaults[profile()] || {}), ...(layouts[profile()] || {}) };
     Object.entries(combined).forEach(([id, entry]) => {
       if (entry && typeof entry === 'object' && entry.src && !items.some(el => el.dataset.layoutId === id)) {
@@ -184,14 +189,18 @@
     });
   }
 
+  let activeProfile = profile();
   syncCustomElements();
   items.forEach(render);
 
   if (!editing) {
     addEventListener('resize', () => {
+      const nextProfile = profile();
+      if (nextProfile === activeProfile) return;
+      activeProfile = nextProfile;
       syncCustomElements();
       items.forEach(render);
-    });
+    }, { passive: true });
     return;
   }
 

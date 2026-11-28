@@ -5943,7 +5943,7 @@ dialog.dress-lightbox::backdrop {
 
   .timing-section .sm-timing__item .timing-text-box .clip-body {
     max-width: 100%;
-    white-space: normal;
+    white-space: normal !important;
   }
 
   /* Мобильная оптимизация рендеринга:
@@ -6042,5 +6042,668 @@ dialog.dress-lightbox::backdrop {
 
   .venue-location-desc {
     font-size: 0.95rem;
+  }
+}
+
+/* ========================================================
+   КОМПЛЕКСНЫЙ РЕВОРК МОБИЛЬНОЙ ВЕРСИИ (<= 780px)
+   Чистая читаемость, 0 стикеров, 0 обрезаний, единая иерархия,
+   удобная навигация и тактильные зоны >= 44px (modern-web-guidance)
+   ======================================================== */
+html {
+  scroll-padding-bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+.section-heading,
+.venue-heading,
+.guest-chat-title {
+  text-wrap: balance;
+}
+
+p,
+.venue-location-desc,
+.story-ticket-text,
+.faq-scrap-text,
+.guest-chat-text,
+.manor-sticker-inner,
+.dresscode-intro {
+  text-wrap: pretty;
+}
+
+@media (max-width: 780px) {
+  /* 1. Полностью убираем все декоративные стикеры, булавки и редактор декора с мобильной версии */
+  .decoration-pair,
+  .decor-object,
+  .custom-decor-layer,
+  .flatlay-bouquet,
+  .farewell-decor,
+  .applique-pin,
+  .editor-entry-link,
+  .footer-links-sep {
+    display: none !important;
+  }
+
+  /* 2. Общая оболочка, отступы и безопасные зоны (safe-area + запас под нижнюю навигацию) */
+  .magazine-canvas {
+    padding: 18px 16px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .scrap-clip,
+  .clip-body {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .clip-body {
+    overflow-wrap: break-word;
+  }
+
+  .cute-scribble {
+    display: inline-block;
+    max-width: 100%;
+    font-size: clamp(1.2rem, 1.02rem + 1vw, 1.45rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Единая шкала размеров заголовков и вырезных табличек во всех разделах (WCAG 1.4.4 zoom-safe clamp) */
+  .section-eyebrow-row .clip-body,
+  .venue-card-inner > div:first-child .clip-body {
+    font-size: clamp(0.8125rem, 0.74rem + 0.45vw, 0.9375rem) !important;
+    padding: 6px 13px !important;
+    line-height: 1.2 !important;
+  }
+
+  .story-header .section-heading .clip-body,
+  .details-faq-header .section-heading .clip-body,
+  .dresscode-section .section-heading > .scrap-clip:first-child .clip-body,
+  .timing-header-box > div:nth-child(2) .clip-body,
+  .rsvp-section .section-heading .clip-body,
+  .venue-heading .clip-body,
+  .venue-heading-sub .clip-body {
+    font-size: clamp(1.22rem, 1.02rem + 1.1vw, 1.55rem) !important;
+    padding: 8px 16px !important;
+    line-height: 1.18 !important;
+  }
+
+  .timing-header-box .section-heading .clip-body,
+  .dresscode-section .section-heading > .scrap-clip:last-child .clip-body {
+    font-size: clamp(0.9rem, 0.82rem + 0.5vw, 1.05rem) !important;
+    padding: 6px 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* 3. Нижняя плавающая навигация: все 6 разделов помещаются на 100% без обрезания справа, тач-зоны >= 44px */
+  .floating-nav {
+    left: 50%;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    width: calc(100dvw - 14px);
+    max-width: 460px;
+    filter: none !important;
+    transform: translate(-50%, 16px);
+  }
+
+  .floating-nav.is-visible {
+    transform: translate(-50%, 0);
+  }
+
+  .floating-nav-strip {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+    padding: 4px 5px;
+    overflow: visible;
+    clip-path: none !important;
+    border: 1.5px solid rgba(104, 20, 39, 0.24);
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(18, 4, 9, 0.42);
+  }
+
+  .floating-nav-link {
+    min-height: 44px;
+    min-width: 0;
+    padding: 4px 2px;
+    font-size: clamp(10px, 2.75vw, 12px);
+    letter-spacing: 0.01em;
+    text-align: center;
+    line-height: 1.15;
+    border-bottom: 2px solid transparent;
+    clip-path: none !important;
+    border-radius: 3px;
+  }
+
+  .floating-nav-link.is-active,
+  .floating-nav-link[aria-current="location"] {
+    background-color: #681427;
+    color: #f7efe8;
+    border-bottom-color: #f7efe8;
+    font-weight: 700;
+    transform: none;
+  }
+
+  /* 4. HERO: аккуратный первый экран без перегруза */
+  .hero-section {
+    margin: 0 auto 42px !important;
+    padding: 4px 0 12px !important;
+  }
+
+  .hero-garland-title {
+    margin: 0 auto 10px !important;
+  }
+
+  .hero-garland-img {
+    max-width: min(94%, 340px) !important;
+  }
+
+  .hero-section > .couple-photo-frame {
+    max-width: min(70dvw, 248px) !important;
+    margin: 6px auto 12px !important;
+  }
+
+  .hero-names-row {
+    gap: 7px !important;
+    margin: 6px auto 10px !important;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .hero-names-row .scrap-clip:first-child .clip-body,
+  .hero-names-row .scrap-clip:last-child .clip-body,
+  .hero-names-row .scrap-clip .clip-body {
+    font-size: clamp(1.22rem, 1.02rem + 1.2vw, 1.5rem) !important;
+    padding: 6px 15px !important;
+    white-space: nowrap;
+  }
+
+  .hero-names-row .scrap-clip:nth-child(2) .clip-body {
+    font-size: clamp(1.05rem, 0.92rem + 0.8vw, 1.25rem) !important;
+    padding: 5px 11px !important;
+  }
+
+  .hero-invitation-note {
+    margin: 4px 0 12px !important;
+  }
+
+  .hero-section > .hero-invitation-note .cute-scribble {
+    font-size: clamp(1.18rem, 1.02rem + 0.9vw, 1.4rem) !important;
+    line-height: 1.3 !important;
+  }
+
+  .hero-details {
+    gap: 6px !important;
+  }
+
+  .hero-details time {
+    font-size: clamp(1.05rem, 0.92rem + 0.8vw, 1.25rem) !important;
+  }
+
+  .hero-details a.hero-venue-link {
+    min-height: 44px;
+    padding: 6px 14px;
+    font-size: 0.92rem !important;
+  }
+
+  /* 5. НАША ИСТОРИЯ: ровные читаемые карточки и аккуратные полароиды */
+  .story-section {
+    margin: 44px auto !important;
+  }
+
+  .story-header {
+    margin-bottom: 22px !important;
+  }
+
+  .story-tickets {
+    gap: 18px !important;
+  }
+
+  .story-ticket {
+    padding: 18px 16px !important;
+  }
+
+  .story-ticket-num {
+    font-size: 0.78rem !important;
+    letter-spacing: 0.08em;
+  }
+
+  .story-ticket-badge {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .story-ticket-title {
+    font-size: 1.18rem !important;
+    line-height: 1.25 !important;
+    margin: 4px 0 8px !important;
+  }
+
+  .story-ticket-text {
+    font-size: 0.94rem !important;
+    line-height: 1.62 !important;
+  }
+
+  .photo-slot-card.photo-slot-real {
+    max-width: min(88%, 310px);
+    margin: 0 auto;
+    padding: 10px 10px 14px !important;
+  }
+
+  /* 6. МЕСТО ДЕЙСТВИЯ: читаемые адреса, удобные кнопки >= 46px и чистый коридор машинки */
+  .venue-card-frame {
+    margin: 44px auto !important;
+  }
+
+  .venue-card-inner {
+    padding: 6px 0 12px !important;
+  }
+
+  .venue-card-inner > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px !important;
+  }
+
+  .venue-address-bar {
+    margin: 10px 0 12px !important;
+  }
+
+  .venue-copy-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .venue-copy-btn {
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 9px 12px !important;
+    gap: 8px !important;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .venue-copy-btn .venue-pin-svg,
+  .venue-copy-btn .venue-copy-icon-box {
+    flex-shrink: 0;
+  }
+
+  .venue-address-text {
+    font-size: 0.84rem !important;
+    line-height: 1.32 !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .venue-location-actions {
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  .btn-paper-scrap {
+    min-height: 46px;
+    padding: 10px 16px !important;
+    font-size: 0.88rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .venue-location-main .venue-location-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .venue-location-main .btn-paper-scrap {
+    width: 100%;
+  }
+
+  /* 7. ТАЙМИНГ: единая читаемая иерархия всех 6 этапов */
+  .timing-section {
+    margin: 44px auto !important;
+  }
+
+  .num-cutout-box {
+    width: 32px !important;
+    min-block-size: 36px !important;
+    font-size: 1.55rem !important;
+  }
+
+  .timing-section .item-top-row .clip-body {
+    font-size: 1.05rem !important;
+    padding: 5px 11px !important;
+  }
+
+  .timing-section .timing-text-box {
+    gap: 5px !important;
+    width: 100%;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box .bg-white-serif {
+    font-size: 0.98rem !important;
+    padding: 5px 10px !important;
+    line-height: 1.22 !important;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box .bg-news-typewriter {
+    font-size: 0.82rem !important;
+    padding: 4px 9px !important;
+  }
+
+  .timing-section .timing-text-box .cute-scribble {
+    font-size: 1.12rem !important;
+    line-height: 1.28 !important;
+  }
+
+  /* 8. ДРЕСС-КОД: ровная папка, табы >= 48px, карусель и заметки без булавок */
+  .dresscode-section {
+    margin: 44px auto !important;
+    padding: 18px 12px 22px !important;
+  }
+
+  .dress-tab-btn {
+    min-height: 48px !important;
+    font-size: 0.92rem !important;
+  }
+
+  .dress-folder-sheet {
+    padding: 20px 12px 18px !important;
+  }
+
+  .dress-carousel {
+    --slide-w: 56%;
+  }
+
+  .dress-carousel-arrow {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .dress-slide-zoom {
+    height: 290px !important;
+  }
+
+  dialog.dress-lightbox {
+    max-height: 92dvh;
+  }
+
+  .dress-lightbox-inner {
+    max-height: 92dvh;
+  }
+
+  .dress-lightbox-img {
+    max-height: 72dvh;
+  }
+
+  .manor-stickers-grid {
+    gap: 16px !important;
+    margin-top: 22px !important;
+  }
+
+  .manor-stickers-grid .manor-sticker-inner {
+    padding: 16px 16px !important;
+    font-size: 0.92rem !important;
+    line-height: 1.56 !important;
+    transform: none !important;
+  }
+
+  /* 9. ВАЖНЫЕ ДЕТАЛИ (FAQ): аккуратные карточки без перекосов */
+  .details-faq-section {
+    margin: 44px auto !important;
+  }
+
+  .details-faq-header {
+    margin-bottom: 20px !important;
+  }
+
+  .details-faq-grid {
+    gap: 14px !important;
+  }
+
+  .faq-scrap-card {
+    padding: 18px 16px !important;
+  }
+
+  .faq-scrap-title {
+    font-size: 1.12rem !important;
+    margin-bottom: 7px !important;
+  }
+
+  .faq-scrap-text {
+    font-size: 0.93rem !important;
+    line-height: 1.6 !important;
+  }
+
+  /* 10. АНКЕТА ГОСТЯ (RSVP): >= 16px инпуты (без зума iOS), тач-зоны >= 48px, чёткий ритм групп */
+  .rsvp-section {
+    margin: 44px auto !important;
+    padding: 22px 14px !important;
+  }
+
+  .rsvp-deadline-badge {
+    font-size: 0.85rem !important;
+    padding: 6px 12px !important;
+  }
+
+  .rsvp-group {
+    margin-bottom: 24px !important;
+  }
+
+  .rsvp-group > label .clip-body,
+  .rsvp-legend .clip-body {
+    font-size: 0.86rem !important;
+    padding: 6px 11px !important;
+  }
+
+  .rsvp-input,
+  .rsvp-song-input,
+  .rsvp-textarea {
+    font-size: max(1rem, 1em) !important;
+    min-height: 48px !important;
+    padding: 12px 14px !important;
+    margin-top: 8px !important;
+    box-sizing: border-box;
+  }
+
+  .rsvp-song-input {
+    margin-top: 0 !important;
+  }
+
+  .rsvp-textarea {
+    min-height: 88px !important;
+  }
+
+  .choice-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-top: 10px !important;
+  }
+
+  .choice-box {
+    min-height: 48px !important;
+    padding: 12px 14px !important;
+    font-size: 0.95rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drinks-chips {
+    gap: 8px !important;
+    margin-top: 10px !important;
+  }
+
+  .chip-box {
+    min-height: 44px !important;
+    padding: 9px 14px !important;
+    font-size: 0.9rem !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rsvp-songs-hint {
+    font-size: 0.88rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .rsvp-songs-counter {
+    display: inline-block;
+    margin: 6px 0 0 !important;
+  }
+
+  .rsvp-song-num {
+    flex: 0 0 22px;
+    padding-top: 13px;
+    font-size: 0.95rem;
+  }
+
+  .btn-submit-collage {
+    width: 100% !important;
+    min-height: 52px !important;
+    font-size: 1rem !important;
+    padding: 14px 18px !important;
+    margin-top: 14px !important;
+  }
+
+  /* 11. ЧАТ ГОСТЕЙ, ТАЙМЕР И ФУТЕР */
+  .guest-chat-section {
+    margin: 40px auto !important;
+  }
+
+  .guest-chat-card {
+    padding: 20px 16px !important;
+  }
+
+  .guest-chat-title {
+    font-size: 1.2rem !important;
+    margin: 12px 0 8px !important;
+  }
+
+  .guest-chat-text {
+    font-size: 0.93rem !important;
+    line-height: 1.58 !important;
+  }
+
+  .guest-chat-placeholder {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px !important;
+    font-size: 0.86rem !important;
+    justify-content: center;
+  }
+
+  .countdown-section {
+    margin: 40px auto 32px !important;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+  }
+
+  .countdown-card {
+    padding: 12px 4px !important;
+  }
+
+  .countdown-num {
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem) !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-label {
+    font-size: 0.72rem !important;
+  }
+
+  .rsvp-section > div:first-child > div:nth-child(2) .clip-body,
+  .guest-chat-card > .scrap-clip .clip-body {
+    font-size: clamp(0.9rem, 0.82rem + 0.5vw, 1.05rem) !important;
+    padding: 6px 14px !important;
+    line-height: 1.22 !important;
+  }
+
+  .farewell-footer {
+    margin-top: 28px !important;
+    padding: 20px 6px 12px !important;
+  }
+
+  .farewell-footer > .scrap-clip .clip-body,
+  .farewell-footer .scrap-clip .clip-body {
+    font-size: clamp(1rem, 0.9rem + 0.8vw, 1.22rem) !important;
+    padding: 7px 14px !important;
+    line-height: 1.2 !important;
+  }
+
+  .reopen-envelope-btn {
+    min-height: 44px;
+    padding: 10px 16px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* 12. Модальное окно подтверждения RSVP (#successModal) на мобильном */
+  dialog.rsvp-dialog.modal-box {
+    width: min(92dvw, 420px) !important;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 22px 16px !important;
+  }
+
+  dialog.rsvp-dialog #successModalTitle {
+    font-size: clamp(1.22rem, 1.04rem + 1vw, 1.48rem) !important;
+    padding: 7px 16px !important;
+  }
+
+  dialog.rsvp-dialog button,
+  dialog.rsvp-dialog a {
+    min-height: 46px;
+  }
+}
+
+/* Тонкая подгонка для самых узких экранов (320px–365px) */
+@media (max-width: 365px) {
+  .magazine-canvas {
+    padding-inline: 12px !important;
+  }
+
+  .venue-location-main,
+  .timing-header-box {
+    padding-left: 56px !important;
+  }
+
+  .ll-timeline {
+    grid-template-columns: 52px minmax(0, 1fr) !important;
+  }
+
+  .timing-section .sm-timing__item .item-top-row {
+    padding-right: 62px;
+  }
+
+  .timing-section .sm-timing__item .timing-icon-cutout {
+    width: 56px !important;
+    height: 48px !important;
+  }
+
+  .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
+    width: 64px !important;
+    height: 42px !important;
+  }
+
+  .floating-nav-link {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
   }
 }
