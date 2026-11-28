@@ -7236,6 +7236,50 @@ p,
     margin-top: -26px;
   }
 
+  .story-carousel-slide {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+
+  .story-carousel-slide > .story-ticket {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: stretch;
+    width: 100% !important;
+    height: 100%;
+    margin: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    top: 0 !important;
+    order: 0 !important;
+  }
+
+  .story-carousel-slide > .photo-slot-card {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    position: relative !important;
+    top: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    margin: 0 auto 8px !important;
+    order: 0 !important;
+  }
+
+  .story-carousel-slide .story-ticket-title {
+    margin-bottom: 5px !important;
+    font-size: 1rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .story-carousel-slide .story-ticket-note {
+    padding-top: 6px !important;
+    font-size: 0.875rem !important;
+    line-height: 1.25 !important;
+  }
+
   .timing-section .sm-timing__item.item-active {
     transform: none !important;
   }
