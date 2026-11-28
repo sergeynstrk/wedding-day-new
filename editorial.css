@@ -6932,7 +6932,7 @@ p,
 
   /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель с идеальной центровкой каждого кадра */
   .story-photos-grid {
-    --story-slide-w: min(86dvw, 340px);
+    --story-slide-w: min(90dvw, 380px);
     display: flex !important;
     flex-wrap: nowrap !important;
     gap: 14px !important;
@@ -6955,8 +6955,9 @@ p,
 
   .story-photos-grid .photo-slot-card.photo-slot-real {
     flex: 0 0 auto !important;
-    width: min(80vw, 260px, max(145px, calc((100dvh - 500px) * 0.78))) !important;
+    width: min(var(--story-slide-w), max(190px, calc((100dvh - 340px) * 0.8 + 18px))) !important;
     max-width: none !important;
+    padding: 8px 8px 10px !important;
     margin: 0 auto 8px !important;
   }
 
@@ -7141,21 +7142,58 @@ p,
     line-height: 1.4 !important;
   }
 
+  .timing-section .sm-timing__item {
+    padding-right: 142px !important;
+  }
+
   .timing-section .sm-timing__item .item-top-row {
-    min-height: 96px !important;
-    padding-right: 124px !important;
+    min-height: 0 !important;
+    padding-right: 0 !important;
   }
 
   .timing-section .sm-timing__item .timing-icon-cutout {
-    top: 0 !important;
-    right: 8px !important;
-    width: 112px !important;
-    height: 88px !important;
+    top: 44px !important;
+    right: 4px !important;
+    width: 132px !important;
+    height: 106px !important;
   }
 
   .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
-    width: 120px !important;
-    height: 80px !important;
+    top: 42px !important;
+    width: 140px !important;
+    height: 96px !important;
+  }
+
+  .venue-address-bar.venue-address-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    margin: 12px auto 10px;
+    padding: 14px 16px;
+    background-color: #f6f1e8;
+    box-shadow: 0 4px 14px rgba(24, 6, 11, 0.14);
+  }
+
+  .venue-address-card .venue-copy-btn {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 4px 6px !important;
+  }
+
+  .venue-map-inline-btn {
+    width: 100% !important;
+    justify-content: center;
+    min-height: var(--mobile-control-height);
+    padding: 10px 20px !important;
+    font-size: 0.98rem !important;
+    background-color: var(--powder-blue) !important;
+    color: var(--ink) !important;
+    text-shadow: none !important;
+    transform: none !important;
   }
 
   .venue-address-text,
@@ -7233,7 +7271,7 @@ p,
   .story-photos-markers {
     position: relative;
     z-index: 2;
-    margin-top: -26px;
+    margin-top: -4px;
   }
 
   .story-carousel-slide {
@@ -7249,11 +7287,31 @@ p,
     align-self: stretch;
     width: 100% !important;
     height: 100%;
+    padding: 12px 14px 13px !important;
     margin: 0 !important;
     transform: none !important;
     translate: none !important;
     top: 0 !important;
     order: 0 !important;
+  }
+
+  .story-carousel-slide .story-ticket-top {
+    margin-bottom: 6px !important;
+  }
+
+  .story-carousel-slide .story-ticket-badge {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .story-carousel-slide .story-ticket-text {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .story-carousel-slide .story-ticket-title,
+  .story-carousel-slide .story-ticket-note {
+    display: none !important;
   }
 
   .story-carousel-slide > .photo-slot-card {
@@ -7268,16 +7326,8 @@ p,
     order: 0 !important;
   }
 
-  .story-carousel-slide .story-ticket-title {
-    margin-bottom: 5px !important;
-    font-size: 1rem !important;
-    line-height: 1.2 !important;
-  }
-
-  .story-carousel-slide .story-ticket-note {
-    padding-top: 6px !important;
-    font-size: 0.875rem !important;
-    line-height: 1.25 !important;
+  .story-carousel-slide .photo-slot-caption {
+    margin-top: 6px !important;
   }
 
   .timing-section .sm-timing__item.item-active {
@@ -7292,24 +7342,26 @@ p,
 }
 
 @media (max-width: 365px) {
-  .story-photos-grid .photo-slot-card.photo-slot-real {
-    width: min(80vw, 260px, max(135px, calc((100dvh - 500px) * 0.55))) !important;
+  .timing-section .sm-timing__item {
+    padding-right: 122px !important;
   }
 
   .timing-section .sm-timing__item .item-top-row {
-    min-height: 84px !important;
-    padding-right: 108px !important;
+    min-height: 0 !important;
+    padding-right: 0 !important;
   }
 
   .timing-section .sm-timing__item .timing-icon-cutout {
-    right: 4px !important;
-    width: 96px !important;
-    height: 76px !important;
+    top: 42px !important;
+    right: 2px !important;
+    width: 114px !important;
+    height: 92px !important;
   }
 
   .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
-    width: 106px !important;
-    height: 70px !important;
+    top: 40px !important;
+    width: 122px !important;
+    height: 84px !important;
   }
 }
 

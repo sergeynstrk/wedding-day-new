@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129n">
+  <link rel="stylesheet" href="editorial.css?v=20261129u">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -1718,9 +1718,16 @@
                 <span class="clip-body cut-scissor-4 bg-white-serif venue-kicker-badge">01 · РЕГИСТРАЦИЯ БРАКА · 12:30</span>
               </span>
             </div>
-            <div class="venue-address-bar">
+            <!-- Иллюстрация Усадьбы Муравьёвых в том же стиле, что и Братцево -->
+            <div class="venue-photo-wrapper venue-illustration">
+              <img loading="lazy" decoding="async" src="./assets/muravyov-icon.webp"
+                alt="Усадьба Муравьёвых-Апостолов: классический фасад с шестью колоннами и фронтоном — рисунок по фотографии" width="840"
+                height="358">
+            </div>
+
+            <div class="venue-address-bar venue-address-card cut-scissor-3">
               <span class="venue-copy-wrap">
-                <button type="button" class="venue-copy-btn cut-scissor-2" command="--copy" commandfor="venueAddressMuravyov"
+                <button type="button" class="venue-copy-btn" command="--copy" commandfor="venueAddressMuravyov"
                   aria-label="Скопировать адрес: Москва, ул. Старая Басманная, 23/9с1" title="Нажмите, чтобы скопировать адрес">
                   <svg class="venue-pin-svg" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1742,24 +1749,15 @@
                 </button>
                 <span class="venue-copy-tip" role="status"></span>
               </span>
-            </div>
-
-            <!-- Иллюстрация Усадьбы Муравьёвых в том же стиле, что и Братцево -->
-            <div class="venue-photo-wrapper venue-illustration">
-              <img loading="lazy" decoding="async" src="./assets/muravyov-icon.webp"
-                alt="Усадьба Муравьёвых-Апостолов: классический фасад с шестью колоннами и фронтоном — рисунок по фотографии" width="840"
-                height="358">
+              <a href="https://yandex.ru/maps/?text=Москва+Старая+Басманная+23%2F9с1" target="_blank"
+                rel="noopener noreferrer" class="btn-paper-scrap btn-paper-blue venue-map-inline-btn">
+                Маршрут на карте ↗
+              </a>
             </div>
 
             <p class="venue-location-desc">
               Здесь состоится наша торжественная регистрация брака.
             </p>
-            <div class="btn-actions-row venue-location-actions">
-              <a href="https://yandex.ru/maps/?text=Москва+Старая+Басманная+23%2F9с1" target="_blank"
-                rel="noopener noreferrer" class="btn-paper-scrap btn-paper-blue">
-                Маршрут на карте ↗
-              </a>
-            </div>
           </article>
 
           <!-- Локация 2: Фуршет и банкет (15:00) -->
@@ -1776,9 +1774,16 @@
               </span>
             </div>
 
-            <div class="venue-address-bar">
+            <!-- Иллюстрация Братцево по фотографии пользователя -->
+            <div class="venue-photo-wrapper venue-illustration">
+              <img loading="lazy" decoding="async" src="./assets/bratsevo-icon.webp"
+                alt="Усадьба Братцево: фасад с куполом, балконом и колоннами — рисунок по фотографии" width="840"
+                height="349">
+            </div>
+
+            <div class="venue-address-bar venue-address-card cut-scissor-4">
               <span class="venue-copy-wrap">
-                <button type="button" class="venue-copy-btn cut-scissor-4" command="--copy" commandfor="venueAddressText"
+                <button type="button" class="venue-copy-btn" command="--copy" commandfor="venueAddressText"
                   aria-label="Скопировать адрес: Москва, Светлогорский проезд, 13" title="Нажмите, чтобы скопировать адрес">
                   <svg class="venue-pin-svg" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1800,13 +1805,10 @@
                 </button>
                 <span class="venue-copy-tip" role="status"></span>
               </span>
-            </div>
-
-            <!-- Иллюстрация Братцево по фотографии пользователя -->
-            <div class="venue-photo-wrapper venue-illustration">
-              <img loading="lazy" decoding="async" src="./assets/bratsevo-icon.webp"
-                alt="Усадьба Братцево: фасад с куполом, балконом и колоннами — рисунок по фотографии" width="840"
-                height="349">
+              <a href="https://yandex.ru/maps/?text=Усадьба+Братцево+Светлогорский+проезд+13" target="_blank"
+                rel="noopener noreferrer" class="btn-paper-scrap btn-paper-blue venue-map-inline-btn">
+                Маршрут на карте ↗
+              </a>
             </div>
 
             <p class="venue-location-desc">
@@ -1823,10 +1825,6 @@
               <button type="button" class="btn-paper-scrap btn-paper-blue" onclick="addToCalendarByDevice()">
                 Добавить в календарь
               </button>
-              <a href="https://yandex.ru/maps/?text=Усадьба+Братцево+Светлогорский+проезд+13" target="_blank"
-                rel="noopener noreferrer" class="btn-paper-scrap btn-paper-burgundy">
-                Маршрут на карте ↗
-              </a>
             </div>
           </article>
         </div>
@@ -2181,6 +2179,25 @@
 
                 <!-- Крупные карточки-образцы всех цветов референсов + 2 стоп-цвета с перечёркиванием -->
                 <div class="palette-swatches dress-swatches-large" role="group" aria-label="Палитра дресс-кода и нежелательные цвета">
+                  <!-- Стоп-цвета с диагональным перечёркиванием от угла до угла -->
+                  <div class="swatch-card swatch-card-forbidden swatch-forbidden-black cut-scissor-1" role="img" aria-label="Чёрный цвет — просим избегать">
+                    <span class="swatch-color swatch-color-black">
+                      <svg class="swatch-cross-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
+                        <line x1="100" y1="0" x2="0" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
+                      </svg>
+                    </span>
+                    <span class="swatch-name swatch-name-forbidden">НЕ ЧЁРНЫЙ</span>
+                  </div>
+                  <div class="swatch-card swatch-card-forbidden swatch-forbidden-white cut-scissor-4" role="img" aria-label="Белый цвет — просим избегать">
+                    <span class="swatch-color swatch-color-white">
+                      <svg class="swatch-cross-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="0" x2="100" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
+                        <line x1="100" y1="0" x2="0" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
+                      </svg>
+                    </span>
+                    <span class="swatch-name swatch-name-forbidden">НЕ БЕЛЫЙ</span>
+                  </div>
                   <button type="button" class="swatch-card cut-scissor-1" data-jump-slide="1" aria-label="Показать образ в цвете Мятный">
                     <span class="swatch-color" style="background: #9bb9a5;"></span>
                     <span class="swatch-name">МЯТНЫЙ</span>
@@ -2229,25 +2246,6 @@
                     <span class="swatch-color" style="background: #4f281d;"></span>
                     <span class="swatch-name">ШОКОЛАД</span>
                   </button>
-                  <!-- Стоп-цвета с диагональным перечёркиванием от угла до угла -->
-                  <div class="swatch-card swatch-card-forbidden swatch-forbidden-black cut-scissor-1" role="img" aria-label="Чёрный цвет — просим избегать">
-                    <span class="swatch-color swatch-color-black">
-                      <svg class="swatch-cross-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="0" y1="0" x2="100" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
-                        <line x1="100" y1="0" x2="0" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
-                      </svg>
-                    </span>
-                    <span class="swatch-name swatch-name-forbidden">НЕ ЧЁРНЫЙ</span>
-                  </div>
-                  <div class="swatch-card swatch-card-forbidden swatch-forbidden-white cut-scissor-4" role="img" aria-label="Белый цвет — просим избегать">
-                    <span class="swatch-color swatch-color-white">
-                      <svg class="swatch-cross-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <line x1="0" y1="0" x2="100" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
-                        <line x1="100" y1="0" x2="0" y2="100" class="cross-ink" vector-effect="non-scaling-stroke" />
-                      </svg>
-                    </span>
-                    <span class="swatch-name swatch-name-forbidden">НЕ БЕЛЫЙ</span>
-                  </div>
                 </div>
 
                 <div class="dress-carousel" data-carousel="women" role="region" aria-roledescription="carousel" aria-label="Примеры женских образов">
@@ -2553,14 +2551,11 @@
         </article>
         <article class="faq-scrap-card faq-tilt-2 cut-scissor-3">
           <h3 class="faq-scrap-title">Дорога и парковка</h3>
-          <p class="faq-scrap-text">Удобнее всего перемещаться на такси или личном авто. Между регистрацией в Усадьбе
-            Муравьёвых-Апостолов (12:30) и фуршетом в Усадьбе Братцево (15:00) заложен комфортный запас времени — к обеим усадьбам
-            удобно подъехать на такси, а в Братцево есть парковка рядом со входом.</p>
+          <p class="faq-scrap-text">Удобнее всего на такси или своём авто: между усадьбами есть запас времени, а в Братцево у входа есть парковка.</p>
         </article>
         <article class="faq-scrap-card faq-tilt-3 cut-scissor-1">
           <h3 class="faq-scrap-title">Координатор дня</h3>
-          <p class="faq-scrap-text">По любым вопросам в день свадьбы (как пройти, тайминг, сюрпризы) можно будет
-            обратиться к нашему координатору — контакт появится здесь ближе к дате.</p>
+          <p class="faq-scrap-text">По любым вопросам в день свадьбы (тайминг, дорога, сюрпризы) поможет наш координатор — контакт появится ближе к дате.</p>
         </article>
       </div>
     </section>
@@ -2596,11 +2591,6 @@
           <div style="margin-top: 8px;">
             <span class="cute-scribble" style="transform: rotate(-1.2deg);">
               Пожалуйста, подтвердите ваше присутствие, чтобы мы всё красиво подготовили ♡
-            </span>
-          </div>
-          <div class="rsvp-deadline-row">
-            <span class="scrap-clip" style="transform: rotate(-0.8deg);">
-              <span class="clip-body cut-scissor-3 rsvp-deadline-badge">Будем ждать ваш ответ до 1&nbsp;июля 2027</span>
             </span>
           </div>
         </div>
@@ -2681,10 +2671,6 @@
                     aria-hidden="true">*</span></span>
               </span>
             </legend>
-            <p id="rsvpSongsHint" class="rsvp-sublabel rsvp-songs-hint">
-              Впишите 5 песен (исполнитель и название), которые вы хотите услышать на празднике — без всех 5 треков анкета не отправится.
-              <span id="rsvpSongsCounter" class="rsvp-songs-counter">Заполнено: 0 из 5</span>
-            </p>
             <div class="rsvp-songs-list">
               <div class="rsvp-song-row">
                 <label for="rsvpSong1" class="rsvp-song-num">1.</label>
@@ -2753,8 +2739,6 @@
               placeholder="Особое меню, аллергия или пожелания для пары…"></textarea>
           </div>
 
-          <p style="font-size: 14px; margin-top: 12px; color: var(--ink-soft); opacity: 0.85;">Ответ сразу будет
-            отправлен молодожёнам.</p>
           <button type="submit" id="rsvpSubmitBtn" class="btn-submit-collage">
             ОТПРАВИТЬ ОТВЕТ ✉
           </button>
