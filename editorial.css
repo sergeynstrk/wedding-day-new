@@ -6955,7 +6955,7 @@ p,
 
   .story-photos-grid .photo-slot-card.photo-slot-real {
     flex: 0 0 auto !important;
-    width: min(var(--story-slide-w), max(190px, calc((100dvh - 340px) * 0.8 + 18px))) !important;
+    width: var(--story-slide-w) !important;
     max-width: none !important;
     padding: 8px 8px 10px !important;
     margin: 0 auto 8px !important;
