@@ -4397,7 +4397,7 @@ html:not(.envelope-active) .hero-garland-img {
   object-position: center 42%;
 }
 
-/* Мобильная версия «Наша история»: чередование Карточка → Фото → Карточка → Фото */
+/* На мобильном каждая карточка истории листается вместе со своим фото. */
 @media (max-width: 780px) {
   .story-section {
     display: flex !important;
@@ -4417,18 +4417,18 @@ html:not(.envelope-active) .hero-garland-img {
     order: 8;
   }
 
+  .story-carousel-slide {
+    display: flex;
+    flex: 0 0 min(86dvw, 340px);
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    scroll-snap-align: center;
+  }
+
   .story-section .story-ticket {
     width: 100%;
     margin: 0 0 18px;
-  }
-
-  .story-section .photo-slot-card {
-    width: min(100%, 300px);
-    margin: 4px auto 28px;
-  }
-
-  .story-section .photo-slot-card.slot-tilt-4 {
-    margin-bottom: 8px;
   }
 
   .story-section .story-ticket.story-tilt-1 {
@@ -6932,12 +6932,12 @@ p,
 
   /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель с идеальной центровкой каждого кадра */
   .story-photos-grid {
-    --story-card-w: min(76dvw, 280px);
+    --story-slide-w: min(86dvw, 340px);
     display: flex !important;
     flex-wrap: nowrap !important;
     gap: 14px !important;
     margin: 22px -16px 0 !important;
-    padding: 4px calc((100dvw - var(--story-card-w)) / 2) 12px !important;
+    padding: 4px calc((100dvw - var(--story-slide-w)) / 2) 12px !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -6949,12 +6949,16 @@ p,
     display: none;
   }
 
+  .story-photos-grid .story-carousel-slide {
+    flex-basis: var(--story-slide-w) !important;
+    min-width: 0;
+  }
+
   .story-photos-grid .photo-slot-card.photo-slot-real {
-    flex: 0 0 var(--story-card-w) !important;
-    width: var(--story-card-w) !important;
+    flex: 0 0 auto !important;
+    width: min(80vw, 260px, max(145px, calc((100dvh - 500px) * 0.78))) !important;
     max-width: none !important;
-    margin: 0 !important;
-    scroll-snap-align: center;
+    margin: 0 auto 8px !important;
   }
 
   /* 5. Нижняя навигация остаётся горизонтальной лентой: все разделы доступны свайпом. */
@@ -7224,9 +7228,19 @@ p,
     max-width: calc(100vw - 64px);
     white-space: normal;
   }
+
+  .story-photos-markers {
+    position: relative;
+    z-index: 2;
+    margin-top: -26px;
+  }
 }
 
 @media (max-width: 365px) {
+  .story-photos-grid .photo-slot-card.photo-slot-real {
+    width: min(80vw, 260px, max(135px, calc((100dvh - 500px) * 0.55))) !important;
+  }
+
   .timing-section .sm-timing__item .item-top-row {
     min-height: 60px !important;
     padding-right: 78px !important;

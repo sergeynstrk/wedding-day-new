@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129b">
+  <link rel="stylesheet" href="editorial.css?v=20261129g">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -1587,7 +1587,7 @@
           <figcaption class="photo-slot-caption">Наше фото · 04 ♡</figcaption>
         </figure>
       </div>
-      <nav class="story-photos-markers" id="storyPhotosMarkers" aria-label="Выбрать фотографию пары"></nav>
+      <nav class="story-photos-markers" id="storyPhotosMarkers" aria-label="Выбрать историю и фото"></nav>
     </section>
 
     <!-- ==========================================
@@ -5190,31 +5190,59 @@
       const markersNav = document.getElementById('storyPhotosMarkers');
       if (!track || !markersNav) return;
 
-      const slides = Array.from(track.querySelectorAll('.photo-slot-card'));
-      if (slides.length < 2) return;
-
+      const story = track.closest('.story-section');
+      const ticketsParent = story?.querySelector('.story-tickets');
+      const tickets = Array.from(ticketsParent?.querySelectorAll('.story-ticket') || []);
+      const photos = Array.from(track.querySelectorAll('.photo-slot-card'));
+      const pairedSlides = [];
+      const mobileLayout = window.matchMedia('(max-width: 780px)');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      markersNav.innerHTML = '';
-      const dots = slides.map((slide, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'story-photos-dot';
-        btn.setAttribute('aria-label', `Фото ${idx + 1} из ${slides.length}`);
-        if (idx === 0) btn.setAttribute('aria-current', 'true');
-        btn.addEventListener('click', () => {
-          const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-          track.scrollTo({
-            left: Math.max(0, targetLeft),
-            behavior: reducedMotion.matches ? 'auto' : 'smooth'
-          });
-          setActive(idx);
-        });
-        markersNav.appendChild(btn);
-        return btn;
-      });
-
+      let isPaired = false;
       let activeIdx = 0;
       let raf = null;
+      let dots = [];
+
+      function arrangeSlides() {
+        if (mobileLayout.matches && !isPaired) {
+          const count = Math.min(tickets.length, photos.length);
+          for (let idx = 0; idx < count; idx += 1) {
+            const slide = document.createElement('div');
+            slide.className = 'story-carousel-slide';
+            slide.append(tickets[idx], photos[idx]);
+            track.appendChild(slide);
+            pairedSlides.push(slide);
+          }
+          isPaired = true;
+        } else if (!mobileLayout.matches && isPaired) {
+          tickets.forEach((ticket) => ticketsParent.appendChild(ticket));
+          photos.forEach((photo) => track.appendChild(photo));
+          pairedSlides.forEach((slide) => slide.remove());
+          pairedSlides.length = 0;
+          isPaired = false;
+          track.scrollLeft = 0;
+        }
+
+        const slides = isPaired ? pairedSlides : photos;
+        markersNav.innerHTML = '';
+        activeIdx = 0;
+        dots = slides.map((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'story-photos-dot';
+          btn.setAttribute('aria-label', `История и фото ${idx + 1} из ${slides.length}`);
+          if (idx === 0) btn.setAttribute('aria-current', 'true');
+          btn.addEventListener('click', () => {
+            const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+            track.scrollTo({
+              left: Math.max(0, targetLeft),
+              behavior: reducedMotion.matches ? 'auto' : 'smooth'
+            });
+            setActive(idx);
+          });
+          markersNav.appendChild(btn);
+          return btn;
+        });
+      }
 
       function setActive(idx) {
         if (idx === activeIdx) return;
@@ -5227,6 +5255,7 @@
 
       function syncFromScroll() {
         raf = null;
+        const slides = isPaired ? pairedSlides : photos;
         const center = track.scrollLeft + track.clientWidth / 2;
         let bestIdx = 0;
         let bestDist = Infinity;
@@ -5244,6 +5273,9 @@
       track.addEventListener('scroll', () => {
         if (raf === null) raf = requestAnimationFrame(syncFromScroll);
       }, { passive: true });
+
+      arrangeSlides();
+      window.addEventListener('resize', arrangeSlides, { passive: true });
     }
 
     if (document.readyState === 'loading') {
