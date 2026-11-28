@@ -6776,8 +6776,7 @@ p,
   .section-eyebrow-row,
   .venue-card-inner > div:first-child,
   .timing-header-box .section-heading,
-  .dresscode-section .section-heading > .scrap-clip:last-child,
-  .rsvp-section > div:first-child > div:nth-child(2) {
+  .dresscode-section .section-heading > .scrap-clip:last-child {
     display: none !important;
   }
 
@@ -6954,7 +6953,7 @@ p,
     scroll-snap-align: center;
   }
 
-  /* 5. Нижняя навигация: строгий бумажный стиль без скруглений, читаемый шрифт 13px */
+  /* 5. Нижняя навигация остаётся горизонтальной лентой: все разделы доступны свайпом. */
   .floating-nav {
     width: calc(100dvw - 20px);
     max-width: 460px;
@@ -6999,7 +6998,7 @@ p,
 
 /* ========================================================
    МИНИМАЛИСТИЧНАЯ ПОЛИРОВКА МОБИЛЬНОЙ ВЕРСИИ:
-   - Просторный журнальный ритм (72px между секциями, единые отступы)
+   - Общий вертикальный ритм разделов и тач-отклик кнопок
    - Точки-маркеры под фото «Нашей истории» (1:1 в стиле карусели дресс-кода)
    - Мягкий тактильный :active-отклик кнопок на тач-экранах
    ======================================================== */
@@ -7105,6 +7104,137 @@ p,
   .story-video-toggle:active {
     transform: scale(0.97) !important;
     opacity: 0.9;
+  }
+
+  /* Общие мобильные значения и финальные уточнения компонентов. */
+  :root {
+    --mobile-section-gap: 48px;
+    --mobile-control-height: 44px;
+    --mobile-copy-size: 0.9rem;
+  }
+
+  .hero-section { margin-bottom: 40px !important; }
+
+  .story-section,
+  .venue-card-frame,
+  .timing-section,
+  .dresscode-section,
+  .details-faq-section,
+  .rsvp-section,
+  .guest-chat-section {
+    margin-block: var(--mobile-section-gap) !important;
+  }
+
+  .countdown-section { margin: var(--mobile-section-gap) auto 36px !important; }
+
+  /* Make secondary copy comfortable to read on a phone and avoid tiny labels. */
+  .timing-section .sm-timing__item .timing-text-box .bg-news-typewriter {
+    font-size: var(--mobile-copy-size) !important;
+    line-height: 1.4 !important;
+  }
+
+  .timing-section .sm-timing__item .item-top-row {
+    min-height: 68px !important;
+    padding-right: 88px !important;
+  }
+
+  .timing-section .sm-timing__item .timing-icon-cutout {
+    width: 76px !important;
+    height: 64px !important;
+  }
+
+  .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
+    width: 84px !important;
+    height: 58px !important;
+  }
+
+  .venue-address-text,
+  .dresscode-intro,
+  .rsvp-songs-hint,
+  .rsvp-deadline-badge {
+    font-size: max(var(--mobile-copy-size), 14px) !important;
+    line-height: 1.45 !important;
+  }
+
+  .drinks-chips {
+    justify-content: flex-start;
+  }
+
+  .chip-btn {
+    min-height: var(--mobile-control-height);
+  }
+
+  .dress-gender-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+  }
+
+  .dress-tab-btn {
+    width: 100%;
+    padding-inline: 8px !important;
+  }
+
+  .dress-carousel {
+    --slide-w: min(76vw, 300px) !important;
+  }
+
+  .dress-slide-zoom {
+    height: min(58vh, 290px) !important;
+  }
+
+  .story-photos-grid,
+  .dress-swatches-large,
+  .dress-carousel-track,
+  .floating-nav-strip {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rsvp-section,
+  .modal-box,
+  dialog.dress-lightbox {
+    max-width: calc(100vw - 24px);
+  }
+
+  .rsvp-input,
+  .rsvp-song-input,
+  .rsvp-textarea {
+    font-size: 16px !important;
+  }
+
+  .venue-location-actions .btn-paper-scrap,
+  .dress-carousel-arrow,
+  .dress-lightbox-close,
+  .dress-lightbox-nav {
+    min-height: var(--mobile-control-height);
+  }
+
+  .rsvp-section > div:first-child > div:nth-child(2) {
+    display: block !important;
+    margin: 0 auto 12px !important;
+    text-align: center;
+  }
+
+  .rsvp-section > div:first-child > div:nth-child(2) .clip-body {
+    max-width: calc(100vw - 64px);
+    white-space: normal;
+  }
+}
+
+@media (max-width: 365px) {
+  .timing-section .sm-timing__item .item-top-row {
+    min-height: 60px !important;
+    padding-right: 78px !important;
+  }
+
+  .timing-section .sm-timing__item .timing-icon-cutout {
+    width: 68px !important;
+    height: 56px !important;
+  }
+
+  .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
+    width: 74px !important;
+    height: 50px !important;
   }
 }
 

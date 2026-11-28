@@ -244,10 +244,17 @@ html.fonts-loading .envelope-stage {
   .envelope-screen { padding: 0; }
   .envelope-stage { width: 100%; height: 100svh; max-height: none; padding: max(80px, calc(env(safe-area-inset-top) + 48px)) max(16px, env(safe-area-inset-right)) max(35px, calc(env(safe-area-inset-bottom) + 16px)) max(16px, env(safe-area-inset-left)); }
   .envelope-intro { min-height: 76px; }
+  .envelope-intro h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    white-space: normal;
+  }
   .envelope-caption { min-height: 68px; }
   .envelope-eyebrow { font-size: 12px; margin-bottom: 13px; }
   .envelope-intro h2 > span { font-size: 29px; }
-  .envelope-intro h2 em { font-size: 38px; padding-left: 2px; }
+  .envelope-intro h2 em { font-size: 38px; padding-left: 0; }
   .envelope-box { width: min(440px, calc(100vw - 46px), calc((100svh - 240px) * 1.5)); }
   .envelope-letter { padding: 11px 9px; inset: 8px 5%; }
   .letter-top-label span { font-size: 12px; padding: 3px 8px 5px; }
