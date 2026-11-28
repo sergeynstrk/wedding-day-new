@@ -221,14 +221,17 @@ html.fonts-loading .envelope-stage {
 .wax-seal { display: block; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .wax-seal-image { display: block; width: clamp(72px, 13vw, 108px); height: auto; filter: drop-shadow(0 2px 2px rgba(46, 12, 20, 0.38)) drop-shadow(0 5px 8px rgba(38, 12, 18, 0.24)); transition: transform .2s ease, filter .2s ease; }
 .wax-seal:disabled { cursor: default; }
-.wax-seal:focus {
-  outline: none;
-}
+.wax-seal,
+.wax-seal:focus,
 .wax-seal:focus-visible {
-  outline: 3px solid #c9e0ec;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.envelope-screen.envelope-keyboard .wax-seal:focus-visible {
+  outline: 3px solid #c9e0ec !important;
   outline-offset: 6px;
 }
-.wax-seal:focus-visible .wax-seal-image {
+.envelope-screen.envelope-keyboard .wax-seal:focus-visible .wax-seal-image {
   filter: brightness(1.12) drop-shadow(0 3px 3px #41132145);
 }
 .envelope-caption { position: relative; z-index: 1; text-align: center; padding-top: 18px; min-height: 78px; }
@@ -242,22 +245,22 @@ html.fonts-loading .envelope-stage {
   .envelope-stage { width: 100%; height: 100svh; max-height: none; padding: max(80px, calc(env(safe-area-inset-top) + 48px)) max(16px, env(safe-area-inset-right)) max(35px, calc(env(safe-area-inset-bottom) + 16px)) max(16px, env(safe-area-inset-left)); }
   .envelope-intro { min-height: 76px; }
   .envelope-caption { min-height: 68px; }
-  .envelope-eyebrow { font-size: 10px; margin-bottom: 13px; }
+  .envelope-eyebrow { font-size: 12px; margin-bottom: 13px; }
   .envelope-intro h2 > span { font-size: 29px; }
   .envelope-intro h2 em { font-size: 38px; padding-left: 2px; }
   .envelope-box { width: min(440px, calc(100vw - 46px), calc((100svh - 240px) * 1.5)); }
   .envelope-letter { padding: 11px 9px; inset: 8px 5%; }
-  .letter-top-label span { font-size: 10px; padding: 3px 8px 5px; }
+  .letter-top-label span { font-size: 12px; padding: 3px 8px 5px; }
   .letter-names { gap: 7px; }
   .letter-note { margin-top: 9px; font-size: 18px; }
   .letter-date { font-size: 14px; padding: 3px 8px 5px; }
-  .letter-location { font-size: 10px; margin-top: 4px; }
+  .letter-location { font-size: 12px; margin-top: 4px; }
   .envelope-address { bottom: 18px; left: 18px; font-size: 21px; }
   .envelope-postmark { width: 54px; height: 54px; right: 16px; bottom: 15px; font-size: 8.5px; }
   .envelope-postmark b { font-size: 16px; }
   .envelope-postmark small { font-size: 8.5px; }
   .wax-seal-image { width: 78px; }
-  #envelopeOpenHint { font-size: 10px; }
+  #envelopeOpenHint { font-size: 12px; }
   .envelope-signature { font-size: 24px; }
 }
 @media (max-height: 560px) {

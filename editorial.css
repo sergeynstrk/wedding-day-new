@@ -6628,7 +6628,7 @@ p,
   }
 
   .countdown-label {
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
   }
 
   .rsvp-section > div:first-child > div:nth-child(2) .clip-body,
@@ -6715,7 +6715,7 @@ p,
   }
 }
 
-/* Кнопка паузы/воспроизведения для видео в «Нашей истории» (WCAG 2.2.2) */
+/* Кнопка паузы/воспроизведения для видео в «Нашей истории» — в едином коллажном стиле без скруглений */
 .photo-slot-video-frame {
   position: relative;
 }
@@ -6728,11 +6728,14 @@ p,
   min-width: 36px;
   min-height: 36px;
   padding: 0 8px;
-  border: 1.5px solid rgba(255, 250, 243, 0.72);
-  border-radius: 999px;
-  background: rgba(20, 16, 17, 0.72);
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--scissor-b);
+  background: #681427;
   color: #fffaf3;
+  font-family: 'Oswald', sans-serif;
   font-size: 12px;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
   touch-action: manipulation;
@@ -6747,12 +6750,12 @@ p,
 }
 
 /* ========================================================
-   РАЗГРУЗКА МОБИЛЬНОЙ ВЕРСИИ (<= 780px)
+   РАЗГРУЗКА МОБИЛЬНОЙ ВЕРСИИ (<= 780px) В ЕДИНОМ КОЛЛАЖНОМ СТИЛЕ
    1) Спокойная геометрия (без 60+ поворотов и лишних бейджей)
-   2) 100% ширины для Братцево и Тайминга + машинка в дорожке между усадьбами
-   3) Палитра дресс-кода — 1 горизонтальная свайп-лента вместо 5 рядов
-   4) Фото «Нашей истории» — горизонтальная scroll-snap карусель
-   5) Нижняя навигация — крупный читаемый горизонтальный скролл (>= 13px)
+   2) 100% ширины для Братцево и Тайминга, без машинки и шагающей пары
+   3) Палитра дресс-кода — 1 горизонтальная свайп-лента вырезных карточек
+   4) Фото «Нашей истории» — горизонтальная scroll-snap карусель строго по центру
+   5) Нижняя навигация — единый бумажный стиль без скруглений, крупный шрифт 13px
    ======================================================== */
 @media (max-width: 780px) {
   /* 1. Снимаем наклон вырезок/карточек и скрываем дублирующие eyebrow-бейджи */
@@ -6782,9 +6785,14 @@ p,
     margin-bottom: 18px !important;
   }
 
-  /* 2. Братцево и Тайминг на 100% ширины; машинка едет в свободном промежутке между усадьбами */
+  /* 2. Убираем машинку и шагающую пару с мобильного; Братцево и Тайминг на 100% ширины */
+  .venue-route-layer,
+  .wedding-couple-journey {
+    display: none !important;
+  }
+
   .venue-locations-stack {
-    gap: 112px !important;
+    gap: 44px !important;
   }
 
   .venue-location-main {
@@ -6808,10 +6816,6 @@ p,
 
   .venue-location-main .venue-photo-wrapper.venue-illustration {
     margin: 14px auto !important;
-  }
-
-  .wedding-couple-journey {
-    display: none !important;
   }
 
   .timing-header-box {
@@ -6841,12 +6845,18 @@ p,
   .timing-section .sm-timing__item {
     width: 100% !important;
     min-height: 0 !important;
-    padding: 14px 14px 14px 16px !important;
-    border-left: 3px solid rgba(207, 226, 235, 0.52);
-    background: rgba(255, 250, 243, 0.05);
-    border-radius: 4px;
+    padding: 0 0 18px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px dashed rgba(241, 236, 228, 0.28) !important;
+    background: transparent !important;
+    border-radius: 0 !important;
     align-items: flex-start !important;
     text-align: left !important;
+  }
+
+  .timing-section .sm-timing__item:last-child {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
   }
 
   .timing-section .sm-timing__item .item-top-row {
@@ -6856,16 +6866,16 @@ p,
   }
 
   .timing-section .sm-timing__item .timing-icon-cutout {
-    top: 10px !important;
-    right: 12px !important;
-    width: 56px !important;
-    height: 46px !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 58px !important;
+    height: 48px !important;
   }
 
   .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
-    width: 62px !important;
-    height: 42px !important;
-    top: 12px !important;
+    width: 64px !important;
+    height: 44px !important;
+    top: 2px !important;
   }
 
   .timing-section .sm-timing__item .timing-text-box {
@@ -6873,7 +6883,7 @@ p,
     max-width: 100% !important;
   }
 
-  /* 3. Дресс-код: 14 свотчей в одну компактную горизонтальную свайп-ленту вместо 5 рядов */
+  /* 3. Дресс-код: 14 свотчей в одну компактную горизонтальную свайп-ленту в фирменном бумажном стиле */
   .dress-swatches-large {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -6894,40 +6904,39 @@ p,
   }
 
   .dress-swatches-large .swatch-card {
-    flex: 0 0 74px !important;
+    flex: 0 0 86px !important;
     grid-column: auto !important;
-    padding: 6px 5px 7px !important;
+    padding: 6px 6px 8px !important;
     scroll-snap-align: start;
-    clip-path: none !important;
-    border-radius: 6px;
+    border-radius: 0 !important;
   }
 
   .dress-swatches-large .swatch-color {
-    width: 44px !important;
+    width: 100% !important;
     height: 44px !important;
-    margin: 0 auto 5px !important;
-    clip-path: none !important;
-    border-radius: 50%;
+    margin: 0 0 6px !important;
+    border-radius: 0 !important;
+    clip-path: var(--scissor-b) !important;
   }
 
   .dress-swatches-large .swatch-name {
-    font-size: 10.5px !important;
+    font-size: 12px !important;
     line-height: 1.15 !important;
     display: block;
   }
 
   .dress-swatches-large .swatch-card.swatch-forbidden-black {
     margin-left: 8px;
-    border-left: 2px dashed rgba(104, 20, 39, 0.35);
   }
 
-  /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель вместо 4 экранов вниз */
+  /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель с идеальной центровкой каждого кадра */
   .story-photos-grid {
+    --story-card-w: min(76dvw, 280px);
     display: flex !important;
     flex-wrap: nowrap !important;
-    gap: 12px !important;
+    gap: 14px !important;
     margin: 22px -16px 0 !important;
-    padding: 4px 16px 12px !important;
+    padding: 4px calc((100dvw - var(--story-card-w)) / 2) 12px !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -6940,13 +6949,14 @@ p,
   }
 
   .story-photos-grid .photo-slot-card.photo-slot-real {
-    flex: 0 0 78% !important;
-    max-width: 280px !important;
+    flex: 0 0 var(--story-card-w) !important;
+    width: var(--story-card-w) !important;
+    max-width: none !important;
     margin: 0 !important;
     scroll-snap-align: center;
   }
 
-  /* 5. Нижняя навигация: читаемый шрифт 13px с горизонтальным свайпом */
+  /* 5. Нижняя навигация: строгий бумажный стиль без скруглений, читаемый шрифт 13px */
   .floating-nav {
     width: calc(100dvw - 20px);
     max-width: 460px;
@@ -6959,6 +6969,7 @@ p,
     justify-content: flex-start !important;
     gap: 4px !important;
     padding: 4px 6px !important;
+    border-radius: 0 !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
@@ -6974,9 +6985,16 @@ p,
     flex: 0 0 auto !important;
     min-height: 44px !important;
     padding: 0 13px !important;
+    border-radius: 0 !important;
     font-size: 13px !important;
     letter-spacing: 0.02em !important;
     white-space: nowrap !important;
     scroll-snap-align: center;
+  }
+}
+
+@media (max-width: 365px) {
+  .story-photos-grid {
+    margin-inline: -12px !important;
   }
 }

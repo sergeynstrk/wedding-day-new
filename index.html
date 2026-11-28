@@ -3473,6 +3473,18 @@
 
         const midY = ((fRect.bottom + secRect.top) / 2) - sRect.top;
         isDesktopMode = window.innerWidth >= 781;
+        if (!isDesktopMode) {
+          layer.hidden = true;
+          car.hidden = true;
+          pathLength = 0;
+          carSamples = [];
+          if (coupleSvg) coupleSvg.hidden = true;
+          connLength = 0;
+          unifiedSamples = [];
+          placeCouple(0, 0, 0, 1, false);
+          return;
+        }
+        layer.hidden = false;
         let d = "";
 
         if (isDesktopMode) {
@@ -3783,11 +3795,16 @@
 
       function draw(now) {
         frame = null;
-        if (!pathLength) buildPath();
-        if (!pathLength) return;
-
         const sy = window.scrollY || window.pageYOffset || 0;
         const vh = window.innerHeight || 800;
+
+        if (!isDesktopMode) {
+          if (!geo.itemTops.length) buildPath();
+          updateTimingHighlights(null, sy, vh);
+          return;
+        }
+        if (!pathLength) buildPath();
+        if (!pathLength) return;
 
         if (prefersReduced.matches) {
           placeCar(1);
