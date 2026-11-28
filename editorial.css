@@ -4408,9 +4408,13 @@ html:not(.envelope-active) .hero-garland-img {
     order: 0;
   }
 
-  .story-tickets,
-  .future-photos-grid.story-photos-grid {
+  .story-tickets {
     display: contents !important;
+  }
+
+  .future-photos-grid.story-photos-grid {
+    display: flex !important;
+    order: 8;
   }
 
   .story-section .story-ticket {
@@ -7048,6 +7052,7 @@ p,
   /* Точки-маркеры под фото «Нашей истории» */
   .story-photos-markers {
     display: flex;
+    order: 9;
     align-items: center;
     justify-content: center;
     gap: 2px;
