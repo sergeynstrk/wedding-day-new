@@ -5336,6 +5336,7 @@ dialog.dress-lightbox {
   color: #141011;
   box-shadow: 0 24px 60px rgba(12, 3, 6, 0.65);
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 dialog.dress-lightbox::backdrop {
@@ -5537,17 +5538,23 @@ dialog.dress-lightbox::backdrop {
    ======================================================== */
 #rsvpSongsGroup {
   overflow: hidden;
-  max-height: 760px;
+  block-size: auto;
   opacity: 1;
-  transition: max-height 0.34s ease, opacity 0.24s ease, margin 0.28s ease;
+  transition: block-size 0.34s ease, opacity 0.24s ease;
 }
 
 #rsvpSongsGroup.is-collapsed {
-  max-height: 0;
+  block-size: 0;
   opacity: 0;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rsvpSongsGroup {
+    transition: none;
+  }
 }
 
 .rsvp-songs-hint {
@@ -6705,5 +6712,271 @@ p,
   .countdown-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
+  }
+}
+
+/* Кнопка паузы/воспроизведения для видео в «Нашей истории» (WCAG 2.2.2) */
+.photo-slot-video-frame {
+  position: relative;
+}
+
+.story-video-toggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1.5px solid rgba(255, 250, 243, 0.72);
+  border-radius: 999px;
+  background: rgba(20, 16, 17, 0.72);
+  color: #fffaf3;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-video-toggle:focus-visible {
+  outline: 2px solid #c9e0ec;
+  outline-offset: 2px;
+}
+
+/* ========================================================
+   РАЗГРУЗКА МОБИЛЬНОЙ ВЕРСИИ (<= 780px)
+   1) Спокойная геометрия (без 60+ поворотов и лишних бейджей)
+   2) 100% ширины для Братцево и Тайминга + машинка в дорожке между усадьбами
+   3) Палитра дресс-кода — 1 горизонтальная свайп-лента вместо 5 рядов
+   4) Фото «Нашей истории» — горизонтальная scroll-snap карусель
+   5) Нижняя навигация — крупный читаемый горизонтальный скролл (>= 13px)
+   ======================================================== */
+@media (max-width: 780px) {
+  /* 1. Снимаем наклон вырезок/карточек и скрываем дублирующие eyebrow-бейджи */
+  .scrap-clip,
+  .cute-scribble,
+  .story-ticket,
+  .faq-scrap-card,
+  .photo-slot-card,
+  .countdown-card,
+  .btn-paper-scrap,
+  .dress-folder-sheet,
+  .dress-folder-body::before,
+  .dress-swatches-large .swatch-card,
+  .couple-photo-inner {
+    transform: none !important;
+  }
+
+  .section-eyebrow-row,
+  .venue-card-inner > div:first-child,
+  .timing-header-box .section-heading,
+  .dresscode-section .section-heading > .scrap-clip:last-child,
+  .rsvp-section > div:first-child > div:nth-child(2) {
+    display: none !important;
+  }
+
+  .rsvp-section > div:first-child {
+    margin-bottom: 18px !important;
+  }
+
+  /* 2. Братцево и Тайминг на 100% ширины; машинка едет в свободном промежутке между усадьбами */
+  .venue-locations-stack {
+    gap: 112px !important;
+  }
+
+  .venue-location-main {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 12px !important;
+    text-align: center !important;
+  }
+
+  .venue-location-main .venue-heading,
+  .venue-location-main .venue-location-kicker,
+  .venue-location-main .venue-location-desc {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+
+  .venue-location-main .venue-address-bar,
+  .venue-location-main .venue-location-actions {
+    justify-content: center !important;
+  }
+
+  .venue-location-main .venue-photo-wrapper.venue-illustration {
+    margin: 14px auto !important;
+  }
+
+  .wedding-couple-journey {
+    display: none !important;
+  }
+
+  .timing-header-box {
+    padding-left: 0 !important;
+    text-align: center !important;
+    margin-bottom: 22px !important;
+  }
+
+  .timing-header-box > div:nth-child(2),
+  .timing-header-box .cute-scribble {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+
+  .ll-timeline {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    min-height: 0 !important;
+    padding: 8px 0 4px !important;
+  }
+
+  .ob-timeline-line {
+    display: none !important;
+  }
+
+  .timing-section .sm-timing__item {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 14px 14px 14px 16px !important;
+    border-left: 3px solid rgba(207, 226, 235, 0.52);
+    background: rgba(255, 250, 243, 0.05);
+    border-radius: 4px;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .timing-section .sm-timing__item .item-top-row {
+    padding-right: 68px !important;
+    min-height: 44px !important;
+    flex-direction: row !important;
+  }
+
+  .timing-section .sm-timing__item .timing-icon-cutout {
+    top: 10px !important;
+    right: 12px !important;
+    width: 56px !important;
+    height: 46px !important;
+  }
+
+  .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
+    width: 62px !important;
+    height: 42px !important;
+    top: 12px !important;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box {
+    align-items: flex-start !important;
+    max-width: 100% !important;
+  }
+
+  /* 3. Дресс-код: 14 свотчей в одну компактную горизонтальную свайп-ленту вместо 5 рядов */
+  .dress-swatches-large {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    max-width: none !important;
+    margin: 14px -12px 16px !important;
+    padding: 6px 12px 10px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .dress-swatches-large::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dress-swatches-large .swatch-card {
+    flex: 0 0 74px !important;
+    grid-column: auto !important;
+    padding: 6px 5px 7px !important;
+    scroll-snap-align: start;
+    clip-path: none !important;
+    border-radius: 6px;
+  }
+
+  .dress-swatches-large .swatch-color {
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 auto 5px !important;
+    clip-path: none !important;
+    border-radius: 50%;
+  }
+
+  .dress-swatches-large .swatch-name {
+    font-size: 10.5px !important;
+    line-height: 1.15 !important;
+    display: block;
+  }
+
+  .dress-swatches-large .swatch-card.swatch-forbidden-black {
+    margin-left: 8px;
+    border-left: 2px dashed rgba(104, 20, 39, 0.35);
+  }
+
+  /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель вместо 4 экранов вниз */
+  .story-photos-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    margin: 22px -16px 0 !important;
+    padding: 4px 16px 12px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .story-photos-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-photos-grid .photo-slot-card.photo-slot-real {
+    flex: 0 0 78% !important;
+    max-width: 280px !important;
+    margin: 0 !important;
+    scroll-snap-align: center;
+  }
+
+  /* 5. Нижняя навигация: читаемый шрифт 13px с горизонтальным свайпом */
+  .floating-nav {
+    width: calc(100dvw - 20px);
+    max-width: 460px;
+  }
+
+  .floating-nav-strip {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 4px 6px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .floating-nav-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .floating-nav-link {
+    flex: 0 0 auto !important;
+    min-height: 44px !important;
+    padding: 0 13px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+    scroll-snap-align: center;
   }
 }

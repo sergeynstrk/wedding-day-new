@@ -1415,7 +1415,7 @@
             style="font-size: 1.85rem; padding: 8px 22px;">Сергей</span>
         </span>
         <span class="scrap-clip" style="transform: rotate(3deg);">
-          <span class="clip-body cut-scissor-4 bg-burgundy-rich" style="font-size: 1.5rem; padding: 8px 16px;">&</span>
+          <span class="clip-body cut-scissor-4 bg-burgundy-rich" style="font-size: 1.5rem; padding: 8px 16px;">&amp;</span>
         </span>
         <span class="scrap-clip" style="transform: rotate(-1.5deg);">
           <span class="clip-body cut-scissor-5 bg-blue-powder" style="font-size: 1.85rem; padding: 8px 22px;">Юлия</span>
@@ -1429,7 +1429,7 @@
         </span>
       </div>
       <div class="hero-details">
-        <time datetime="2027-08-05T12:30:00+03:00">5 августа 2027 · с 12:30</time>
+        <time datetime="2027-08-05T12:30:00+03:00">5&nbsp;августа 2027 · с&nbsp;12:30</time>
         <a href="#venue" class="hero-venue-link">Москва · усадьба Братцево ↓</a>
       </div>
     </section>
@@ -1577,10 +1577,12 @@
         <figure class="photo-slot-card slot-tilt-4 photo-slot-real">
           <img class="applique-pin" src="./assets/keepsakes/paper-pin.webp" alt="" width="160" height="160"
             loading="lazy" decoding="async" aria-hidden="true">
-          <div class="photo-slot-frame">
-            <video src="./assets/story-video-04.mp4" poster="./assets/story-photo-04.webp"
+          <div class="photo-slot-frame photo-slot-video-frame">
+            <video id="storyVideo04" src="./assets/story-video-04.mp4" poster="./assets/story-photo-04.webp"
               autoplay muted loop playsinline preload="metadata"
               aria-label="Наше видео 04 — Сергей и Юлия"></video>
+            <button type="button" id="storyVideoToggle" class="story-video-toggle"
+              aria-label="Поставить видео на паузу">❚❚</button>
           </div>
           <figcaption class="photo-slot-caption">Наше фото · 04 ♡</figcaption>
         </figure>
@@ -2597,7 +2599,7 @@
           </div>
           <div class="rsvp-deadline-row">
             <span class="scrap-clip" style="transform: rotate(-0.8deg);">
-              <span class="clip-body cut-scissor-3 rsvp-deadline-badge">Будем ждать ваш ответ до 1 июля 2027</span>
+              <span class="clip-body cut-scissor-3 rsvp-deadline-badge">Будем ждать ваш ответ до 1&nbsp;июля 2027</span>
             </span>
           </div>
         </div>
@@ -2746,7 +2748,7 @@
             <label for="guestComment" class="scrap-clip" style="transform: rotate(1deg); cursor: pointer;">
               <span id="rsvpCommentLabel" class="clip-body cut-scissor-1 bg-news-typewriter">5. ОСОБЫЕ ПОЖЕЛАНИЯ:</span>
             </label>
-            <textarea id="guestComment" name="guestComment" rows="2" class="rsvp-input rsvp-textarea"
+            <textarea id="guestComment" name="guestComment" rows="2" autocomplete="off" class="rsvp-input rsvp-textarea"
               placeholder="Особое меню, аллергия или пожелания для пары…"></textarea>
           </div>
 
@@ -2861,12 +2863,12 @@
 
   <!-- Нативное модальное окно подтверждения с полезными действиями -->
   <dialog class="rsvp-dialog modal-box" id="successModal" closedby="any" aria-labelledby="successModalTitle">
-    <h1 class="rsvp-dialog-heading">
+    <h2 class="rsvp-dialog-heading">
       <span class="scrap-clip" style="transform: rotate(-2deg);">
         <span id="successModalTitle" class="clip-body cut-scissor-1 bg-burgundy-rich"
           style="font-size: 1.8rem; padding: 10px 22px;">ОТВЕТ ОТПРАВЛЕН!</span>
       </span>
-    </h1>
+    </h2>
     <p id="successModalDesc"
       style="font-size: 1.05rem; margin: 18px 0 20px; line-height: 1.6; color: var(--ink-soft); font-weight: 500;">
       Ваш ответ успешно доставлен Сергею и Юлии! Спасибо, мы с нетерпением ждём встречи с вами.
@@ -2889,7 +2891,7 @@
       </span>
     </div>
     <form method="dialog" class="modal-close-form">
-      <button type="submit" class="btn-paper-scrap btn-paper-burgundy" autofocus>
+      <button type="submit" class="btn-paper-scrap btn-paper-burgundy">
         ОТЛИЧНО, ЗАКРЫТЬ
       </button>
     </form>
@@ -3560,30 +3562,26 @@
           pathLength = trackPath.getTotalLength();
           exitStartFrac = pathLength > 0 ? clamp01(preExitLen / pathLength) : 0.8;
         } else {
-          // Единая свободная 60px-полоса слева вдоль Братцево:
-          // сверхгладкий плавный заезд от Муравьёвых (R > 200px) -> мягкая дуга вдоль Братцево (R > 500px) -> парковка строго вниз (90°)
-          const xLane = window.innerWidth <= 365 ? 25 : 29;
-          const xStart = xLane + 40;
-          const yStart = (fRect.bottom - sRect.top) + 10;
-          const yEnter = Math.max(yStart + 128, (secRect.top - sRect.top) + 64);
-          const yPark = Math.max(yEnter + 180, (secRect.bottom - sRect.top) - 34);
-          const yMid = (yEnter + yPark) * 0.5;
-          carStartLocal = [xStart, yStart];
-          carEndLocal = [xLane, yPark];
+          // На мобильном машинка едет по свободной дуге-дорожке МЕЖДУ Усадьбой Муравьёвых и Усадьбой Братцево,
+          // не отнимая боковую ширину у карточек (100% ширины контента).
+          const yTop = (fRect.bottom - sRect.top) + 14;
+          const yBot = Math.max(yTop + 72, (secRect.top - sRect.top) - 18);
+          const yMid = (yTop + yBot) * 0.5;
+          const xStart = Math.max(28, W * 0.16);
+          const xEnd = W * 0.5;
+          const xBend = Math.min(W - 28, W * 0.72);
+          carStartLocal = [xStart, yTop];
+          carEndLocal = [xEnd, yBot];
 
-          const preParkD = [
-            `M ${xStart.toFixed(1)} ${yStart.toFixed(1)}`,
-            `C ${xStart.toFixed(1)} ${(yStart + (yEnter - yStart) * 0.48).toFixed(1)}, ${xLane.toFixed(1)} ${(yStart + (yEnter - yStart) * 0.52).toFixed(1)}, ${xLane.toFixed(1)} ${yEnter.toFixed(1)}`,
-            `C ${(xLane - 6).toFixed(1)} ${(yEnter + (yMid - yEnter) * 0.5).toFixed(1)}, ${(xLane + 6).toFixed(1)} ${(yEnter + (yMid - yEnter) * 0.5).toFixed(1)}, ${xLane.toFixed(1)} ${yMid.toFixed(1)}`
-          ].join(" ");
+          const preParkD = `M ${xStart.toFixed(1)} ${yTop.toFixed(1)} C ${(xStart + (xBend - xStart) * 0.55).toFixed(1)} ${(yTop + 4).toFixed(1)}, ${xBend.toFixed(1)} ${(yTop + (yMid - yTop) * 0.35).toFixed(1)}, ${xBend.toFixed(1)} ${yMid.toFixed(1)}`;
           trackPath.setAttribute("d", preParkD);
           const preParkLen = trackPath.getTotalLength();
 
-          const parkSeg = `C ${(xLane - 4).toFixed(1)} ${(yMid + (yPark - yMid) * 0.5).toFixed(1)}, ${xLane.toFixed(1)} ${(yPark - (yPark - yMid) * 0.35).toFixed(1)}, ${xLane.toFixed(1)} ${yPark.toFixed(1)}`;
+          const parkSeg = `C ${xBend.toFixed(1)} ${(yMid + (yBot - yMid) * 0.55).toFixed(1)}, ${xEnd.toFixed(1)} ${(yBot - (yBot - yMid) * 0.48).toFixed(1)}, ${xEnd.toFixed(1)} ${yBot.toFixed(1)}`;
           d = `${preParkD} ${parkSeg}`;
           trackPath.setAttribute("d", d);
           pathLength = trackPath.getTotalLength();
-          exitStartFrac = pathLength > 0 ? clamp01(preParkLen / pathLength) : 0.72;
+          exitStartFrac = pathLength > 0 ? clamp01(preParkLen / pathLength) : 0.62;
         }
 
         progressPath.setAttribute("d", d);
@@ -3687,30 +3685,14 @@
               }
               connD = segs.join(" ");
             } else {
-              // На мобильном пара выходит прямо перед капотом в той же левой 60px-полосе
-              // и бесшовно с огромным радиусом кривизны (R > 350px) переходит в волны тайминга!
-              const p0x = (sRect.left - cRect.left) + carEndLocal[0];
-              const p0y = (sRect.top - cRect.top) + carEndLocal[1] + 22;
-              const tlStartX = tlX(41.19);
-              const tlStartY = tlY(4.43);
-              const dyMob = Math.max(80, tlStartY - p0y);
-
-              const mobBypass = [
-                `M ${p0x.toFixed(1)} ${p0y.toFixed(1)}`,
-                `C ${p0x.toFixed(1)} ${(p0y + dyMob * 0.45).toFixed(1)}, ${tlStartX.toFixed(1)} ${(tlStartY - dyMob * 0.45).toFixed(1)}, ${tlStartX.toFixed(1)} ${tlStartY.toFixed(1)}`
-              ];
-              coupleTrack.setAttribute("d", mobBypass.join(" "));
-              bypassLen = coupleTrack.getTotalLength();
-              bypassStartY = p0y;
-              bypassEndY = tlStartY;
-
-              const segs = [...mobBypass];
-              for (let i = 0; i < TL_WAVES.length; i += 1) {
-                segs.push(waveSeg(TL_WAVES[i]));
-              }
-              connD = segs.join(" ");
+              // На мобильном убираем боковую дорожку шагающей пары, чтобы тайминг занимал 100% ширины без тесноты
+              coupleSvg.hidden = true;
+              connLength = 0;
+              unifiedSamples = [];
+              placeCouple(0, 0, 0, 1, false);
             }
 
+            if (connD) {
             const svgH = Math.max((tlRect.bottom - cRect.top) + 80, 400);
             coupleSvg.setAttribute("viewBox", `0 0 ${maxX.toFixed(1)} ${svgH.toFixed(1)}`);
             coupleSvg.setAttribute("width", String(Math.ceil(maxX)));
@@ -3740,6 +3722,7 @@
                 }
                 unifiedSamples.push({ s, x: pt.x, y: pt.y, mappedY });
               }
+            }
             }
           } else {
             coupleSvg.hidden = true;
@@ -5150,16 +5133,52 @@
       }, { passive: true });
     }
 
+    function initStoryVideoControls() {
+      const video = document.getElementById('storyVideo04');
+      const toggle = document.getElementById('storyVideoToggle');
+      if (!video || !toggle) return;
+
+      const syncLabel = () => {
+        const paused = video.paused;
+        toggle.textContent = paused ? '▶' : '❚❚';
+        toggle.setAttribute('aria-label', paused ? 'Воспроизвести видео' : 'Поставить видео на паузу');
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reducedMotion.matches) {
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+      reducedMotion.addEventListener?.('change', (e) => {
+        if (e.matches) video.pause();
+        syncLabel();
+      });
+
+      toggle.addEventListener('click', () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+
+      video.addEventListener('play', syncLabel);
+      video.addEventListener('pause', syncLabel);
+      syncLabel();
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         initCopyButtons();
         initDresscodePaletteSync();
         initFloatingNav();
+        initStoryVideoControls();
       });
     } else {
       initCopyButtons();
       initDresscodePaletteSync();
       initFloatingNav();
+      initStoryVideoControls();
     }
   </script>
   <!-- Вспомогательные библиотеки для 3D-анимации конверта и салюта конфетти -->
