@@ -6942,7 +6942,6 @@ p,
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    touch-action: pan-x;
   }
 
   .story-photos-grid::-webkit-scrollbar {
