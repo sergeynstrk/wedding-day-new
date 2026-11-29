@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129bn">
+  <link rel="stylesheet" href="editorial.css?v=20261129bp">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -3491,7 +3491,7 @@
       }
 
       function layoutPaperTrail(prefix, origin, width, height) {
-        const padding = 20;
+        const padding = 320;
         const paper = paperSurfaces.map(surface => {
           const rect = surface.getBoundingClientRect();
           const x = rect.left - origin.left;
@@ -3670,8 +3670,8 @@
           const bRight = bRect.right - sRect.left;
           const bTop = bRect.top - sRect.top;
 
-          const startPt = [mLeft - 56, mTop + mRect.height * 0.62];
-          const endPt = [bRight + 68, bTop + bRect.height * 0.66];
+          const startPt = [mLeft - 56, mTop + mRect.height - 24];
+          const endPt = [bRight + 68, bTop + bRect.height - 24];
           carStartLocal = startPt;
           carEndLocal = endPt;
 
@@ -3784,10 +3784,8 @@
           }
         }
 
-        if (!isDesktopMode) {
-          layoutPaperTrail("venueTire", sRect, W, H);
-          buildTrail(tireTrail, trackPath, pathLength, tirePrint, 11.5);
-        }
+        layoutPaperTrail("venueTire", sRect, W, H);
+        buildTrail(tireTrail, trackPath, pathLength, tirePrint, 11.5);
 
         // Строим ЕДИНЫЙ непрерывный <path> от бампера машинки (в обход заголовка «ТАЙМИНГ» справа)
         // и дальше через все волны тайминга до самого финала — без стыков и смены цвета/толщины
@@ -3911,13 +3909,11 @@
             coupleTrack.setAttribute("d", connD);
             coupleProgress.setAttribute("d", connD);
             connLength = coupleTrack.getTotalLength();
-            if (!isDesktopMode) {
-              layoutPaperTrail("coupleFoot", cRect, Math.ceil(maxX), Math.ceil(svgH));
-              buildTrail(footTrail, coupleTrack, connLength, (index) => {
-                const offset = index % 2 ? 2.5 : -2.5;
-                return heelPrint(-5 + offset) + footprint(5 - offset);
-              });
-            }
+            layoutPaperTrail("coupleFoot", cRect, Math.ceil(maxX), Math.ceil(svgH));
+            buildTrail(footTrail, coupleTrack, connLength, (index) => {
+              const offset = index % 2 ? 2.5 : -2.5;
+              return heelPrint(-5 + offset) + footprint(5 - offset);
+            });
             coupleProgress.style.strokeDasharray = `${connLength}`;
             coupleProgress.style.strokeDashoffset = `${connLength}`;
 
@@ -3957,22 +3953,18 @@
         const steerToFront = smoothstep(exitStartFrac, Math.min(0.97, exitStartFrac + 0.16), p);
         const parkMorph = smoothstep(Math.min(0.92, exitStartFrac + 0.02), 0.995, p);
         const departure = smoothstep(0, 0.15, p);
-        const morph = isDesktopMode ? parkMorph : Math.max(1 - departure, parkMorph);
+        const morph = Math.max(1 - departure, parkMorph);
         const relDeg = ((pt.angle - 90 + 540) % 360) - 180;
-        const steering = isDesktopMode ? 1 - steerToFront : departure * (1 - parkMorph);
+        const steering = departure * (1 - parkMorph);
         const rotDeg = relDeg * steering;
 
         projectCar3D(morph);
 
         car.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(2)}deg)`;
         car.hidden = false;
-        if (isDesktopMode) {
-          progressPath.style.strokeDashoffset = `${(pathLength * (1 - p)).toFixed(1)}`;
-        } else {
-          const rearOffset = 26 - 17 * morph;
-          const traveled = Math.max(0, p * pathLength - rearOffset);
-          revealTrail(tireTrail, traveled);
-        }
+        const rearOffset = 26 - 17 * morph;
+        const traveled = Math.max(0, p * pathLength - rearOffset);
+        revealTrail(tireTrail, traveled);
       }
 
       function placeCouple(wx, wy, opacity, scale, walking) {
@@ -4019,7 +4011,7 @@
             const position = isDesktopMode ? connLength * 0.5 : arcLengthAtY(geo.tlTop - geo.canvasTop);
             const pt = sampleCoupleAt(position);
             placeCouple(pt.x, pt.y, 1, 1, false);
-            if (!isDesktopMode) revealTrail(footTrail, position - 5);
+            revealTrail(footTrail, position - 5);
             updateTimingHighlights(null, sy, vh);
           }
           return;
@@ -4103,11 +4095,7 @@
             needsMoreFrames = true;
           }
 
-          if (isDesktopMode) {
-            coupleProgress.style.strokeDashoffset = `${Math.max(0, connLength - connCurrent).toFixed(1)}`;
-          } else {
-            revealTrail(footTrail, visible > 0 ? connCurrent - 5 : 0);
-          }
+          revealTrail(footTrail, visible > 0 ? connCurrent - 5 : 0);
 
           const pt = sampleCoupleAt(connCurrent);
           const wx = pt.x;

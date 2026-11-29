@@ -5729,18 +5729,14 @@ dialog.dress-lightbox::backdrop {
   pointer-events: none;
 }
 
-.venue-route-track {
-  stroke: rgba(214, 232, 240, 0.34);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 8 7;
+.venue-route-track,
+.wedding-couple-journey .couple-connector-track {
+  stroke: none;
 }
 
-.venue-route-progress {
-  stroke: #cfe2eb;
-  stroke-width: 3.4;
-  stroke-linecap: round;
-  filter: drop-shadow(0 2px 6px rgba(18, 4, 9, 0.45));
+.venue-route-progress,
+.couple-connector-progress {
+  display: none !important;
 }
 
 .venue-route-car {
@@ -5765,7 +5761,27 @@ dialog.dress-lightbox::backdrop {
 }
 
 .mobile-route-trail {
-  display: none;
+  display: inline;
+}
+
+.tire-trail {
+  fill: var(--tire-color, #f1ece4);
+  fill-opacity: var(--tire-opacity, 0.46);
+}
+
+.tire-on-paper {
+  --tire-color: #422a25;
+  --tire-opacity: 0.58;
+}
+
+.foot-trail {
+  fill: var(--foot-color, #f1ece4);
+  fill-opacity: var(--foot-opacity, 0.28);
+}
+
+.foot-on-paper {
+  --foot-color: #422a25;
+  --foot-opacity: 0.45;
 }
 
 .timing-finale-short {
