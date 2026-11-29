@@ -7597,6 +7597,25 @@ p,
     display: inline;
   }
 
+  .gallery-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid #dfc6c8;
+    background: #681427;
+    color: #fffaf3;
+    font: 600 0.82rem/1.2 system-ui, sans-serif;
+    white-space: nowrap;
+    transform: none;
+    cursor: pointer;
+    position: relative;
+    z-index: 3;
+  }
+
   .dress-carousel .dress-carousel-arrow {
     display: inline-flex;
     align-items: center;
