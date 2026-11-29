@@ -3871,13 +3871,16 @@
                 segments.push(descendingWave(laneX, y, end, index % 2 ? -5 : 5));
                 y = end;
               });
-              const finishX = tlRect.left - cRect.left + tlRect.width * 0.46;
-              segments.push(descendingCurve(laneX, y, finishX, timingEnd));
+              const belowItemY = y + 18;
+              const finishY = Math.max(belowItemY + 26, timingEnd + 18);
+              const finishX = tlRect.left - cRect.left + tlRect.width * 0.5;
+              segments.push(descendingWave(laneX, y, belowItemY, 3));
+              segments.push(descendingCurve(laneX, belowItemY, finishX, finishY));
               connD = segments.join(" ");
             }
 
             if (connD) {
-            const svgH = Math.max((tlRect.bottom - cRect.top) + 80, 400);
+            const svgH = Math.max((tlRect.bottom - cRect.top) + 100, 400);
             coupleSvg.setAttribute("viewBox", `0 0 ${maxX.toFixed(1)} ${svgH.toFixed(1)}`);
             coupleSvg.setAttribute("width", String(Math.ceil(maxX)));
             coupleSvg.setAttribute("height", String(Math.ceil(svgH)));
