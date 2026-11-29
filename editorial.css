@@ -5752,6 +5752,14 @@ dialog.dress-lightbox::backdrop {
   overflow: visible;
 }
 
+.mobile-route-trail {
+  display: none;
+}
+
+.timing-finale-short {
+  display: none;
+}
+
 @media (max-width: 780px) {
   .venue-route-car {
     width: 48px;
@@ -5765,17 +5773,38 @@ dialog.dress-lightbox::backdrop {
     height: 78px;
   }
 
-  /* На мобильном не перерисовываем гигантский 2600px SVG через stroke-dashoffset каждый кадр:
-     оставляем чёткую статичную пунктирную дорогу, а двигаются только два маленьких GPU-слоя (машинка и пара) -> чистые 60fps */
   .venue-route-track,
-  .couple-connector-track {
-    stroke: rgba(241, 236, 228, 0.48);
-    stroke-width: 2.6;
+  .wedding-couple-journey .couple-connector-track {
+    stroke: none;
   }
 
   .venue-route-progress,
   .couple-connector-progress {
     display: none !important;
+  }
+
+  .mobile-route-trail {
+    display: inline;
+  }
+
+  .tire-trail {
+    fill: var(--tire-color, #f1ece4);
+    fill-opacity: var(--tire-opacity, 0.46);
+  }
+
+  .tire-on-paper {
+    --tire-color: #422a25;
+    --tire-opacity: 0.58;
+  }
+
+  .foot-trail {
+    fill: var(--foot-color, #f1ece4);
+    fill-opacity: var(--foot-opacity, 0.28);
+  }
+
+  .foot-on-paper {
+    --foot-color: #422a25;
+    --foot-opacity: 0.4;
   }
 }
 
@@ -5877,6 +5906,29 @@ dialog.dress-lightbox::backdrop {
 
   .wedding-couple-walker.is-walking svg {
     animation: coupleWalkBob 0.44s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 780px) and (prefers-reduced-motion: no-preference) {
+  .wedding-couple-journey .wedding-couple-walker :is(.walker-leg-a, .walker-leg-b, .couple-skirt, svg) {
+    animation: none;
+    transition: none;
+  }
+
+  .wedding-couple-walker .walker-leg-a {
+    transform: rotate(var(--walk-stride, 0deg));
+  }
+
+  .wedding-couple-walker .walker-leg-b {
+    transform: rotate(var(--walk-counter-stride, 0deg));
+  }
+
+  .wedding-couple-walker .couple-skirt {
+    transform: rotate(var(--walk-sway, 0deg));
+  }
+
+  .wedding-couple-walker svg {
+    transform: translateY(var(--walk-lift, 0px));
   }
 }
 
@@ -6756,7 +6808,7 @@ p,
 /* ========================================================
    РАЗГРУЗКА МОБИЛЬНОЙ ВЕРСИИ (<= 780px) В ЕДИНОМ КОЛЛАЖНОМ СТИЛЕ
    1) Спокойная геометрия (без 60+ поворотов и лишних бейджей)
-   2) 100% ширины для Братцево и Тайминга, без машинки и шагающей пары
+   2) Вертикальные карточки Братцево и Тайминга
    3) Палитра дресс-кода — 1 горизонтальная свайп-лента вырезных карточек
    4) Фото «Нашей истории» — горизонтальная scroll-snap карусель строго по центру
    5) Нижняя навигация — единый бумажный стиль без скруглений, крупный шрифт 13px
@@ -6786,12 +6838,6 @@ p,
 
   .rsvp-section > div:first-child {
     margin-bottom: 18px !important;
-  }
-
-  /* 2. Убираем машинку и шагающую пару с мобильного; Братцево и Тайминг на 100% ширины */
-  .venue-route-layer,
-  .wedding-couple-journey {
-    display: none !important;
   }
 
   .venue-locations-stack {
@@ -7044,7 +7090,7 @@ p,
   }
 
   .venue-locations-stack {
-    gap: 56px !important;
+    gap: clamp(218px, 65vw, 465px) !important;
   }
 
   .story-ticket-text,
@@ -7379,5 +7425,313 @@ p,
   .reopen-envelope-btn:active,
   .story-video-toggle:active {
     transform: none !important;
+  }
+}
+
+.mobile-gallery-controls,
+.mobile-gallery-word {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  #storyPhotosMarkers,
+  .desktop-nav-word,
+  .floating-nav-link:is([href="#story"], [href="#dresscode"], [href="#details"]),
+  .dress-carousel-markers,
+  .dress-swipe-hint {
+    display: none !important;
+  }
+
+  .floating-nav-strip {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible !important;
+    touch-action: auto;
+  }
+
+  .floating-nav-link {
+    justify-content: center;
+    padding-inline: 4px !important;
+    font-size: 14px !important;
+  }
+
+  .dress-carousel-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .story-step-controls.is-ready {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    order: 9;
+    align-self: center;
+  }
+
+  .story-step-arrow {
+    display: grid;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #681427;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .story-step-arrow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #f6f1e8;
+    background-image: var(--cut-paper-grain);
+    clip-path: var(--scissor-a);
+  }
+
+  .story-step-arrow[data-step="1"]::before {
+    clip-path: var(--scissor-b);
+  }
+
+  .story-step-arrow:active:not(:disabled)::before {
+    background-color: #e8dac7;
+  }
+
+  .story-step-arrow:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .mobile-gallery-word {
+    display: inline;
+  }
+
+  .gallery-step,
+  .dress-carousel .dress-carousel-arrow {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 1px solid #dfc6c8;
+    background: #681427;
+    color: #fffaf3;
+    font: 600 0.9375rem/1.2 system-ui, sans-serif;
+    transform: none;
+    cursor: pointer;
+  }
+
+  .gallery-step:disabled,
+  .dress-carousel .dress-carousel-arrow:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  .gallery-step:focus-visible,
+  .story-step-arrow:focus-visible {
+    outline: 2px solid #fffaf3;
+    outline-offset: 2px;
+  }
+
+  .gallery-count {
+    white-space: nowrap;
+    font: 500 0.875rem/1.2 system-ui, sans-serif;
+    text-align: center;
+  }
+
+  .story-photos-grid {
+    --story-screen-height: 100vh;
+    --story-screen-height: 100svh;
+    /* Высота карточки измеряется после переноса строк. Запас оставлен для панели и кнопок. */
+    --story-media-height: clamp(72px, calc(var(--story-screen-height) - var(--story-ticket-height, 220px) - 150px - env(safe-area-inset-bottom, 0px)), 340px);
+    align-items: flex-start;
+    padding-block: 4px !important;
+  }
+
+  .story-carousel-slide {
+    grid-template-rows: auto auto;
+  }
+
+  .story-carousel-slide > .story-ticket {
+    height: auto;
+  }
+
+  .story-photos-grid .story-carousel-slide > .photo-slot-card.photo-slot-real {
+    width: min(100%, calc(var(--story-media-height) * 0.8 + 10px)) !important;
+    margin-bottom: 0 !important;
+    padding: 5px !important;
+    rotate: -1.5deg;
+  }
+
+  .story-photos-grid .story-carousel-slide > .photo-slot-card:is(.slot-tilt-2, .slot-tilt-4) {
+    rotate: 1.5deg;
+  }
+
+  .story-carousel-slide .photo-slot-card.photo-slot-real .photo-slot-frame {
+    height: var(--story-media-height);
+    aspect-ratio: auto;
+  }
+
+  .story-carousel-slide .photo-slot-caption {
+    display: none;
+  }
+
+  .dress-examples-toggle.is-ready {
+    display: block;
+    width: auto;
+    margin: 12px auto;
+    padding-inline: 16px;
+  }
+
+  .dress-examples-toggle.is-ready[aria-expanded="false"] + .dress-carousel {
+    display: none;
+  }
+
+  .dress-carousel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dress-carousel-controls {
+    position: static;
+    order: 1;
+    margin: 4px auto 0;
+    width: min(100%, 340px);
+    pointer-events: auto;
+  }
+
+  .dress-carousel-arrow svg {
+    display: none;
+  }
+
+  .venue-location-block .venue-photo-wrapper.venue-illustration {
+    width: calc(100% - 60px);
+    max-width: 420px;
+    margin: 14px 0 !important;
+  }
+
+  .venue-location-secondary .venue-photo-wrapper.venue-illustration {
+    margin-left: auto !important;
+  }
+
+  .venue-location-block .venue-address-card {
+    max-width: none;
+    padding: 12px 14px;
+  }
+
+  .timing-section {
+    margin-block-start: calc(var(--mobile-section-gap) + clamp(112px, 46vw, 330px)) !important;
+  }
+
+  .ll-timeline,
+  .timing-header-box {
+    padding-inline: 0 !important;
+  }
+
+  .ll-timeline {
+    padding-bottom: clamp(72px, 20vw, 140px) !important;
+  }
+
+  .wedding-couple-walker,
+  .wedding-couple-walker svg {
+    width: 40px;
+    height: 46px;
+  }
+
+  .wedding-couple-walker {
+    filter: none;
+  }
+
+  .venue-route-car[hidden],
+  .wedding-couple-walker[hidden] {
+    display: none;
+  }
+
+  .timing-section .sm-timing__item {
+    --timing-illustration-width: clamp(88px, 28vw, 132px);
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto auto;
+    align-items: center !important;
+    gap: 5px 8px;
+    padding: 0 !important;
+    text-align: right !important;
+  }
+
+  .timing-section .sm-timing__item .item-top-row,
+  .timing-section .sm-timing__item .timing-text-box {
+    display: contents !important;
+  }
+
+  .timing-section .item-top-row > .num-cutout-box {
+    grid-area: 1 / 3;
+  }
+
+  .timing-section .item-top-row > .scrap-clip {
+    grid-area: 1 / 2;
+  }
+
+  .timing-section .timing-text-box > .scrap-clip {
+    justify-self: end;
+    max-width: 100%;
+  }
+
+  .timing-section .timing-text-box > .scrap-clip:first-child {
+    grid-area: 1 / 1;
+  }
+
+  .timing-section .timing-text-box > .scrap-clip:nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box .clip-body {
+    padding-block: 3px !important;
+    white-space: normal;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box .cute-scribble {
+    grid-area: 3 / 1 / 4 / -1;
+    margin-left: calc(42px + var(--timing-illustration-width));
+    margin-right: 0;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .timing-section .sm-timing__item .timing-icon-cutout,
+  .timing-section .sm-timing__item.item-1 .timing-icon-cutout {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: start;
+    margin-left: 32px;
+    position: static !important;
+    width: var(--timing-illustration-width) !important;
+    height: clamp(68px, 22vw, 105px) !important;
+    object-fit: contain;
+  }
+
+  .timing-registration-full,
+  .timing-finale-full {
+    display: none;
+  }
+
+  .timing-finale-short {
+    display: inline;
+  }
+
+}
+
+@media (max-width: 365px) {
+  .timing-section .sm-timing__item {
+    column-gap: 5px;
+  }
+
+  .timing-section .sm-timing__item .timing-text-box .bg-white-serif {
+    font-size: 0.9rem !important;
+    padding-inline: 7px !important;
   }
 }

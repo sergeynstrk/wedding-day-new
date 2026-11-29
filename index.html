@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129w">
+  <link rel="stylesheet" href="editorial.css?v=20261129as">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -1588,6 +1588,21 @@
         </figure>
       </div>
       <nav class="story-photos-markers" id="storyPhotosMarkers" aria-label="Выбрать историю и фото"></nav>
+      <div class="story-step-controls mobile-gallery-controls" id="storyStepControls" role="group" aria-label="Листать историю">
+        <button type="button" class="story-step-arrow" data-step="-1" aria-label="Предыдущий эпизод">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5m6-6-6 6 6 6"/>
+          </svg>
+        </button>
+        <button type="button" class="story-step-arrow" data-step="1" aria-label="Следующий эпизод">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6"/>
+          </svg>
+        </button>
+        <span class="visually-hidden gallery-count" role="status"></span>
+      </div>
     </section>
 
     <!-- ==========================================
@@ -1615,6 +1630,20 @@
             <svg class="venue-route-svg" id="venueRouteSvg" fill="none" overflow="visible">
               <path id="venueRouteTrack" class="venue-route-track" d="" />
               <path id="venueRouteProgress" class="venue-route-progress" d="" />
+              <defs>
+                <clipPath id="venueTireOnPaper"><path id="venueTirePaperArea"/></clipPath>
+                <mask id="venueTireOffPaper" maskUnits="userSpaceOnUse">
+                  <path id="venueTireBackgroundArea" fill="white"/>
+                  <use href="#venueTirePaperArea" fill="black"/>
+                </mask>
+                <g id="venueTireMarks">
+                  <g id="venueTireTrail" class="tire-trail"></g>
+                </g>
+              </defs>
+              <g class="mobile-route-trail">
+                <use href="#venueTireMarks" mask="url(#venueTireOffPaper)"/>
+                <use href="#venueTireMarks" class="tire-on-paper" clip-path="url(#venueTireOnPaper)"/>
+              </g>
             </svg>
             <span class="venue-route-car" id="venueRouteCar" hidden>
               <!-- Единая параметрическая 2.5D-модель ретро-автомобиля:
@@ -1760,6 +1789,7 @@
             </p>
           </article>
 
+
           <!-- Локация 2: Фуршет и банкет (15:00) -->
           <article class="venue-location-block venue-location-main">
             <h2 class="venue-heading" style="margin: 10px 0;">
@@ -1836,6 +1866,18 @@
       <svg class="couple-connector-svg" id="coupleConnectorSvg" fill="none" overflow="visible">
         <path id="coupleConnectorTrack" class="couple-connector-track" d="" />
         <path id="coupleConnectorProgress" class="couple-connector-progress" d="" />
+        <defs>
+          <clipPath id="coupleFootOnPaper"><path id="coupleFootPaperArea"/></clipPath>
+          <mask id="coupleFootOffPaper" maskUnits="userSpaceOnUse">
+            <path id="coupleFootBackgroundArea" fill="white"/>
+            <use href="#coupleFootPaperArea" fill="black"/>
+          </mask>
+          <g id="coupleFootTrail" class="foot-trail"></g>
+        </defs>
+        <g class="mobile-route-trail">
+          <use href="#coupleFootTrail" mask="url(#coupleFootOffPaper)"/>
+          <use href="#coupleFootTrail" class="foot-on-paper" clip-path="url(#coupleFootOnPaper)"/>
+        </g>
       </svg>
       <span class="wedding-couple-walker" id="weddingCoupleWalker" hidden>
         <svg viewBox="0 0 76 82" width="76" height="82" fill="none" aria-hidden="true">
@@ -1987,7 +2029,7 @@
             alt="Регистрация брака: обручальные кольца" width="720" height="480">
           <div class="timing-text-box">
             <span class="scrap-clip" style="transform: rotate(-1.5deg);">
-              <span class="clip-body cut-scissor-2 bg-white-serif" style="font-size: 1.25rem;">РЕГИСТРАЦИЯ БРАКА</span>
+              <span class="clip-body cut-scissor-2 bg-white-serif" style="font-size: 1.25rem;">РЕГИСТРАЦИЯ<span class="timing-registration-full"> БРАКА</span></span>
             </span>
             <span class="scrap-clip" style="transform: rotate(1.8deg);">
               <span class="clip-body cut-scissor-3 bg-news-typewriter">Усадьба Муравьёвых-Апостолов</span>
@@ -2107,7 +2149,7 @@
             alt="Окончание вечера под звёздами" width="1536" height="1024">
           <div class="timing-text-box">
             <span class="scrap-clip" style="transform: rotate(1.8deg);">
-              <span class="clip-body cut-scissor-4 bg-white-serif" style="font-size: 1.25rem;">ОКОНЧАНИЕ ВЕЧЕРА</span>
+              <span class="clip-body cut-scissor-4 bg-white-serif" style="font-size: 1.25rem;"><span class="timing-finale-full">ОКОНЧАНИЕ ВЕЧЕРА</span><span class="timing-finale-short">ФИНАЛ</span></span>
             </span>
             <span class="scrap-clip" style="transform: rotate(-1.5deg);">
               <span class="clip-body cut-scissor-1 bg-news-typewriter">Тёплые объятия</span>
@@ -2248,13 +2290,16 @@
                   </button>
                 </div>
 
-                <div class="dress-carousel" data-carousel="women" role="region" aria-roledescription="carousel" aria-label="Примеры женских образов">
+                <button type="button" class="mobile-gallery-controls gallery-step dress-examples-toggle" aria-expanded="false"
+                  aria-controls="dressExamples-women">Посмотреть примеры</button>
+                <div class="dress-carousel" id="dressExamples-women" data-carousel="women" role="region" aria-roledescription="carousel" aria-label="Примеры женских образов">
                   <div class="dress-carousel-controls">
                     <button type="button" class="dress-carousel-arrow cut-scissor-2" data-direction="previous" aria-label="Предыдущий образ">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span class="mobile-gallery-word">Назад</span>
                     </button>
+                    <span class="gallery-count mobile-gallery-word" aria-hidden="true"></span>
                     <button type="button" class="dress-carousel-arrow cut-scissor-3" data-direction="next" aria-label="Следующий образ">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span class="mobile-gallery-word">Дальше</span>
                     </button>
                   </div>
 
@@ -2401,13 +2446,16 @@
                   </span>
                 </div>
 
-                <div class="dress-carousel" data-carousel="men" role="region" aria-roledescription="carousel" aria-label="Примеры мужских костюмов">
+                <button type="button" class="mobile-gallery-controls gallery-step dress-examples-toggle" aria-expanded="false"
+                  aria-controls="dressExamples-men">Посмотреть примеры</button>
+                <div class="dress-carousel" id="dressExamples-men" data-carousel="men" role="region" aria-roledescription="carousel" aria-label="Примеры мужских костюмов">
                   <div class="dress-carousel-controls">
                     <button type="button" class="dress-carousel-arrow cut-scissor-2" data-direction="previous" aria-label="Предыдущий костюм">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg><span class="mobile-gallery-word">Назад</span>
                     </button>
+                    <span class="gallery-count mobile-gallery-word" aria-hidden="true"></span>
                     <button type="button" class="dress-carousel-arrow cut-scissor-3" data-direction="next" aria-label="Следующий костюм">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg><span class="mobile-gallery-word">Дальше</span>
                     </button>
                   </div>
 
@@ -2839,7 +2887,7 @@
     <div class="floating-nav-strip">
       <a href="#story" class="floating-nav-link">История</a>
       <a href="#venue" class="floating-nav-link">Место</a>
-      <a href="#timing" class="floating-nav-link">Тайминг</a>
+      <a href="#timing" class="floating-nav-link"><span class="desktop-nav-word">Тайминг</span><span class="mobile-gallery-word">Программа</span></a>
       <a href="#dresscode" class="floating-nav-link">Дресс-код</a>
       <a href="#details" class="floating-nav-link">Детали</a>
       <a href="#rsvp" class="floating-nav-link floating-nav-cta">Анкета</a>
@@ -3311,6 +3359,7 @@
       if (!muravyovImg || !bratsevoImg || !firstBlock || !secondBlock) return;
 
       const tlTrack = document.querySelector(".ob-timeline-line");
+      const mobileTimeline = tlTrack?.closest(".ll-timeline");
       const tlPath = tlTrack ? (tlTrack.querySelector(".timeline-path-base") || tlTrack.querySelector("path")) : null;
       const tlClipRect = document.getElementById("timelineClipRect");
       const timingItems = Array.from(document.querySelectorAll(".sm-timing__item"));
@@ -3349,6 +3398,94 @@
       let carEndLocal = [0, 0];
       let lastViewportW = window.innerWidth;
       let lastStackH = 0;
+      let lastMobileTimelineH = 0;
+
+      const tireTrail = { group: document.getElementById("venueTireTrail"), marks: [], shown: 0, spacing: 6.5 };
+      const footTrail = { group: document.getElementById("coupleFootTrail"), marks: [], shown: 0, spacing: 12 };
+
+      function buildTrail(trail, path, length, shape, mirrorOffset = 0) {
+        const fragment = document.createDocumentFragment();
+        trail.marks = [];
+        trail.shown = 0;
+        for (let distance = trail.spacing; distance < length; distance += trail.spacing) {
+          const point = path.getPointAtLength(distance);
+          const before = path.getPointAtLength(distance - 2);
+          const after = path.getPointAtLength(Math.min(length, distance + 2));
+          const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
+          const print = document.createElementNS(path.namespaceURI, "path");
+          print.setAttribute("d", shape(trail.marks.length));
+          let mark = print;
+          if (mirrorOffset) {
+            mark = document.createElementNS(path.namespaceURI, "g");
+            const mirrored = print.cloneNode();
+            print.setAttribute("transform", `translate(0 ${-mirrorOffset}) scale(1 0.7)`);
+            mirrored.setAttribute("transform", `translate(0 ${mirrorOffset}) scale(1 -0.7)`);
+            mark.append(print, mirrored);
+          }
+          mark.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
+          mark.setAttribute("visibility", "hidden");
+          fragment.appendChild(mark);
+          trail.marks.push(mark);
+        }
+        trail.group.replaceChildren(fragment);
+      }
+
+      function revealTrail(trail, distance) {
+        const count = Math.min(trail.marks.length, Math.max(0, Math.floor(distance / trail.spacing)));
+        while (trail.shown < count) trail.marks[trail.shown++].removeAttribute("visibility");
+        while (trail.shown > count) trail.marks[--trail.shown].setAttribute("visibility", "hidden");
+      }
+
+      function footprint(y) {
+        return `M -0.5 ${y - 1.6} q 3 -0.4 3.7 1.4 q 0 1.7 -3.7 1.8 z
+          M -3.5 ${y - 1.15} h 1.9 v 2.3 h -1.9 z`;
+      }
+
+      function heelPrint(y) {
+        return `M -0.9 ${y - 1.1} Q 1.7 ${y - 2.4} 3.8 ${y}
+          Q 1.8 ${y + 2.1} -0.9 ${y + 0.9} Z
+          M -3.4 ${y - 0.65} a 0.65 0.65 0 1 0 0 1.3 a 0.65 0.65 0 1 0 0 -1.3 Z`;
+      }
+
+      function tirePrint(index) {
+        const edge = [0.2, -0.12, 0.37, 0, -0.24, 0.13][index % 6];
+        const inner = [0, 0.38, -0.24, 0.15][index % 4];
+        return `M -3.24 ${-4.04 - edge} l 0.55 -0.3 1.22 0.25 0.35 0.92 1.26 0.62 -1.42 0.54 -0.85 -0.67 z
+          M -0.44 ${-4.2 + edge} l 2.04 0.22 0.45 0.76 1.01 0.85 -1.82 0.33 -0.81 -0.54 z
+          M ${-3.06 + inner} -1.9 l 3.52 -0.18 1.52 0.62 -1.36 0.92 -2.21 0.11 -0.61 -0.58 z
+          M 1.92 -1.74 l 0.78 -0.15 0.42 0.64 -0.61 0.64 -0.65 -0.16 z
+          M -3.04 0.47 l 1.76 -0.14 0.85 0.56 -0.58 0.77 -1.22 0.15 -0.46 -0.51 z
+          M ${-0.1 + inner} 0.52 l 2.4 -0.24 0.92 0.61 -0.7 0.66 -2.06 0.16 -0.57 -0.53 z
+          M -3.21 2.38 l 2.02 -0.22 0.99 0.46 -0.8 0.57 -0.43 0.9 -0.71 0.37 -0.82 ${-0.29 + edge} z
+          M -0.21 2.54 l 2.65 -0.31 0.85 0.37 -1.3 0.66 -0.28 0.84 -1.01 0.33 -0.85 ${-0.24 - edge} 0.25 -0.87 z`;
+      }
+
+      const paperSurfaces = Array.from(canvas.querySelectorAll(
+        "#venue .venue-address-card, #venue .clip-body, #venue .btn-paper-scrap, #timing .clip-body, #timing .num-cutout-box"
+      )).filter(surface => !surface.closest(".venue-address-card") || surface.matches(".venue-address-card"));
+
+      function rectPath(left, top, right, bottom) {
+        return `M ${left} ${top} H ${right} V ${bottom} H ${left} Z `;
+      }
+
+      function layoutPaperTrail(prefix, origin, width, height) {
+        const padding = 20;
+        const paper = paperSurfaces.map(surface => {
+          const rect = surface.getBoundingClientRect();
+          const x = rect.left - origin.left;
+          const y = rect.top - origin.top;
+          if (!rect.width || !rect.height || y + rect.height < 0 || y > height) return "";
+          return rectPath(x, y, x + rect.width, y + rect.height);
+        }).join("");
+        document.getElementById(`${prefix}PaperArea`).setAttribute("d", paper);
+        document.getElementById(`${prefix}BackgroundArea`).setAttribute("d",
+          rectPath(-padding, -padding, width + padding, height + padding));
+        const mask = document.getElementById(`${prefix}OffPaper`);
+        mask.setAttribute("x", String(-padding));
+        mask.setAttribute("y", String(-padding));
+        mask.setAttribute("width", String(width + 2 * padding));
+        mask.setAttribute("height", String(height + 2 * padding));
+      }
 
       // Кэш координат в пространстве документа (пересчитывается только в buildPath — 0 вызовов getBoundingClientRect в скролле!)
       let geo = {
@@ -3430,6 +3567,37 @@
       let lastWalkerPt = null;
       let walkStopTimer = 0;
       let isWalkingClass = false;
+      let mobileParkedAt = null;
+      let mobileWalkStrength = 0;
+      let mobileWalkDistance = 0;
+      let mobileCarGroundOffset = 0;
+
+      // Кривая с нулевой боковой скоростью и кривизной на обоих концах.
+      function descendingCurve(fromX, fromY, toX, toY) {
+        const dx = toX - fromX;
+        const dy = toY - fromY;
+        const subdivisions = 8;
+        const yStep = dy / (3 * subdivisions);
+        const xAt = (t) => fromX + dx * t ** 3 * (10 + t * (6 * t - 15));
+        const xStep = (t) => dx * 30 * t ** 2 * (1 - t) ** 2 / (3 * subdivisions);
+        const segments = [];
+        for (let i = 0; i < subdivisions; i += 1) {
+          const t0 = i / subdivisions;
+          const t1 = (i + 1) / subdivisions;
+          const y0 = fromY + dy * t0;
+          const y1 = fromY + dy * t1;
+          segments.push(`C ${xAt(t0) + xStep(t0)} ${y0 + yStep}, ${xAt(t1) - xStep(t1)} ${y1 - yStep}, ${xAt(t1)} ${y1}`);
+        }
+        return segments.join(" ");
+      }
+
+      function descendingWave(x, fromY, toY, sway) {
+        const midY = (fromY + toY) / 2;
+        return [
+          descendingCurve(x, fromY, x + sway, midY),
+          descendingCurve(x + sway, midY, x, toY)
+        ].join(" ");
+      }
 
       function buildPath() {
         const sy = window.scrollY || window.pageYOffset || 0;
@@ -3458,17 +3626,6 @@
 
         const midY = ((fRect.bottom + secRect.top) / 2) - sRect.top;
         isDesktopMode = window.innerWidth >= 781;
-        if (!isDesktopMode) {
-          layer.hidden = true;
-          car.hidden = true;
-          pathLength = 0;
-          carSamples = [];
-          if (coupleSvg) coupleSvg.hidden = true;
-          connLength = 0;
-          unifiedSamples = [];
-          placeCouple(0, 0, 0, 1, false);
-          return;
-        }
         layer.hidden = false;
         let d = "";
 
@@ -3559,26 +3716,31 @@
           pathLength = trackPath.getTotalLength();
           exitStartFrac = pathLength > 0 ? clamp01(preExitLen / pathLength) : 0.8;
         } else {
-          // На мобильном машинка едет по свободной дуге-дорожке МЕЖДУ Усадьбой Муравьёвых и Усадьбой Братцево,
-          // не отнимая боковую ширину у карточек (100% ширины контента).
-          const yTop = (fRect.bottom - sRect.top) + 14;
-          const yBot = Math.max(yTop + 72, (secRect.top - sRect.top) - 18);
-          const yMid = (yTop + yBot) * 0.5;
-          const xStart = Math.max(28, W * 0.16);
-          const xEnd = W * 0.5;
-          const xBend = Math.min(W - 28, W * 0.72);
-          carStartLocal = [xStart, yTop];
-          carEndLocal = [xEnd, yBot];
+          const xStart = 28;
+          const xEnd = W - 28;
+          const frontAngle = 76 * Math.PI / 180;
+          const tireBottom = 30.5 * Math.cos(frontAngle) + 15 * Math.sin(frontAngle);
+          const viewBox = carSvg.viewBox.baseVal;
+          const carStyle = getComputedStyle(carSvg);
+          const svgScale = Math.min(parseFloat(carStyle.width) / viewBox.width, parseFloat(carStyle.height) / viewBox.height);
+          mobileCarGroundOffset = (tireBottom - viewBox.y - viewBox.height / 2) * svgScale;
+          // Нижняя кромка рисунка с учётом прозрачного поля исходного WebP.
+          const yStart = mRect.top + mRect.height * (340 / 358) - sRect.top - mobileCarGroundOffset;
+          const yEnd = bRect.top + bRect.height * (341 / 349) - sRect.top - mobileCarGroundOffset;
+          const crossTop = fRect.bottom - sRect.top + 12;
+          const crossBottom = secRect.top - sRect.top - 14;
+          carStartLocal = [xStart, yStart];
+          carEndLocal = [xEnd, yEnd];
 
-          const preParkD = `M ${xStart.toFixed(1)} ${yTop.toFixed(1)} C ${(xStart + (xBend - xStart) * 0.55).toFixed(1)} ${(yTop + 4).toFixed(1)}, ${xBend.toFixed(1)} ${(yTop + (yMid - yTop) * 0.35).toFixed(1)}, ${xBend.toFixed(1)} ${yMid.toFixed(1)}`;
-          trackPath.setAttribute("d", preParkD);
-          const preParkLen = trackPath.getTotalLength();
-
-          const parkSeg = `C ${xBend.toFixed(1)} ${(yMid + (yBot - yMid) * 0.55).toFixed(1)}, ${xEnd.toFixed(1)} ${(yBot - (yBot - yMid) * 0.48).toFixed(1)}, ${xEnd.toFixed(1)} ${yBot.toFixed(1)}`;
-          d = `${preParkD} ${parkSeg}`;
+          d = [
+            `M ${xStart} ${yStart}`,
+            descendingWave(xStart, yStart, crossTop, -5),
+            descendingCurve(xStart, crossTop, xEnd, crossBottom),
+            descendingWave(xEnd, crossBottom, yEnd, 5)
+          ].join(" ");
           trackPath.setAttribute("d", d);
           pathLength = trackPath.getTotalLength();
-          exitStartFrac = pathLength > 0 ? clamp01(preParkLen / pathLength) : 0.62;
+          exitStartFrac = 0.77;
         }
 
         progressPath.setAttribute("d", d);
@@ -3600,13 +3762,20 @@
           }
         }
 
+        if (!isDesktopMode) {
+          layoutPaperTrail("venueTire", sRect, W, H);
+          buildTrail(tireTrail, trackPath, pathLength, tirePrint, 11.5);
+        }
+
         // Строим ЕДИНЫЙ непрерывный <path> от бампера машинки (в обход заголовка «ТАЙМИНГ» справа)
         // и дальше через все волны тайминга до самого финала — без стыков и смены цвета/толщины
         if (hasTimeline && coupleSvg && coupleTrack && coupleProgress) {
-          const tlRect = tlTrack.getBoundingClientRect();
+          const timeline = isDesktopMode ? tlTrack : mobileTimeline;
+          const tlRect = timeline.getBoundingClientRect();
           geo.tlTop = tlRect.top + sy;
           geo.tlBottom = tlRect.bottom + sy;
           geo.tlHeight = tlRect.height;
+          if (!isDesktopMode) lastMobileTimelineH = tlRect.height;
           if (tlRect.height > 0) {
             const tlX = (vx) => (tlRect.left - cRect.left) + (vx / 44.57) * tlRect.width;
             const tlY = (vy) => (tlRect.top - cRect.top) + (vy / 548.09) * tlRect.height;
@@ -3682,11 +3851,29 @@
               }
               connD = segs.join(" ");
             } else {
-              // На мобильном убираем боковую дорожку шагающей пары, чтобы тайминг занимал 100% ширины без тесноты
-              coupleSvg.hidden = true;
-              connLength = 0;
-              unifiedSamples = [];
-              placeCouple(0, 0, 0, 1, false);
+              const startX = sRect.left - cRect.left + carEndLocal[0];
+              const startY = sRect.top - cRect.top + carEndLocal[1] + mobileCarGroundOffset - 9;
+              const venueEnd = secRect.bottom - cRect.top + 10;
+              const laneX = tlRect.left - cRect.left + 22;
+              const timingStart = tlRect.top - cRect.top;
+              const timingEnd = tlRect.bottom - cRect.top - 16;
+              const headingTop = mobileTimeline.previousElementSibling.getBoundingClientRect().top - cRect.top;
+              const crossEnd = Math.min(timingStart - 16, Math.max(venueEnd + 40, headingTop - 12));
+              const segments = [
+                `M ${startX} ${startY}`,
+                descendingWave(startX, startY, venueEnd, 5),
+                descendingCurve(startX, venueEnd, laneX, crossEnd),
+                descendingWave(laneX, crossEnd, timingStart, -4)
+              ];
+              let y = timingStart;
+              timingItems.forEach((item, index) => {
+                const end = item.getBoundingClientRect().bottom - cRect.top;
+                segments.push(descendingWave(laneX, y, end, index % 2 ? -5 : 5));
+                y = end;
+              });
+              const finishX = tlRect.left - cRect.left + tlRect.width * 0.46;
+              segments.push(descendingCurve(laneX, y, finishX, timingEnd));
+              connD = segments.join(" ");
             }
 
             if (connD) {
@@ -3699,6 +3886,13 @@
             coupleTrack.setAttribute("d", connD);
             coupleProgress.setAttribute("d", connD);
             connLength = coupleTrack.getTotalLength();
+            if (!isDesktopMode) {
+              layoutPaperTrail("coupleFoot", cRect, Math.ceil(maxX), Math.ceil(svgH));
+              buildTrail(footTrail, coupleTrack, connLength, (index) => {
+                const offset = index % 2 ? 2.5 : -2.5;
+                return heelPrint(-5 + offset) + footprint(5 - offset);
+              });
+            }
             coupleProgress.style.strokeDasharray = `${connLength}`;
             coupleProgress.style.strokeDashoffset = `${connLength}`;
 
@@ -3736,9 +3930,12 @@
 
         // Наклон в вид спереди начинается строго ПОСЛЕ выхода из правой петли / поворота (exitStartFrac)
         const steerToFront = smoothstep(exitStartFrac, Math.min(0.97, exitStartFrac + 0.16), p);
-        const morph = smoothstep(Math.min(0.92, exitStartFrac + 0.02), 0.995, p);
+        const parkMorph = smoothstep(Math.min(0.92, exitStartFrac + 0.02), 0.995, p);
+        const departure = smoothstep(0, 0.15, p);
+        const morph = isDesktopMode ? parkMorph : Math.max(1 - departure, parkMorph);
         const relDeg = ((pt.angle - 90 + 540) % 360) - 180;
-        const rotDeg = relDeg * (1 - steerToFront);
+        const steering = isDesktopMode ? 1 - steerToFront : departure * (1 - parkMorph);
+        const rotDeg = relDeg * steering;
 
         projectCar3D(morph);
 
@@ -3746,6 +3943,10 @@
         car.hidden = false;
         if (isDesktopMode) {
           progressPath.style.strokeDashoffset = `${(pathLength * (1 - p)).toFixed(1)}`;
+        } else {
+          const rearOffset = 26 - 17 * morph;
+          const traveled = Math.max(0, p * pathLength - rearOffset);
+          revealTrail(tireTrail, traveled);
         }
       }
 
@@ -3783,11 +3984,6 @@
         const sy = window.scrollY || window.pageYOffset || 0;
         const vh = window.innerHeight || 800;
 
-        if (!isDesktopMode) {
-          if (!geo.itemTops.length) buildPath();
-          updateTimingHighlights(null, sy, vh);
-          return;
-        }
         if (!pathLength) buildPath();
         if (!pathLength) return;
 
@@ -3795,8 +3991,10 @@
           placeCar(1);
           if (hasTimeline && connLength > 0 && coupleProgress) {
             coupleProgress.style.strokeDashoffset = `${(connLength * 0.5).toFixed(1)}`;
-            const midPt = sampleCoupleAt(connLength * 0.5);
-            placeCouple(midPt.x, midPt.y, 1, 1, false);
+            const position = isDesktopMode ? connLength * 0.5 : arcLengthAtY(geo.tlTop - geo.canvasTop);
+            const pt = sampleCoupleAt(position);
+            placeCouple(pt.x, pt.y, 1, 1, false);
+            if (!isDesktopMode) revealTrail(footTrail, position - 5);
             updateTimingHighlights(null, sy, vh);
           }
           return;
@@ -3817,25 +4015,29 @@
           const scrollSpan = Math.max(240, (bCenterY - mCenterY) + (startAnchor - endAnchor));
           rawCar = clamp01((startAnchor - mCenterY) / scrollSpan);
         } else {
-          const carEndScreenY = (geo.stackTop + carEndLocal[1]) - sy;
-          const startAnchor = vh * 0.48;
-          const endAnchor = vh * 0.48;
-          const scrollSpan = Math.max(180, (carEndScreenY - mCenterY) + (startAnchor - endAnchor));
+          const startAnchor = vh * 0.42;
+          const endAnchor = vh * 0.56;
+          const scrollSpan = Math.max(180, bCenterY - mCenterY + startAnchor - endAnchor);
           rawCar = clamp01((startAnchor - mCenterY) / scrollSpan);
         }
-        const carTarget = 0.65 * rawCar + 0.35 * (rawCar * rawCar * (3 - 2 * rawCar));
+        const easedCar = smoothstep(0, 1, rawCar);
+        const directResponse = isDesktopMode ? 0.65 : 0.3;
+        const carTarget = directResponse * rawCar + (1 - directResponse) * easedCar;
 
         const isInitial = carCurrent === null;
         if (isInitial) {
           carCurrent = carTarget;
         } else {
           const carGap = carTarget - carCurrent;
-          const carTau = isDesktopMode ? 420 : 210;
+          const carTau = isDesktopMode ? 420 : 150;
           const desiredCarDelta = carGap * (1 - Math.exp(-elapsed / carTau));
-          const maxCarStep = (elapsed / 1000) * (isDesktopMode ? 0.36 : 0.52);
+          const maxCarStep = (elapsed / 1000) * (isDesktopMode ? 0.36 : 0.64);
           carCurrent += Math.max(-maxCarStep, Math.min(maxCarStep, desiredCarDelta));
         }
 
+        if (!isDesktopMode && carTarget === 1 && 1 - carCurrent <= 0.0004) {
+          carCurrent = 1;
+        }
         placeCar(carCurrent);
 
         let needsMoreFrames = Math.abs(carTarget - carCurrent) > 0.0004;
@@ -3843,12 +4045,21 @@
         // 2) ЖЕНИХ И НЕВЕСТА (единый сценарий и на ПК, и на мобильном — выходят из машинки и идут по таймингу!)
         if (hasTimeline && geo.tlHeight > 0 && connLength > 0 && coupleProgress) {
           const cTop = geo.canvasTop - sy;
-          const walkAnchorY = isDesktopMode ? vh * 0.54 : vh * 0.54;
+          const walkAnchorY = vh * 0.54;
           const anchorCanvasY = walkAnchorY - cTop;
           const rawTargetS = arcLengthAtY(anchorCanvasY);
-          const carReadyGate = smoothstep(0.90, 0.99, carCurrent);
+          let carReadyGate = smoothstep(0.90, 0.99, carCurrent);
+          let visible = smoothstep(0.89, 0.985, carCurrent);
+          if (!isDesktopMode) {
+            mobileParkedAt = carCurrent === 1 ? (mobileParkedAt ?? now) : null;
+            const parkedFor = mobileParkedAt === null ? 0 : now - mobileParkedAt;
+            visible = smoothstep(320, 480, parkedFor);
+            carReadyGate = smoothstep(480, 1000, parkedFor);
+            if (mobileParkedAt !== null && parkedFor < 1000) needsMoreFrames = true;
+          }
           const targetS = rawTargetS * carReadyGate;
 
+          const previousPosition = connCurrent;
           if (connCurrent === null || isInitial) {
             connCurrent = targetS;
           } else if (isDesktopMode) {
@@ -3857,41 +4068,59 @@
             const maxStepS = (elapsed / 1000) * (360 + Math.abs(sGap) * 1.45);
             connCurrent += Math.max(-maxStepS, Math.min(maxStepS, desiredS));
           } else {
-            // На мобильном — чёткий, отзывчивый шаг без «вязкого» отставания от пальца
-            const sGap = targetS - connCurrent;
-            connCurrent += sGap * (1 - Math.exp(-elapsed / 55));
+            const gap = targetS - connCurrent;
+            const desiredStep = gap * (1 - Math.exp(-elapsed / 85));
+            const maxStep = elapsed * 0.48;
+            connCurrent += Math.max(-maxStep, Math.min(maxStep, desiredStep));
           }
 
           if (Math.abs(targetS - connCurrent) > 0.4) {
             needsMoreFrames = true;
           }
 
-          const visible = smoothstep(0.89, 0.985, carCurrent);
-
           if (isDesktopMode) {
             coupleProgress.style.strokeDashoffset = `${Math.max(0, connLength - connCurrent).toFixed(1)}`;
+          } else {
+            revealTrail(footTrail, visible > 0 ? connCurrent - 5 : 0);
           }
 
           const pt = sampleCoupleAt(connCurrent);
           const wx = pt.x;
-          const wy = pt.y - (1 - visible) * 10;
+          const wy = pt.y - (1 - visible) * (isDesktopMode ? 10 : 3);
 
-          let stepDist = 0;
-          if (!isInitial && lastWalkerPt && visible > 0.15) {
-            stepDist = Math.hypot(wx - lastWalkerPt[0], wy - lastWalkerPt[1]);
+          if (isDesktopMode) {
+            let stepDist = 0;
+            if (!isInitial && lastWalkerPt && visible > 0.15) {
+              stepDist = Math.hypot(wx - lastWalkerPt[0], wy - lastWalkerPt[1]);
+            }
+            lastWalkerPt = [wx, wy];
+
+            if (stepDist > 0.35 && stepDist < 160) {
+              walkStopTimer = 140;
+            } else if (walkStopTimer > 0) {
+              walkStopTimer = Math.max(0, walkStopTimer - elapsed);
+              needsMoreFrames = true;
+            }
+
+            placeCouple(wx, wy, visible, 0.58 + 0.42 * visible, walkStopTimer > 0);
+          } else {
+            const distance = previousPosition === null ? 0 : connCurrent - previousPosition;
+            const speed = Math.abs(distance) / Math.max(1, elapsed);
+            const strength = smoothstep(0.01, 0.12, speed);
+            mobileWalkStrength += (strength - mobileWalkStrength) * (1 - Math.exp(-elapsed / 80));
+            if (Math.abs(strength - mobileWalkStrength) > 0.01) needsMoreFrames = true;
+
+            // Частота шага не ускоряется выше трёх циклов в секунду при резкой прокрутке.
+            const maxStrideDistance = elapsed * footTrail.spacing * 6 / 1000;
+            mobileWalkDistance += Math.max(-maxStrideDistance, Math.min(maxStrideDistance, distance));
+            const phase = mobileWalkDistance / (footTrail.spacing * 2) * 2 * Math.PI;
+            const stride = Math.sin(phase) * mobileWalkStrength;
+            walker.style.setProperty("--walk-stride", `${(stride * 12).toFixed(2)}deg`);
+            walker.style.setProperty("--walk-counter-stride", `${(-stride * 12).toFixed(2)}deg`);
+            walker.style.setProperty("--walk-sway", `${(stride * 1.5).toFixed(2)}deg`);
+            walker.style.setProperty("--walk-lift", `${(-Math.abs(stride) * 1.4).toFixed(2)}px`);
+            placeCouple(wx, wy, visible, 0.88 + 0.12 * visible, mobileWalkStrength > 0.01);
           }
-          lastWalkerPt = [wx, wy];
-
-          if (stepDist > 0.35 && stepDist < 160) {
-            walkStopTimer = 140;
-          } else if (walkStopTimer > 0) {
-            walkStopTimer = Math.max(0, walkStopTimer - elapsed);
-            needsMoreFrames = true;
-          }
-
-          const scale = 0.58 + 0.42 * visible;
-          placeCouple(wx, wy, visible, scale, walkStopTimer > 0);
-
           const coupleViewportY = visible > 0.4 && connCurrent > 8 ? (cTop + wy) : null;
           updateTimingHighlights(coupleViewportY, sy, vh);
         }
@@ -3912,6 +4141,9 @@
           connCurrent = null;
           lastWalkerPt = null;
           previousTime = 0;
+          mobileParkedAt = null;
+          mobileWalkStrength = 0;
+          mobileWalkDistance = 0;
         }
         queue();
       }
@@ -3927,12 +4159,15 @@
       if (typeof ResizeObserver === "function") {
         const ro = new ResizeObserver(() => {
           const curH = stack.getBoundingClientRect().height;
-          if (Math.abs(curH - lastStackH) > 10 || Math.abs(window.innerWidth - lastViewportW) > 2) {
+          const mobileTimelineChanged = !isDesktopMode && mobileTimeline &&
+            Math.abs(mobileTimeline.getBoundingClientRect().height - lastMobileTimelineH) > 1;
+          if (mobileTimelineChanged || Math.abs(curH - lastStackH) > 10 || Math.abs(window.innerWidth - lastViewportW) > 2) {
             rebuild(false);
           }
         });
         ro.observe(stack);
         if (tlTrack) ro.observe(tlTrack);
+        if (mobileTimeline) ro.observe(mobileTimeline);
       }
       buildPath();
       queue();
@@ -4710,6 +4945,17 @@
         const nextBtn = carousel.querySelector('[data-direction="next"]');
         const markersNav = carousel.closest('.dress-tab-panel')?.querySelector('.dress-carousel-markers') || carousel.querySelector('.dress-carousel-markers');
         const statusEl = carousel.querySelector('.dress-carousel-status');
+        const countEl = carousel.querySelector('.gallery-count');
+        const toggle = carousel.previousElementSibling;
+
+        function showExamples(show) {
+          toggle.setAttribute('aria-expanded', String(show));
+          toggle.textContent = show ? 'Свернуть примеры' : 'Посмотреть примеры';
+          if (show) centerSlideInstant(activeIndex);
+        }
+
+        toggle.classList.add('is-ready');
+        toggle.addEventListener('click', () => showExamples(toggle.getAttribute('aria-expanded') === 'false'));
         if (!track || !slides.length || !markersNav) return;
 
         const markers = slides.map((slide, index) => {
@@ -4756,6 +5002,7 @@
 
         function setMarker(index) {
           activeIndex = index;
+          countEl.textContent = `${index + 1} из ${slides.length}`;
           slides.forEach((slide, idx) => {
             slide.classList.toggle('is-center', idx === index);
           });
@@ -4926,6 +5173,7 @@
         setMarker(0);
         requestAnimationFrame(() => centerSlideInstant(0));
         carouselControllers.set(key, {
+          showExamples,
           scrollToSlide,
           syncAfterShow() {
             centerSlideInstant(activeIndex);
@@ -4941,6 +5189,7 @@
           const womenCtrl = carouselControllers.get('women');
           if (womenCtrl && !Number.isNaN(idx)) {
             syncSwatchHighlight(idx);
+            if (window.matchMedia('(max-width: 780px)').matches) womenCtrl.showExamples(true);
             womenCtrl.scrollToSlide(idx);
           }
         });
@@ -5046,6 +5295,8 @@
       const nav = document.getElementById('floatingNav');
       if (!nav) return;
       const strip = nav.querySelector('.floating-nav-strip');
+      const mobileNav = window.matchMedia('(max-width: 780px)');
+      const editingField = () => document.activeElement?.matches('input:not([type=radio]):not([type=checkbox]), textarea, select');
       const links = Array.from(nav.querySelectorAll('.floating-nav-link'));
       const sections = links
         .map((link) => {
@@ -5104,7 +5355,7 @@
       function scheduleHide() {
         if (hideTimer) clearTimeout(hideTimer);
         hideTimer = setTimeout(() => {
-          if (!isInteracting) {
+          if (!isInteracting && !mobileNav.matches) {
             wasVisible = false;
             nav.classList.remove('is-visible');
             nav.inert = true;
@@ -5116,16 +5367,16 @@
         navRaf = null;
         const sy = window.scrollY || window.pageYOffset || 0;
         const canShow = sy > 260;
-        const show = canShow && (fromScroll || isInteracting);
+        const show = canShow && (mobileNav.matches ? !editingField() : fromScroll || isInteracting);
         const becameVisible = !wasVisible && show;
         wasVisible = show;
         nav.classList.toggle('is-visible', show);
         nav.inert = !show;
 
-        if (show) scheduleHide();
+        if (show && !mobileNav.matches) scheduleHide();
         else if (hideTimer) clearTimeout(hideTimer);
 
-        if (!sectionDocTops.length) cacheSectionTops();
+        if (mobileNav.matches || !sectionDocTops.length) cacheSectionTops();
         const marker = sy + window.innerHeight * 0.35;
         let current = sections[0].id;
         for (let idx = 0; idx < sections.length; idx += 1) {
@@ -5143,6 +5394,8 @@
       nav.addEventListener('touchstart', () => { isInteracting = true; if (hideTimer) clearTimeout(hideTimer); }, { passive: true });
       nav.addEventListener('touchend', () => { isInteracting = false; if (wasVisible) scheduleHide(); }, { passive: true });
 
+      document.addEventListener('focusin', () => { if (mobileNav.matches) queueNav(); });
+      document.addEventListener('focusout', () => { if (mobileNav.matches) queueNav(); });
       cacheSectionTops();
       updateNavState(false);
       window.addEventListener('scroll', () => queueNav(true), { passive: true });
@@ -5208,6 +5461,33 @@
       let activeIdx = 0;
       let raf = null;
       let dots = [];
+      const controls = document.getElementById('storyStepControls');
+      controls.classList.add('is-ready');
+      const previous = controls.querySelector('[data-step="-1"]');
+      const next = controls.querySelector('[data-step="1"]');
+      const countLabel = controls.querySelector('.gallery-count');
+
+      function measureTickets() {
+        if (!isPaired) return;
+        const height = Math.ceil(Math.max(...tickets.map(ticket => ticket.offsetHeight)));
+        track.style.setProperty('--story-ticket-height', `${height}px`);
+      }
+
+      const ticketObserver = new ResizeObserver(measureTickets);
+      tickets.forEach(ticket => ticketObserver.observe(ticket));
+
+      function goToSlide(idx) {
+        const slide = (isPaired ? pairedSlides : photos)[idx];
+        if (!slide) return;
+        const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+        track.scrollTo({ left: Math.max(0, targetLeft), behavior: isPaired || reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+
+      function updateControls() {
+        countLabel.textContent = `${activeIdx + 1} из ${photos.length}`;
+        previous.disabled = activeIdx === 0;
+        next.disabled = activeIdx === photos.length - 1;
+      }
 
       function arrangeSlides() {
         if (mobileLayout.matches && !isPaired) {
@@ -5230,20 +5510,18 @@
         }
 
         const slides = isPaired ? pairedSlides : photos;
+        measureTickets();
         markersNav.innerHTML = '';
         activeIdx = 0;
-        dots = slides.map((slide, idx) => {
+        updateControls();
+        dots = slides.map((_, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'story-photos-dot';
           btn.setAttribute('aria-label', `История и фото ${idx + 1} из ${slides.length}`);
           if (idx === 0) btn.setAttribute('aria-current', 'true');
           btn.addEventListener('click', () => {
-            const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
-            track.scrollTo({
-              left: Math.max(0, targetLeft),
-              behavior: reducedMotion.matches ? 'auto' : 'smooth'
-            });
+            goToSlide(idx);
             setActive(idx);
           });
           markersNav.appendChild(btn);
@@ -5254,6 +5532,7 @@
       function setActive(idx) {
         if (idx === activeIdx) return;
         activeIdx = idx;
+        updateControls();
         dots.forEach((dot, i) => {
           if (i === idx) dot.setAttribute('aria-current', 'true');
           else dot.removeAttribute('aria-current');
@@ -5281,8 +5560,14 @@
         if (raf === null) raf = requestAnimationFrame(syncFromScroll);
       }, { passive: true });
 
+      [previous, next].forEach(button => button.addEventListener('click', () => {
+        const idx = activeIdx + Number(button.dataset.step);
+        if (idx < 0 || idx >= photos.length) return;
+        goToSlide(idx);
+        setActive(idx);
+      }));
       arrangeSlides();
-      window.addEventListener('resize', arrangeSlides, { passive: true });
+      mobileLayout.addEventListener('change', arrangeSlides);
     }
 
     if (document.readyState === 'loading') {
