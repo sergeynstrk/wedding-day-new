@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129bh">
+  <link rel="stylesheet" href="editorial.css?v=20261129bn">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -2547,8 +2547,7 @@
             <img class="applique-pin applique-pin-note" src="./assets/keepsakes/paper-pin.webp" alt="" width="160"
               height="160" loading="lazy" decoding="async" aria-hidden="true">
             <div class="manor-sticker-inner">
-              <strong>МАЛЕНЬКАЯ ЗАМЕТКА ДЛЯ ВСЕХ:</strong> Выбирайте удобную обувь для танцев. А для вечерней прогулки
-              захватите лёгкую накидку — пусть ничто не мешает наслаждаться нашим днём.
+              <strong>ЗАМЕТКА:</strong> Удобная обувь для танцев и лёгкая накидка на вечер сделают праздник ещё комфортнее.
             </div>
           </div>
 
@@ -2650,15 +2649,7 @@
           aria-labelledby="rsvpFormHeading">
           <div id="rsvpSavedNotice" class="rsvp-saved-notice" role="status" aria-live="polite" hidden></div>
 
-          <div class="rsvp-steps-bar" aria-label="Прогресс заполнения анкеты">
-            <span id="rsvpStepLabel" class="rsvp-step-label">Шаг 1 из 4</span>
-            <div class="rsvp-step-pips" aria-hidden="true">
-              <span class="rsvp-step-pip is-active" data-pip="1"></span>
-              <span class="rsvp-step-pip" data-pip="2"></span>
-              <span class="rsvp-step-pip" data-pip="3"></span>
-              <span class="rsvp-step-pip" data-pip="4"></span>
-            </div>
-          </div>
+          <span id="rsvpStepLabel" class="visually-hidden">Шаг 1 из 4</span>
 
           <div class="rsvp-step" data-rsvp-step="1">
           <!-- ФИО -->
@@ -2813,6 +2804,12 @@
 
           <div class="rsvp-step-actions">
             <button type="button" id="rsvpPrevBtn" class="rsvp-step-btn rsvp-step-btn-prev" hidden>← Назад</button>
+            <div class="rsvp-step-pips" aria-hidden="true">
+              <span class="rsvp-step-pip is-active" data-pip="1"></span>
+              <span class="rsvp-step-pip" data-pip="2"></span>
+              <span class="rsvp-step-pip" data-pip="3"></span>
+              <span class="rsvp-step-pip" data-pip="4"></span>
+            </div>
             <button type="button" id="rsvpNextBtn" class="rsvp-step-btn rsvp-step-btn-next">Далее →</button>
           </div>
         </form>
