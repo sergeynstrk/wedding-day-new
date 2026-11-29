@@ -6975,7 +6975,7 @@ p,
 
   /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель с идеальной центровкой каждого кадра */
   .story-photos-grid {
-    --story-slide-w: min(90dvw, 380px);
+    --story-slide-w: min(82dvw, 340px);
     display: flex !important;
     flex-wrap: nowrap !important;
     gap: 14px !important;
