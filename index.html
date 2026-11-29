@@ -5185,7 +5185,6 @@
         setMarker(0);
         requestAnimationFrame(() => centerSlideInstant(0));
         carouselControllers.set(key, {
-          showExamples,
           scrollToSlide,
           syncAfterShow() {
             centerSlideInstant(activeIndex);
@@ -5201,7 +5200,6 @@
           const womenCtrl = carouselControllers.get('women');
           if (womenCtrl && !Number.isNaN(idx)) {
             syncSwatchHighlight(idx);
-            if (window.matchMedia('(max-width: 780px)').matches) womenCtrl.showExamples(true);
             womenCtrl.scrollToSlide(idx);
           }
         });
