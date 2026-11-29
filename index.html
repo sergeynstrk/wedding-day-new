@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129as">
+  <link rel="stylesheet" href="editorial.css?v=20261129bf">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <script>
     const entryParams = new URLSearchParams(location.search);
@@ -2213,7 +2213,7 @@
             <div id="dressPanelWomen" class="dress-tab-panel" role="tabpanel" aria-labelledby="dressTabWomen">
               <div class="dress-folder-sheet">
                 <p class="dress-panel-lead dress-panel-lead-burgundy">
-                  Просим по возможности избегать в нарядах чёрных и белых цветов — мы очень старались сделать торжество красивым и будем признательны, если в своих образах вы поддержите цветовую гамму праздника.
+                  Просим избегать в нарядах чёрных и белых цветов — мы очень старались сделать торжество красивым и будем признательны, если в своих образах вы поддержите цветовую гамму праздника.
                 </p>
                 <p class="dress-panel-sublead">
                   Для вашего удобства мы собрали примеры нарядов, которыми вы можете вдохновиться при создании своего образа:
@@ -2290,8 +2290,6 @@
                   </button>
                 </div>
 
-                <button type="button" class="mobile-gallery-controls gallery-step dress-examples-toggle" aria-expanded="false"
-                  aria-controls="dressExamples-women">Посмотреть примеры</button>
                 <div class="dress-carousel" id="dressExamples-women" data-carousel="women" role="region" aria-roledescription="carousel" aria-label="Примеры женских образов">
                   <div class="dress-carousel-controls">
                     <button type="button" class="dress-carousel-arrow cut-scissor-2" data-direction="previous" aria-label="Предыдущий образ">
@@ -2446,8 +2444,6 @@
                   </span>
                 </div>
 
-                <button type="button" class="mobile-gallery-controls gallery-step dress-examples-toggle" aria-expanded="false"
-                  aria-controls="dressExamples-men">Посмотреть примеры</button>
                 <div class="dress-carousel" id="dressExamples-men" data-carousel="men" role="region" aria-roledescription="carousel" aria-label="Примеры мужских костюмов">
                   <div class="dress-carousel-controls">
                     <button type="button" class="dress-carousel-arrow cut-scissor-2" data-direction="previous" aria-label="Предыдущий костюм">
@@ -2648,6 +2644,17 @@
           aria-labelledby="rsvpFormHeading">
           <div id="rsvpSavedNotice" class="rsvp-saved-notice" role="status" aria-live="polite" hidden></div>
 
+          <div class="rsvp-steps-bar" aria-label="Прогресс заполнения анкеты">
+            <span id="rsvpStepLabel" class="rsvp-step-label">Шаг 1 из 4</span>
+            <div class="rsvp-step-pips" aria-hidden="true">
+              <span class="rsvp-step-pip is-active" data-pip="1"></span>
+              <span class="rsvp-step-pip" data-pip="2"></span>
+              <span class="rsvp-step-pip" data-pip="3"></span>
+              <span class="rsvp-step-pip" data-pip="4"></span>
+            </div>
+          </div>
+
+          <div class="rsvp-step" data-rsvp-step="1">
           <!-- ФИО -->
           <div class="rsvp-group">
             <label for="guestName" class="scrap-clip" style="transform: rotate(-1deg); cursor: pointer;">
@@ -2676,7 +2683,9 @@
               </label>
             </div>
           </fieldset>
+          </div>
 
+          <div class="rsvp-step" data-rsvp-step="2" hidden>
           <!-- Напитки -->
           <fieldset class="rsvp-group rsvp-fieldset" id="rsvpDrinksGroup">
             <legend class="rsvp-legend">
@@ -2710,7 +2719,9 @@
             <input type="text" id="customDrink" name="customDrink" autocomplete="off" enterkeyhint="next"
               class="rsvp-input" style="margin-top: 6px;" placeholder="Например: джин-тоник, виски, сидр…">
           </fieldset>
+          </div>
 
+          <div class="rsvp-step" data-rsvp-step="3" hidden>
           <!-- 5 обязательных песен для танцпола -->
           <fieldset class="rsvp-group rsvp-fieldset" id="rsvpSongsGroup">
             <legend class="rsvp-legend">
@@ -2777,7 +2788,9 @@
               </div>
             </div>
           </fieldset>
+          </div>
 
+          <div class="rsvp-step" data-rsvp-step="4" hidden>
           <!-- Пожелания / Аллергии -->
           <div class="rsvp-group">
             <label for="guestComment" class="scrap-clip" style="transform: rotate(1deg); cursor: pointer;">
@@ -2790,6 +2803,12 @@
           <button type="submit" id="rsvpSubmitBtn" class="btn-submit-collage">
             ОТПРАВИТЬ ОТВЕТ ✉
           </button>
+          </div>
+
+          <div class="rsvp-step-actions">
+            <button type="button" id="rsvpPrevBtn" class="rsvp-step-btn rsvp-step-btn-prev" hidden>← Назад</button>
+            <button type="button" id="rsvpNextBtn" class="rsvp-step-btn rsvp-step-btn-next">Далее →</button>
+          </div>
         </form>
       </section>
     </div>
@@ -2919,7 +2938,7 @@
       </div>
     </div>
     <div style="margin-bottom: 18px;">
-      <span class="cute-scribble" style="font-size: 1.4rem;">
+      <span class="cute-scribble" style="font-size: 1.4rem; color: var(--burgundy);">
         Спасибо, что вы с нами в этот важный день ♡
       </span>
     </div>
@@ -4522,12 +4541,12 @@
         drinks.push(customDrink);
       }
       const comment = (document.getElementById('guestComment').value || '').trim();
-      const songsText = songs.map((s, i) => `${i + 1}) ${s}`).join('; ');
+      const songsText = songs.map((s, i) => `  ${i + 1}. ${s}`).join('\n');
 
       const commentParts = [];
-      if (songsText) commentParts.push(`🎵 5 песен: ${songsText}`);
       if (comment) commentParts.push(comment);
-      const commentText = commentParts.length ? commentParts.join(' | ') : 'Нет особых пожеланий';
+      if (songsText) commentParts.push(`\n🎵 5 песен:\n${songsText}`);
+      const commentText = commentParts.length ? commentParts.join('\n') : 'Нет особых пожеланий';
       const timestamp = new Date().toISOString();
       const payload = {
         name: formattedName,
@@ -4949,16 +4968,6 @@
         const markersNav = carousel.closest('.dress-tab-panel')?.querySelector('.dress-carousel-markers') || carousel.querySelector('.dress-carousel-markers');
         const statusEl = carousel.querySelector('.dress-carousel-status');
         const countEl = carousel.querySelector('.gallery-count');
-        const toggle = carousel.previousElementSibling;
-
-        function showExamples(show) {
-          toggle.setAttribute('aria-expanded', String(show));
-          toggle.textContent = show ? 'Свернуть примеры' : 'Посмотреть примеры';
-          if (show) centerSlideInstant(activeIndex);
-        }
-
-        toggle.classList.add('is-ready');
-        toggle.addEventListener('click', () => showExamples(toggle.getAttribute('aria-expanded') === 'false'));
         if (!track || !slides.length || !markersNav) return;
 
         const markers = slides.map((slide, index) => {
@@ -5573,6 +5582,61 @@
       mobileLayout.addEventListener('change', arrangeSlides);
     }
 
+    function initRsvpSteps() {
+      const form = document.getElementById('weddingRsvpForm');
+      if (!form) return;
+      const steps = Array.from(form.querySelectorAll('.rsvp-step'));
+      const pips = Array.from(form.querySelectorAll('.rsvp-step-pip'));
+      const label = document.getElementById('rsvpStepLabel');
+      const prevBtn = document.getElementById('rsvpPrevBtn');
+      const nextBtn = document.getElementById('rsvpNextBtn');
+      const guestName = document.getElementById('guestName');
+      const songInputs = Array.from(form.querySelectorAll('.rsvp-song-input'));
+      let currentStep = 1;
+
+      const isDeclining = () => form.querySelector('input[name="attendance"]:checked')?.value === 'no';
+
+      function showStep(stepNum) {
+        currentStep = Math.max(1, Math.min(steps.length, stepNum));
+        steps.forEach((el) => {
+          el.hidden = Number(el.dataset.rsvpStep) !== currentStep;
+        });
+        pips.forEach((pip) => {
+          const n = Number(pip.dataset.pip);
+          pip.classList.toggle('is-active', n === currentStep);
+          pip.classList.toggle('is-done', n < currentStep);
+        });
+        if (label) label.textContent = `Шаг ${currentStep} из ${steps.length}`;
+        if (prevBtn) prevBtn.hidden = currentStep === 1;
+        if (nextBtn) nextBtn.hidden = currentStep === steps.length;
+      }
+
+      prevBtn?.addEventListener('click', () => {
+        if (currentStep === 4 && isDeclining()) showStep(1);
+        else showStep(currentStep - 1);
+      });
+
+      nextBtn?.addEventListener('click', () => {
+        if (currentStep === 1 && guestName && !guestName.checkValidity()) {
+          guestName.reportValidity();
+          guestName.focus();
+          return;
+        }
+        if (currentStep === 3) {
+          const invalidSong = songInputs.find((inp) => !inp.value.trim());
+          if (invalidSong) {
+            invalidSong.reportValidity();
+            invalidSong.focus();
+            return;
+          }
+        }
+        if (currentStep === 1 && isDeclining()) showStep(4);
+        else showStep(currentStep + 1);
+      });
+
+      showStep(1);
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         initCopyButtons();
@@ -5580,6 +5644,7 @@
         initFloatingNav();
         initStoryVideoControls();
         initStoryPhotosMarkers();
+        initRsvpSteps();
       });
     } else {
       initCopyButtons();
@@ -5587,6 +5652,7 @@
       initFloatingNav();
       initStoryVideoControls();
       initStoryPhotosMarkers();
+      initRsvpSteps();
     }
   </script>
   <!-- Вспомогательные библиотеки для 3D-анимации конверта и салюта конфетти -->

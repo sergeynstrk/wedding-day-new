@@ -6930,50 +6930,47 @@ p,
     max-width: 100% !important;
   }
 
-  /* 3. Дресс-код: 14 свотчей в одну компактную горизонтальную свайп-ленту в фирменном бумажном стиле */
+  /* 3. Дресс-код: все свотчи в компактную сетку по рядам, чтобы было видно сразу */
   .dress-swatches-large {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-start !important;
-    gap: 8px !important;
-    max-width: none !important;
-    margin: 14px -12px 16px !important;
-    padding: 6px 12px 10px !important;
-    overflow-x: auto !important;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    touch-action: pan-x;
-  }
-
-  .dress-swatches-large::-webkit-scrollbar {
-    display: none;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    max-width: 100% !important;
+    margin: 12px 0 14px !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
 
   .dress-swatches-large .swatch-card {
-    flex: 0 0 86px !important;
     grid-column: auto !important;
-    padding: 6px 6px 8px !important;
-    scroll-snap-align: start;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 3px 3px 4px !important;
     border-radius: 0 !important;
+    margin: 0 !important;
   }
 
   .dress-swatches-large .swatch-color {
     width: 100% !important;
-    height: 44px !important;
-    margin: 0 0 6px !important;
+    height: 22px !important;
+    margin: 0 0 3px !important;
     border-radius: 0 !important;
     clip-path: var(--scissor-b) !important;
   }
 
   .dress-swatches-large .swatch-name {
-    font-size: 12px !important;
-    line-height: 1.15 !important;
+    font-size: 9px !important;
+    line-height: 1.05 !important;
     display: block;
+    overflow-wrap: anywhere;
   }
 
   .dress-swatches-large .swatch-card.swatch-forbidden-black {
-    margin-left: 8px;
+    margin-left: 0 !important;
+  }
+
+  .dress-swatches-large .swatch-card.swatch-card-forbidden {
+    grid-column: span 2 !important;
   }
 
   /* 4. Фото «Нашей истории» — горизонтальная scroll-snap карусель с идеальной центровкой каждого кадра */
@@ -7272,7 +7269,7 @@ p,
   }
 
   .dress-carousel {
-    --slide-w: min(76vw, 300px) !important;
+    --slide-w: min(38vw, 136px) !important;
   }
 
   .dress-slide-zoom {
@@ -7389,6 +7386,84 @@ p,
   }
 }
 
+.rsvp-dialog .cute-scribble {
+  color: var(--burgundy) !important;
+  filter: none !important;
+}
+
+.rsvp-steps-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.rsvp-step-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.rsvp-step-pips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 180px;
+}
+
+.rsvp-step-pip {
+  flex: 1;
+  height: 6px;
+  background-color: rgba(104, 20, 39, 0.16);
+  transition: background-color 0.2s ease;
+}
+
+.rsvp-step-pip.is-active {
+  background-color: var(--burgundy);
+}
+
+.rsvp-step-pip.is-done {
+  background-color: var(--powder-blue-dark);
+}
+
+.rsvp-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.rsvp-step-btn {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 0;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  clip-path: var(--scissor-b);
+}
+
+.rsvp-step-btn-prev {
+  background-color: #e6dfd5;
+  color: var(--ink);
+}
+
+.rsvp-step-btn-next {
+  margin-left: auto;
+  background-color: var(--burgundy);
+  color: #ffffff;
+}
+
 @media (max-width: 365px) {
   .timing-section .sm-timing__item {
     padding-right: 122px !important;
@@ -7456,10 +7531,18 @@ p,
   }
 
   .dress-carousel-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    position: absolute;
+    inset: 0 2px 34px;
+    display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 8;
+  }
+
+  .dress-carousel-controls .gallery-count,
+  .dress-carousel-arrow .mobile-gallery-word {
+    display: none;
   }
 
   .story-step-controls.is-ready {
@@ -7514,17 +7597,24 @@ p,
     display: inline;
   }
 
-  .gallery-step,
   .dress-carousel .dress-carousel-arrow {
-    width: 100%;
-    min-height: 44px;
-    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0;
     border: 1px solid #dfc6c8;
     background: #681427;
     color: #fffaf3;
-    font: 600 0.9375rem/1.2 system-ui, sans-serif;
     transform: none;
+    margin: 0;
     cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 3;
   }
 
   .gallery-step:disabled,
@@ -7598,16 +7688,8 @@ p,
     flex-direction: column;
   }
 
-  .dress-carousel-controls {
-    position: static;
-    order: 1;
-    margin: 4px auto 0;
-    width: min(100%, 340px);
-    pointer-events: auto;
-  }
-
   .dress-carousel-arrow svg {
-    display: none;
+    display: block;
   }
 
   .venue-location-block .venue-photo-wrapper.venue-illustration {
