@@ -2272,9 +2272,9 @@
                     <span class="swatch-color" style="background: #c47424;"></span>
                     <span class="swatch-name">ЯНТАРНЫЙ</span>
                   </button>
-                  <button type="button" class="swatch-card cut-scissor-4" data-jump-slide="13" aria-label="Показать образ в цвете Терракот">
-                    <span class="swatch-color" style="background: #863229;"></span>
-                    <span class="swatch-name">ТЕРРАКОТ</span>
+                  <button type="button" class="swatch-card cut-scissor-4" data-jump-slide="15" aria-label="Показать образ в цвете Сливочный">
+                    <span class="swatch-color" style="background: #f3e29f;"></span>
+                    <span class="swatch-name">СЛИВОЧНЫЙ</span>
                   </button>
                   <button type="button" class="swatch-card cut-scissor-5" data-jump-slide="11" aria-label="Показать образ в цвете Рубиновый">
                     <span class="swatch-color" style="background: #7e122b;"></span>
@@ -2389,6 +2389,12 @@
                     <div class="dress-slide" role="group" aria-roledescription="slide" aria-label="15 из 15" data-marker-name="Образ 15 из 15">
                       <button type="button" class="dress-slide-zoom" data-zoom-group="women" data-zoom-index="14" data-zoom-caption="Женский образ · 15 из 15" aria-label="Увеличить женский образ 15">
                         <img loading="lazy" decoding="async" src="./assets/dress-ref-03.webp" alt="Шоколадное атласное платье с молочным кружевом" width="720" height="1080">
+                        <span class="dress-zoom-pill cut-scissor-2" aria-hidden="true">Приблизить ↗</span>
+                      </button>
+                    </div>
+                    <div class="dress-slide" role="group" aria-roledescription="slide" aria-label="16 из 16" data-marker-name="Образ 16 из 16">
+                      <button type="button" class="dress-slide-zoom" data-zoom-group="women" data-zoom-index="15" data-zoom-caption="Женский образ · 16 из 16" aria-label="Увеличить женский образ 16">
+                        <img loading="lazy" decoding="async" src="./assets/dress-ref-16.png" alt="Сливочно-жёлтое макси-платье на бретелях с драпировкой" width="720" height="1080">
                         <span class="dress-zoom-pill cut-scissor-2" aria-hidden="true">Приблизить ↗</span>
                       </button>
                     </div>
@@ -4668,7 +4674,14 @@
         'END:VEVENT',
         'END:VCALENDAR'
       ];
-      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const icsText = icsLines.join('\r\n');
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) {
+        window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsText);
+        return;
+      }
+      const blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
