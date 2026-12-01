@@ -5798,6 +5798,7 @@ dialog.dress-lightbox::backdrop {
 
 .wedding-couple-walker {
   position: absolute;
+  z-index: 3;
   top: 0;
   left: 0;
   display: inline-flex;
@@ -8132,5 +8133,56 @@ p,
 @media (max-width: 780px) {
   .timing-scenes-ready .ll-timeline .sm-timing__item .timing-text-box > .scrap-clip:first-child .clip-body {
     padding: 4px 8px !important;
+  }
+}
+
+.timing-replay {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: transparent;
+  color: #f5dcc7;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.timing-replay span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #731c31;
+  font: 600 18px/1 system-ui, sans-serif;
+}
+
+.timing-replay:disabled {
+  visibility: hidden;
+}
+
+.timing-replay:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.timing-replay:focus-visible {
+  outline: 2px solid #f5dcc7;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timing-replay {
+    display: none;
   }
 }

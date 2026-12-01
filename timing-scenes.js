@@ -10,9 +10,12 @@
   const stand = [0, 0, 0, 0, 14, 50, 36, 43, 39, 43, 60, 49];
   const kneel = [-3, 14, 2, 0, 14, 48, 36, 36, 46, 31, 57, 30];
   const liftRing = [-3, 14, 2, 0, 15, 46, 39, 29, 45, 29, 55, 30];
+  const acceptRing = [-3, 14, 2, 0, 15, 46, 39, 29, 39, 42, 57, 33];
   const cupDown = [-4, 0, 5, 0, 14, 48, 33, 46, 42, 46, 62, 50];
   const cupUp = [-4, 0, 5, 0, 14, 47, 34, 31, 41, 31, 60, 47];
   const clink = [-3, -1, 4, -1, 15, 46, 38, 30, 37, 30, 59, 46];
+  const sipLeft = [-4, 0, 5, 0, 14, 47, 27, 33, 41, 33, 60, 47];
+  const sipRight = [-4, 0, 5, 0, 14, 47, 34, 33, 48, 34, 60, 47];
   const seated = [-2, 9, 2, 9, 13, 44, 29, 42, 45, 42, 62, 43];
   const biteLeft = [-2, 9, 2, 9, 13, 44, 25, 26, 45, 42, 62, 43];
   const biteRight = [-2, 9, 2, 9, 13, 44, 29, 42, 50, 26, 62, 43];
@@ -27,8 +30,8 @@
   const wave = [-3, 0, 4, 0, 4, 22, 36, 44, 39, 44, 72, 22];
 
   const scenes = [
-    [[0, stand], [.14, kneel], [.38, liftRing], [.70, liftRing], [.82, kneel], [1, stand]],
-    [[0, stand], [.16, cupDown], [.36, cupUp], [.48, clink], [.61, cupUp], [.77, cupUp], [.90, cupDown], [1, stand]],
+    [[0, stand], [.14, kneel], [.35, liftRing], [.52, liftRing], [.69, acceptRing], [.82, kneel], [1, stand]],
+    [[0, stand], [.16, cupDown], [.36, cupUp], [.48, clink], [.57, cupUp], [.68, sipLeft], [.81, sipRight], [.94, cupDown], [1, stand]],
     [[0, stand], [.18, seated], [.33, biteLeft], [.48, seated], [.62, biteRight], [.76, seated], [1, stand]],
     [[0, stand], [.21, cakeReady], [.47, cakeCut], [.58, cakeCut], [.78, cakeReady], [1, stand]],
     [[0, stand], [.12, takeSparklers], [.26, lightSparklers], [.32, lightSparklers],
@@ -143,22 +146,27 @@
       move(bride, bx, by);
       const step = stride * 3.2;
       const knee = index === 0 ? groomY / 14 : 0;
-      const groomLegs = [
-        `M${18+gx} ${53+gy} Q${21+gx} ${65+gy*.68} ${17-6*knee+step} ${74-Math.max(0,step)}`,
-        `M${26+gx} ${53+gy} L${27+8*knee} ${64+knee} L${28+8*knee-step} ${74+Math.min(0,step)}`
+      const groomDrop = Math.min(0, groomY);
+      const brideDrop = Math.min(0, brideY);
+      const feet = [
+        [17 + gx - 6 * knee + step, 74 + groomDrop - Math.max(0, step)],
+        [28 + gx + 8 * knee - step, 74 + groomDrop + Math.min(0, step)],
+        [48 + bx - step, 74 + brideDrop + Math.min(0, step)],
+        [56 + bx + step, 74 + brideDrop - Math.max(0, step)]
       ];
-      groomLegs.forEach((path, i) => {
-        trouserEdges[i].setAttribute('d', path);
+      const paths = [
+        `M${18+gx} ${53+gy} Q${21+gx} ${65+groomDrop+Math.max(0,gy)*.68} ${feet[0].join(' ')}`,
+        `M${26+gx} ${53+gy} L${27+gx+8*knee} ${64+groomDrop+knee} L${feet[1].join(' ')}`,
+        `M${48+bx} ${64+brideDrop+Math.max(0,by)*.45} L${feet[2].join(' ')}`,
+        `M${55+bx} ${64+brideDrop+Math.max(0,by)*.45} L${feet[3].join(' ')}`
+      ];
+      const footwear = [...shoes, ...brideShoes];
+      paths.forEach((path, i) => {
+        trouserEdges[i]?.setAttribute('d', path);
         legs[i].setAttribute('d', path);
+        footwear[i].setAttribute('cx', feet[i][0]);
+        footwear[i].setAttribute('cy', feet[i][1]);
       });
-      legs[2].setAttribute('d', `M${48+bx} ${64+by*.45} L${48+bx-step} ${74+Math.min(0,step)}`);
-      legs[3].setAttribute('d', `M${55+bx} ${64+by*.45} L${56+bx+step} ${74-Math.max(0,step)}`);
-      shoes[0].setAttribute('cx', 17 - 6 * knee + step);
-      shoes[1].setAttribute('cx', 28 + 8 * knee - step);
-      brideShoes[0].setAttribute('cx', 48 + bx - step);
-      brideShoes[1].setAttribute('cx', 56 + bx + step);
-      [shoes[0], brideShoes[1]].forEach(shoe => shoe.setAttribute('cy', 74 - Math.max(0, step)));
-      [shoes[1], brideShoes[0]].forEach(shoe => shoe.setAttribute('cy', 74 + Math.min(0, step)));
       const shoulders = [[16+gx, 35+gy], [29+gx, 35+gy], [45+bx, 36+by], [58+bx, 36+by]];
       const hands = arms.map(({ outer, inner, hand }, i) => {
         const [sx, sy] = shoulders[i];
@@ -226,24 +234,59 @@
       });
     }
 
+    const people = [
+      [groom, ...legs.slice(0, 2), ...trouserEdges, ...shoes, ...arms.slice(0, 2).flatMap(Object.values)],
+      [bride, ...legs.slice(2), ...brideShoes, ...arms.slice(2).flatMap(Object.values)]
+    ];
+    let dismounting = false;
+
+    function finishDismount() {
+      if (!dismounting) return;
+      dismounting = false;
+      people.flat().forEach(node => node.removeAttribute('opacity'));
+    }
+
+    function dismount(phase) {
+      dismounting = true;
+      const walkIn = ease(clamp((phase - .18) / .64));
+      const join = ease(clamp((phase - .59) / .41));
+      const offset = 1 - walkIn;
+      const pose = [
+        -20 * offset, -11 * offset,
+        17 * offset, -9 * offset,
+        14, 50, mix(39, 36, join), mix(37, 43, join),
+        mix(34, 39, join), mix(39, 43, join), 60, 49
+      ];
+      paint(pose, -1, 0, Math.sin(phase * Math.PI * 6) * Math.sin(Math.PI * phase) * .7);
+      people.forEach((nodes, index) => {
+        const appearance = index ? ease(clamp((phase - .36) / .21)) : ease(clamp((phase - .12) / .19));
+        nodes.forEach(node => node.setAttribute('opacity', appearance));
+      });
+    }
+
     clear();
-    return { clear, paint };
+    return { clear, paint, dismount, finishDismount };
   }
 
-  window.initTimingScenes = (walker, items) => {
+  window.initTimingScenes = (walker, items, onSceneEnd) => {
     if (items.length !== scenes.length) return null;
     const icons = items.map(item => item.querySelector('.timing-icon-cutout'));
     if (icons.some(icon => !icon)) return null;
     const rig = createRig(walker);
-    const durations = [2900, 2600, 3200, 2850, 3100, 2550];
+    const durations = [3250, 3050, 3200, 2850, 3100, 2550];
     let slots = [];
     let nextIndex = 0;
     let started = null;
+    let playing = null;
+    let replay = null;
+    let replayHold = null;
+    let currentAnchor = 0;
     document.getElementById('timing').classList.add('timing-scenes-ready');
 
     function reset() {
+      rig.finishDismount();
       nextIndex = 0;
-      started = null;
+      started = playing = replay = replayHold = null;
       rig.clear();
     }
 
@@ -271,7 +314,11 @@
     }
 
     function focus(anchor, ready) {
-      if (started !== null) return slots[nextIndex];
+      currentAnchor = anchor;
+      if (replayHold && Math.abs(anchor - replayHold.anchor) > 12) replayHold = null;
+      if (started !== null) return slots[playing.index];
+      if (ready > .98 && replay !== null) return slots[replay];
+      if (replayHold) return null;
       if (anchor < slots[0]?.y - 110) nextIndex = 0;
 
       const stop = slots[nextIndex];
@@ -284,22 +331,35 @@
     }
 
     function draw(now, stop, arrived, stride) {
+      rig.finishDismount();
       if (!stop || !arrived) {
         rig.paint(stand, -1, 0, stride);
         return false;
       }
 
-      if (started === null) started = now;
+      if (started === null) {
+        started = now;
+        playing = { index: stop.index, replay: replay === stop.index };
+        if (playing.replay) replay = null;
+      }
       const time = clamp((now - started) / durations[stop.index]);
       rig.paint(poseAt(scenes[stop.index], time), stop.index, time, 0);
       if (time === 1) {
-        started = null;
-        nextIndex += 1;
+        if (playing.replay) replayHold = { index: stop.index, anchor: currentAnchor };
+        else nextIndex += 1;
+        onSceneEnd(stop.index);
+        started = playing = null;
       }
       // Следующий кадр проверяет, можно ли идти к следующей остановке.
       return true;
     }
 
-    return { measure, geometryChanged, focus, reachedDistance, draw, reset, isPlaying: () => started !== null };
+    return {
+      measure, geometryChanged, focus, reachedDistance, draw, reset,
+      dismount: rig.dismount,
+      isPlaying: () => started !== null,
+      requestReplay(index) { replay = index; replayHold = null; },
+      heldDistance: () => replayHold ? slots[replayHold.index]?.distance : undefined
+    };
   };
 })();

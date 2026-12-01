@@ -1276,7 +1276,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261201l">
+  <link rel="stylesheet" href="editorial.css?v=20261201p">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <style>
     html.layout-pending .magazine-canvas :is(.decor-object, .flatlay-bouquet) {
@@ -1642,6 +1642,11 @@
                   <path id="venueTireBackgroundArea" fill="white"/>
                   <use href="#venueTirePaperArea" fill="black"/>
                 </mask>
+                <radialGradient id="venueSmokePaint">
+                  <stop stop-color="#f8eff2" stop-opacity=".92"/>
+                  <stop offset=".5" stop-color="#e4d9df" stop-opacity=".62"/>
+                  <stop offset="1" stop-color="#c8bbc6" stop-opacity="0"/>
+                </radialGradient>
                 <g id="venueTireMarks">
                   <g id="venueTireTrail" class="tire-trail"></g>
                 </g>
@@ -1650,11 +1655,13 @@
                 <use href="#venueTireMarks" mask="url(#venueTireOffPaper)"/>
                 <use href="#venueTireMarks" class="tire-on-paper" clip-path="url(#venueTireOnPaper)"/>
               </g>
+              <g id="venueCarSmoke" fill="url(#venueSmokePaint)" opacity="0"></g>
             </svg>
             <span class="venue-route-car" id="venueRouteCar" hidden>
               <!-- Единая параметрическая 2.5D-модель ретро-автомобиля:
                    ширина кузова, крыльев и капота остаётся строго 1:1 при переходе от вида сверху к виду спереди -->
               <svg id="venueRouteCarSvg" viewBox="-34 -60 68 112" width="76" height="125" fill="none" aria-hidden="true">
+                <g id="venueCarDrift">
                 <!-- Мягкая тень под передними колёсами (проявляется при наклоне камеры спереди) -->
                 <ellipse id="car3dShadow" cx="0" cy="24" rx="25" ry="3.4" fill="#141011" fill-opacity="0"/>
 
@@ -1689,6 +1696,10 @@
                 <ellipse id="car3dMirrorR" cx="22.4" cy="10.5" rx="2.3" ry="1.6" fill="#ffffff" stroke="#141011" stroke-width="1.6"/>
 
                 <!-- Основной кузов и длинный капот ретро-седана (неизменная ширина ±16.5 от багажника до капота) -->
+                <g id="carExitDoors" visibility="hidden" fill="#f6f0e6" stroke="#21181d" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M0 -3-13 -9-15 4 0 11Z"/>
+                  <path d="M0 -3 13 -9 15 4 0 11Z"/>
+                </g>
                 <path id="car3dBody" d="M-16.5 -32 C-16.5 -36.5, -13 -37.5, -8 -37.5 H8 C13 -37.5, 16.5 -36.5, 16.5 -32 V33 C16.5 37.5, 11 39.2, 0 39.5 C-11 39.2, -16.5 37.5, -16.5 33 Z" fill="#ffffff" stroke="#141011" stroke-width="2.3" stroke-linejoin="round"/>
 
                 <!-- Задние габариты -->
@@ -1735,6 +1746,7 @@
                     <rect id="car3dPlate" x="-4.8" y="15" width="9.6" height="4.5" rx="1.0" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
                     <path id="car3dPlateHeart" d="" fill="#141011"/>
                   </g>
+                </g>
                 </g>
               </svg>
             </span>
@@ -1868,8 +1880,8 @@
     </div>
 
     <!-- Прогулка жениха и невесты от припаркованной машинки дальше по таймингу -->
-    <div class="wedding-couple-journey" id="weddingCoupleJourney" aria-hidden="true">
-      <svg class="couple-connector-svg" id="coupleConnectorSvg" fill="none" overflow="visible">
+    <div class="wedding-couple-journey" id="weddingCoupleJourney">
+      <svg class="couple-connector-svg" id="coupleConnectorSvg" aria-hidden="true" fill="none" overflow="visible">
         <path id="coupleConnectorTrack" class="couple-connector-track" d="" />
         <path id="coupleConnectorProgress" class="couple-connector-progress" d="" />
         <g id="timingRouteStops" class="timing-route-stops"></g>
@@ -2978,7 +2990,7 @@
     </div>
   </dialog>
 
-  <script src="timing-scenes.js?v=11"></script>
+  <script src="timing-scenes.js?v=14"></script>
   <script>
     // ==========================================
     // 1. АНИМАЦИЯ ВОЛНООБРАЗНОЙ ЛИНИИ ТАЙМЛАЙНА
@@ -3413,7 +3425,31 @@
       }
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const timingScenes = hasTimeline ? window.initTimingScenes?.(walker, timingItems) : null;
+      const replayButtons = [];
+      const timingScenes = hasTimeline ? window.initTimingScenes?.(walker, timingItems, (index) => {
+        replayButtons[index].disabled = false;
+        timingRouteStops.children[index]?.setAttribute("visibility", "hidden");
+      }) : null;
+      if (timingScenes) {
+        timingItems.forEach((item, index) => {
+          const button = document.createElement("button");
+          const title = item.querySelector(".timing-text-box .clip-body");
+          button.type = "button";
+          button.className = "timing-replay";
+          button.disabled = true;
+          button.innerHTML = '<span aria-hidden="true">↻</span>';
+          button.setAttribute("aria-label", `Повторить сцену: ${title?.innerText || index + 1}`);
+          button.addEventListener("click", () => {
+            const rect = item.getBoundingClientRect();
+            window.scrollTo({ top: window.scrollY + rect.top + (rect.height - window.innerHeight) / 2,
+              behavior: "smooth" });
+            timingScenes.requestReplay(index);
+            queue();
+          });
+          walker.parentElement.append(button);
+          replayButtons.push(button);
+        });
+      }
       const clamp01 = (v) => Math.max(0, Math.min(1, v));
       const smoothstep = (a, b, x) => {
         const t = clamp01((x - a) / (b - a));
@@ -3600,7 +3636,8 @@
       let connCurrent = null;
       let previousTime = 0;
       let isWalkingClass = false;
-      let mobileParkedAt = null;
+      let parkedAt = null;
+      const exitDoors = document.getElementById("carExitDoors");
       let mobileWalkStrength = 0;
       let mobileWalkDistance = 0;
       let carFrontGroundOffset = 0;
@@ -3833,7 +3870,7 @@
             if (sceneStops.length) {
               const startX = sRect.left - cRect.left + carEndLocal[0];
               const startY = sRect.top - cRect.top + carEndLocal[1] +
-                carFrontGroundOffset - (isDesktopMode ? 0 : 9);
+                carFrontGroundOffset + (isDesktopMode ? 24 : 18);
               const header = document.querySelector(".timing-header-box");
               const heading = header.getBoundingClientRect();
               const labels = [...header.querySelectorAll(".clip-body, .cute-scribble")]
@@ -3869,9 +3906,14 @@
               coupleStartScale = carArtworkWidth / walkerArtworkWidth;
               timingRouteStops.replaceChildren(...sceneStops.map(stop => {
                 const marker = document.createElementNS(coupleTrack.namespaceURI, "circle");
+                const markerY = stop.y + 17;
+                const button = replayButtons[stop.index];
                 marker.setAttribute("cx", stop.x);
-                marker.setAttribute("cy", stop.y);
+                marker.setAttribute("cy", markerY);
                 marker.setAttribute("r", isDesktopMode ? "7" : "5");
+                marker.setAttribute("visibility", button.disabled ? "visible" : "hidden");
+                button.style.left = `${stop.x}px`;
+                button.style.top = `${markerY}px`;
                 return marker;
               }));
               maxX = Math.max(maxX, laneX + 45);
@@ -4009,7 +4051,21 @@
         }
       }
 
-      function placeCar(progress) {
+      const driftBody = document.getElementById("venueCarDrift");
+      const smoke = document.getElementById("venueCarSmoke");
+      let previousCarProgress = null;
+      const smokeParticles = Array.from({ length: 36 }, () => {
+        const node = document.createElementNS(smoke.namespaceURI, "ellipse");
+        node.setAttribute("opacity", "0");
+        smoke.append(node);
+        return { node, age: 1 };
+      });
+      let smokeStrength = 0;
+      let driftAngle = 0;
+      let smokeTravel = 0;
+      let smokeIndex = 0;
+
+      function placeCar(progress, elapsed = 16) {
         if (!pathLength || !carSamples.length) return;
         const p = clamp01(progress);
         const pt = sampleCarAt(p);
@@ -4021,15 +4077,83 @@
         const morph = Math.max(1 - departure, parkMorph);
         const relDeg = ((pt.angle - 90 + 540) % 360) - 180;
         const steering = departure * (1 - parkMorph);
+        projectCar3D(morph);
+        const look = Math.min(.04, 24 / pathLength);
+        const before = sampleCarAt(p - look);
+        const after = sampleCarAt(p + look);
+        const turn = ((after.angle - before.angle + 540) % 360) - 180;
+        const traveledNow = previousCarProgress === null ? 0 : Math.max(0, p - previousCarProgress) * pathLength;
+        previousCarProgress = p;
+        const effects = !prefersReduced.matches && p > 0 && p < 1;
+        const slide = traveledNow > .015 && effects ? smoothstep(4, 22, Math.abs(turn)) * steering : 0;
+        const easing = 1 - Math.exp(-elapsed / 92);
+        smokeStrength += (slide - smokeStrength) * easing;
+        driftAngle += (Math.sign(turn) * slide * 30 - driftAngle) * easing;
+        if (!effects) {
+          smokeStrength = driftAngle = smokeTravel = 0;
+          smokeParticles.forEach(puff => { puff.age = 1; });
+        }
         const rotDeg = relDeg * steering;
 
-        projectCar3D(morph);
+        driftBody.setAttribute("transform", `rotate(${driftAngle.toFixed(2)} 0 24)`);
+
+        if (slide > .08) {
+          smokeTravel += traveledNow * smokeStrength;
+          if (smokeTravel >= 5) {
+            smokeTravel %= 5;
+            const theta = rotDeg * Math.PI / 180;
+            const yaw = driftAngle * Math.PI / 180;
+            for (const side of [-1, 1]) {
+              const puff = smokeParticles[smokeIndex++ % smokeParticles.length];
+              // Rotate each rear wheel around the front axle, then convert it to road coordinates.
+              const x = side * 16 * Math.cos(yaw) + 47 * Math.sin(yaw);
+              const y = 24 + side * 16 * Math.sin(yaw) - 47 * Math.cos(yaw) + 4;
+              puff.x = pt.x + carSvgScale * (x * Math.cos(theta) - y * Math.sin(theta));
+              puff.y = pt.y + carSvgScale * (x * Math.sin(theta) + y * Math.cos(theta));
+              puff.vx = -Math.cos(pt.angle * Math.PI / 180) * 13 + side * 10 + Math.sign(turn) * 12;
+              puff.vy = -Math.sin(pt.angle * Math.PI / 180) * 13;
+              puff.age = 0;
+              puff.strength = smokeStrength;
+            }
+          }
+        } else {
+          smokeTravel = 0;
+        }
+
+        let smokeOpacity = 0;
+        smokeParticles.forEach(puff => {
+          if (puff.age >= 1 && puff.node.getAttribute("opacity") === "0") return;
+          puff.age = Math.min(1, puff.age + elapsed / 950);
+          const life = puff.age;
+          const opacity = (1 - life) ** 1.5 * puff.strength;
+          puff.node.setAttribute("opacity", opacity);
+          if (life === 1) return;
+          const radius = carSvgScale * (7 + life * 25);
+          puff.node.setAttribute("cx", puff.x + puff.vx * life);
+          puff.node.setAttribute("cy", puff.y + puff.vy * life);
+          puff.node.setAttribute("rx", radius);
+          puff.node.setAttribute("ry", radius * .8);
+          smokeOpacity = Math.max(smokeOpacity, opacity);
+        });
+        smoke.setAttribute("opacity", smokeOpacity > 0 ? .92 : 0);
+
 
         car.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(2)}deg)`;
         car.hidden = false;
         const rearOffset = (30 - 19 * morph) * carSvgScale;
         const traveled = Math.max(0, p * pathLength - rearOffset);
         revealTrail(tireTrail, traveled);
+        return smokeOpacity > 0 || Math.abs(driftAngle) > .1;
+      }
+
+      function paintExitDoors(phase) {
+        const left = smoothstep(.03, .20, phase) * (1 - smoothstep(.60, .80, phase));
+        const right = smoothstep(.26, .45, phase) * (1 - smoothstep(.70, .92, phase));
+        exitDoors.setAttribute("visibility", left || right ? "visible" : "hidden");
+        [left, right].forEach((open, index) => {
+          exitDoors.children[index].setAttribute("transform",
+            `translate(${index ? 16 : -16} 0) scale(${open} 1)`);
+        });
       }
 
       function placeCouple(wx, wy, opacity, walking, scale = 1) {
@@ -4073,6 +4197,7 @@
         if (prefersReduced.matches) {
           timingScenes?.reset();
           placeCar(1);
+          paintExitDoors(1);
           if (hasTimeline && connLength > 0 && coupleProgress) {
             coupleProgress.style.strokeDashoffset = `${(connLength * 0.5).toFixed(1)}`;
             const position = isDesktopMode ? connLength * 0.5 : arcLengthAtY(geo.tlTop - geo.canvasTop);
@@ -4121,9 +4246,9 @@
         }
 
         if (Math.abs(carTarget - carCurrent) <= 0.0004) carCurrent = carTarget;
-        placeCar(carCurrent);
+        const driftActive = placeCar(carCurrent, elapsed);
 
-        let needsMoreFrames = Math.abs(carTarget - carCurrent) > 0.0004;
+        let needsMoreFrames = driftActive || Math.abs(carTarget - carCurrent) > 0.0004;
 
         // 2) ЖЕНИХ И НЕВЕСТА (единый сценарий и на ПК, и на мобильном — выходят из машинки и идут по таймингу!)
         if (hasTimeline && geo.tlHeight > 0 && connLength > 0 && coupleProgress) {
@@ -4131,20 +4256,16 @@
           const walkAnchorY = vh * 0.54;
           const anchorCanvasY = walkAnchorY - cTop;
           const rawTargetS = arcLengthAtY(anchorCanvasY);
-          let carReadyGate = smoothstep(0.90, 0.99, carCurrent);
-          let visible = smoothstep(0.89, 0.985, carCurrent);
-          if (!isDesktopMode) {
-            mobileParkedAt = carCurrent === 1
-              ? (carAlreadyOffscreen ? now - 1000 : mobileParkedAt ?? now)
-              : null;
-            const parkedFor = mobileParkedAt === null ? 0 : now - mobileParkedAt;
-            visible = smoothstep(320, 480, parkedFor);
-            carReadyGate = smoothstep(480, 1000, parkedFor);
-            if (mobileParkedAt !== null && parkedFor < 1000) needsMoreFrames = true;
-          }
+          parkedAt = carCurrent === 1 ? (carAlreadyOffscreen ? now - 1900 : parkedAt ?? now) : null;
+          const parkedFor = parkedAt === null ? 0 : now - parkedAt;
+          const exitPhase = clamp01(parkedFor / 1500);
+          const visible = smoothstep(170, 350, parkedFor);
+          const carReadyGate = smoothstep(1500, 1900, parkedFor);
+          paintExitDoors(exitPhase);
+          if (parkedAt !== null && parkedFor < 1900) needsMoreFrames = true;
           const stop = timingScenes?.focus(anchorCanvasY, carReadyGate);
           const reachedS = timingScenes?.reachedDistance(anchorCanvasY) ?? 0;
-          const targetS = stop ? stop.distance : Math.max(rawTargetS, reachedS) * carReadyGate;
+          const targetS = stop ? stop.distance : (timingScenes?.heldDistance() ?? Math.max(rawTargetS, reachedS)) * carReadyGate;
 
           const previousPosition = connCurrent;
           if (connCurrent === null || isInitial) {
@@ -4190,7 +4311,11 @@
             const limit = elapsed * footTrail.spacing * 6 / 1000;
             mobileWalkDistance += Math.max(-limit, Math.min(limit, distance));
             const stride = Math.sin(mobileWalkDistance / (footTrail.spacing * 2) * 2 * Math.PI) * mobileWalkStrength;
-            needsMoreFrames = timingScenes.draw(now, stop, arrived, stride) || needsMoreFrames;
+            if (exitPhase > 0 && exitPhase < 1) {
+              timingScenes.dismount(exitPhase);
+            } else {
+              needsMoreFrames = timingScenes.draw(now, stop, arrived, stride) || needsMoreFrames;
+            }
             const targetScale = isDesktopMode ? 1.5 : 1.3;
             const growth = smoothstep(0, firstSceneDistance, connCurrent);
             const scale = coupleStartScale + (targetScale - coupleStartScale) * growth;
@@ -4215,10 +4340,11 @@
         buildPath();
         if (resetProgress) {
           carCurrent = null;
+          previousCarProgress = null;
           connCurrent = null;
           timingScenes?.reset();
           previousTime = 0;
-          mobileParkedAt = null;
+          parkedAt = null;
           mobileWalkStrength = 0;
           mobileWalkDistance = 0;
         }
