@@ -1584,11 +1584,18 @@
           <img class="applique-pin" src="./assets/keepsakes/paper-pin.webp" alt="" width="160" height="160"
             loading="lazy" decoding="async" aria-hidden="true">
           <div class="photo-slot-frame photo-slot-video-frame">
-            <video id="storyVideo04" data-src="./assets/story-video-04.mp4" poster="./assets/story-photo-04.webp"
-              muted loop playsinline preload="none"
+            <video id="storyVideo04" data-src="./assets/story-video-04.mp4?v=2" poster="./assets/story-photo-04.webp?v=2"
+              width="540" height="812" loading="lazy" loop playsinline preload="none"
               aria-label="Наше видео 04 — Сергей и Юлия"></video>
             <button type="button" id="storyVideoToggle" class="story-video-toggle"
-              aria-label="Воспроизвести видео">▶</button>
+              aria-label="Воспроизвести видео со звуком" aria-pressed="false">
+              <svg class="story-video-icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5Z"/>
+              </svg>
+              <svg class="story-video-icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 5h4v14H6V5Zm8 0h4v14h-4V5Z"/>
+              </svg>
+            </button>
           </div>
           <figcaption class="photo-slot-caption">Наше фото · 04 ♡</figcaption>
         </figure>
@@ -5634,51 +5641,46 @@
     function initStoryVideoControls() {
       const video = document.getElementById('storyVideo04');
       const toggle = document.getElementById('storyVideoToggle');
-      if (!video || !toggle) return;
+      const frame = video?.closest('.photo-slot-video-frame');
+      if (!video || !toggle || !frame) return;
 
-      const syncLabel = () => {
-        const paused = video.paused;
-        toggle.textContent = paused ? '▶' : '❚❚';
-        toggle.setAttribute('aria-label', paused ? 'Воспроизвести видео' : 'Поставить видео на паузу');
+      const syncState = () => {
+        const playing = !video.paused && !video.ended;
+        frame.classList.toggle('is-playing', playing);
+        toggle.setAttribute('aria-pressed', String(playing));
+        toggle.setAttribute('aria-label', playing ? 'Поставить видео на паузу' : 'Воспроизвести видео со звуком');
       };
 
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let visible = false;
-      let manuallyPaused = false;
-
-      function playVideo() {
-        if (!video.hasAttribute('src')) video.src = video.dataset.src;
-        video.play().catch(syncLabel);
-      }
-
-      function syncPlayback() {
-        if (!visible || document.hidden || reducedMotion.matches || manuallyPaused) {
-          video.pause();
+      function togglePlayback() {
+        if (video.paused || video.ended) {
+          if (!video.hasAttribute('src')) video.src = video.dataset.src;
+          video.muted = false;
+          video.play().catch(syncState);
         } else {
-          playVideo();
+          video.pause();
         }
       }
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
-          syncPlayback();
-        }, { threshold: 0.5 });
+          if (!entry.isIntersecting && !video.paused) {
+            video.pause();
+          }
+        }, { threshold: 0.25 });
         observer.observe(video);
       }
 
-      reducedMotion.addEventListener?.('change', syncPlayback);
-      document.addEventListener('visibilitychange', syncPlayback);
-
-      toggle.addEventListener('click', () => {
-        manuallyPaused = !video.paused;
-        if (manuallyPaused) video.pause();
-        else playVideo();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !video.paused) video.pause();
       });
 
-      video.addEventListener('play', syncLabel);
-      video.addEventListener('pause', syncLabel);
-      syncLabel();
+      toggle.addEventListener('click', togglePlayback);
+      video.addEventListener('click', togglePlayback);
+
+      video.addEventListener('play', syncState);
+      video.addEventListener('pause', syncState);
+      video.addEventListener('ended', syncState);
+      syncState();
     }
 
     function initStoryPhotosMarkers() {

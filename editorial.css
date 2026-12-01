@@ -6745,28 +6745,59 @@ p,
   position: relative;
 }
 
+.photo-slot-video-frame video {
+  cursor: pointer;
+}
+
 .story-video-toggle {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  inset: 0;
+  margin: auto;
   z-index: 4;
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0 8px;
+  width: 60px;
+  height: 60px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   clip-path: var(--scissor-b);
-  background: #681427;
+  background: rgba(104, 20, 39, 0.92);
   color: #fffaf3;
-  font-family: 'Oswald', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
+  box-shadow: 0 8px 22px rgba(26, 12, 16, 0.35);
   cursor: pointer;
   touch-action: manipulation;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.story-video-toggle:hover {
+  background: #7c182f;
+  transform: scale(1.06);
+}
+
+.story-video-toggle .story-video-icon-pause {
+  display: none;
+}
+
+.photo-slot-video-frame.is-playing .story-video-toggle {
+  inset: auto 10px 10px auto;
+  margin: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0.82;
+}
+
+.photo-slot-video-frame.is-playing .story-video-toggle:hover {
+  opacity: 1;
+}
+
+.photo-slot-video-frame.is-playing .story-video-icon-play {
+  display: none;
+}
+
+.photo-slot-video-frame.is-playing .story-video-icon-pause {
+  display: block;
 }
 
 .story-video-toggle:focus-visible {
