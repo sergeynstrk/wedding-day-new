@@ -192,6 +192,7 @@
   let activeProfile = profile();
   syncCustomElements();
   items.forEach(render);
+  document.documentElement.classList.remove('layout-pending');
 
   if (!editing) {
     addEventListener('resize', () => {

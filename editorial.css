@@ -3785,7 +3785,7 @@ html.layout-editing .floating-nav {
   font-size: 13.5px;
   font-weight: 700;
   line-height: 1.35;
-  border: 1px dashed rgba(104, 20, 39, 0.34);
+  border: 1px solid transparent;
 }
 
 .guest-chat-clock-icon {
@@ -4193,41 +4193,30 @@ html:not(.envelope-active) .hero-garland-img {
   backface-visibility: visible !important;
 }
 
-/* Мягкая контурная бумажная тень для вырезных плашек .scrap-clip через ::before
-   (повторяет ножничный срез вырезки и не затрагивает векторную резкость текста в .clip-body) */
+/* Тень отступает внутрь края бумаги, чтобы её контур не дублировал рисунок среза. */
 .scrap-clip {
   position: relative;
   isolation: isolate;
 }
 
-.scrap-clip::before {
+.scrap-clip::before,
+.story-ticket::before,
+.faq-scrap-card::before,
+.guest-chat-card::before,
+.dress-folder-sheet::before,
+.manor-stickers-grid .manor-sticker-inner::before {
   content: "";
   position: absolute;
-  inset: 1px 2px 0 2px;
-  background-color: rgba(24, 6, 11, 0.28);
-  clip-path: var(--scissor-a);
-  transform: translate(1px, 3px);
-  filter: blur(4.5px);
+  inset: 3px min(5%, 12px) 3px;
+  z-index: -2;
+  border-radius: 5px;
+  box-shadow: 0 4px 10px rgba(24, 6, 11, 0.16);
   pointer-events: none;
+}
+
+.scrap-clip::before {
   z-index: 0;
-}
-
-.scrap-clip:has(> .cut-scissor-2)::before,
-.scrap-clip:has(> .cut-scissor-4)::before {
-  clip-path: var(--scissor-b);
-}
-
-.scrap-clip:has(> .cut-scissor-3)::before,
-.scrap-clip:has(> .cut-scissor-5)::before {
-  clip-path: var(--scissor-c);
-}
-
-/* На светлой бумаге (внутри дресс-кода и RSVP) тень мягче и теплее, как от тонкой бумажной вырезки */
-.dresscode-section .scrap-clip::before,
-.rsvp-section .scrap-clip::before {
-  background-color: rgba(46, 24, 18, 0.16);
-  transform: translate(1px, 2.5px);
-  filter: blur(4px);
+  box-shadow: 0 2px 5px rgba(24, 6, 11, 0.18);
 }
 
 .hero-names-row .scrap-clip:nth-child(2)::before {
@@ -4240,8 +4229,7 @@ html:not(.envelope-active) .hero-garland-img {
   transform: none !important;
 }
 
-/* Вырезные карточки Истории, FAQ и Чата: сохраняем и наклон, и ножничный срез (на ::after),
-   и мягкую контурную бумажную тень (на ::before), оставляя сам текст идеально резким векторным слоем */
+/* Поверхность карточек со срезом рисуется отдельно от тени и текста. */
 .story-ticket,
 .faq-scrap-card,
 .guest-chat-card {
@@ -4249,32 +4237,6 @@ html:not(.envelope-active) .hero-garland-img {
   isolation: isolate;
   background: transparent !important;
   clip-path: none !important;
-}
-
-.story-ticket::before,
-.faq-scrap-card::before,
-.guest-chat-card::before {
-  content: "";
-  position: absolute;
-  inset: 3px 4px 1px 4px;
-  z-index: -2;
-  background-color: rgba(20, 4, 9, 0.26);
-  clip-path: var(--scissor-a);
-  transform: translate(2px, 6px);
-  filter: blur(8px);
-  pointer-events: none;
-}
-
-.story-ticket.cut-scissor-2::before,
-.faq-scrap-card.cut-scissor-2::before,
-.story-ticket.cut-scissor-4::before {
-  clip-path: var(--scissor-b);
-}
-
-.story-ticket.cut-scissor-3::before,
-.faq-scrap-card.cut-scissor-3::before,
-.guest-chat-card.cut-scissor-3::before {
-  clip-path: var(--scissor-c);
 }
 
 .story-ticket::after,
@@ -4768,19 +4730,6 @@ html:not(.envelope-active) .hero-garland-img {
   padding: 34px 30px 28px;
   box-shadow: none;
   transform: rotate(-0.35deg);
-}
-
-/* Мягкая контурная бумажная тень под передним листом папки (::before) */
-.dress-folder-sheet::before {
-  content: "";
-  position: absolute;
-  inset: 3px 5px 1px 5px;
-  z-index: -2;
-  background-color: rgba(42, 20, 14, 0.16);
-  clip-path: var(--scissor-a);
-  transform: translate(2px, 5px);
-  filter: blur(8px);
-  pointer-events: none;
 }
 
 /* Вырезанная ножницами поверхность переднего листа папки (::after) */
@@ -5279,18 +5228,6 @@ html:not(.envelope-active) .hero-garland-img {
   transform: rotate(-1.1deg);
 }
 
-.manor-stickers-grid .manor-sticker-inner::before {
-  content: "";
-  position: absolute;
-  inset: 2px 4px 0 4px;
-  z-index: -2;
-  background-color: rgba(46, 24, 18, 0.16);
-  clip-path: var(--scissor-c);
-  transform: translate(1.5px, 4px);
-  filter: blur(6px);
-  pointer-events: none;
-}
-
 .manor-stickers-grid .manor-sticker-inner::after {
   content: "";
   position: absolute;
@@ -5305,7 +5242,6 @@ html:not(.envelope-active) .hero-garland-img {
   transform: rotate(1.1deg);
 }
 
-.manor-stickers-grid .manor-sticker-consult .manor-sticker-inner::before,
 .manor-stickers-grid .manor-sticker-consult .manor-sticker-inner::after {
   clip-path: var(--scissor-b);
 }
@@ -5481,10 +5417,6 @@ dialog.dress-lightbox::backdrop {
     padding: 24px 14px 22px;
     box-shadow: none;
     transform: rotate(-0.25deg);
-  }
-
-  .dress-folder-sheet::before {
-    inset: 5px;
   }
 
   /* Сетка 6 колонок на телефоне: основные 12 карточек по span 2 (4 ряда по 3),
@@ -5740,23 +5672,24 @@ dialog.dress-lightbox::backdrop {
 }
 
 .venue-route-car {
+  --car-width: 88px;
+  --car-height: 144px;
   position: absolute;
   top: 0;
   left: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 78px;
-  height: 126px;
+  width: var(--car-width);
+  height: var(--car-height);
   will-change: transform;
-  filter: drop-shadow(0 4px 10px rgba(18, 4, 9, 0.58));
   pointer-events: none;
 }
 
 .venue-route-car svg {
   display: block;
-  width: 76px;
-  height: 125px;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
@@ -5790,15 +5723,9 @@ dialog.dress-lightbox::backdrop {
 
 @media (max-width: 780px) {
   .venue-route-car {
-    width: 48px;
-    height: 78px;
-    filter: none !important;
+    --car-width: 56px;
+    --car-height: 92px;
     contain: layout style;
-  }
-
-  .venue-route-car svg {
-    width: 48px;
-    height: 78px;
   }
 
   .venue-route-track,
@@ -5878,9 +5805,11 @@ dialog.dress-lightbox::backdrop {
   justify-content: center;
   width: 62px;
   height: 68px;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 5px 11px rgba(18, 4, 9, 0.56));
   pointer-events: none;
+}
+
+.wedding-couple-walker[hidden] {
+  display: none;
 }
 
 .wedding-couple-walker svg {
@@ -6037,19 +5966,7 @@ dialog.dress-lightbox::backdrop {
     white-space: normal !important;
   }
 
-  /* Мобильная оптимизация рендеринга:
-     1) Убираем 60+ тяжёлых GPU-фильтров blur/drop-shadow (оставляем чистые бумажные тени со сдвигом)
-     2) Отключаем раскладку и отрисовку далёких нижних секций до попадания в экран (content-visibility) */
-  .scrap-clip::before,
-  .story-ticket::before,
-  .faq-scrap-card::before,
-  .guest-chat-card::before,
-  .manor-stickers-grid .manor-sticker-inner::before,
-  .dress-folder-sheet::before {
-    filter: none !important;
-    opacity: 0.42;
-  }
-
+  /* На мобильном рендерим дальние секции по мере приближения к экрану. */
   .decor-object,
   .timing-section .sm-timing__item .timing-icon-cutout,
   .timing-section .sm-timing__item.item-active .timing-icon-cutout,
@@ -6291,11 +6208,11 @@ p,
   }
 
   .hero-garland-img {
-    max-width: min(94%, 340px) !important;
+    max-width: min(94%, 320px, 56svh) !important;
   }
 
   .hero-section > .couple-photo-frame {
-    max-width: min(70dvw, 248px) !important;
+    max-width: min(66dvw, 228px) !important;
     margin: 6px auto 12px !important;
   }
 
@@ -6340,6 +6257,29 @@ p,
     min-height: 44px;
     padding: 6px 14px;
     font-size: 0.92rem !important;
+  }
+
+  .hero-section > .couple-photo-frame .couple-photo-inner img {
+    height: min(204px, 26svh) !important;
+  }
+
+  @media (max-height: 600px) {
+    .hero-garland-title {
+      margin-bottom: 0 !important;
+    }
+
+    .hero-section > .couple-photo-frame,
+    .hero-names-row {
+      margin-block: 0 4px !important;
+    }
+
+    .hero-section > .hero-invitation-note {
+      margin-block: 0 4px !important;
+    }
+
+    .hero-details time {
+      margin-block: 2px !important;
+    }
   }
 
   /* 5. НАША ИСТОРИЯ: ровные читаемые карточки и аккуратные полароиды */
@@ -7115,7 +7055,7 @@ p,
   }
 
   .venue-locations-stack {
-    gap: clamp(218px, 65vw, 465px) !important;
+    gap: clamp(165px, 43vw, 234px) !important;
   }
 
   .story-ticket-text,
@@ -7812,8 +7752,7 @@ p,
     filter: none;
   }
 
-  .venue-route-car[hidden],
-  .wedding-couple-walker[hidden] {
+  .venue-route-car[hidden] {
     display: none;
   }
 
@@ -7897,5 +7836,301 @@ p,
   .timing-section .sm-timing__item .timing-text-box .bg-white-serif {
     font-size: 0.9rem !important;
     padding-inline: 7px !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timing-scenes-ready .timing-icon-cutout {
+    visibility: hidden;
+  }
+}
+
+.wedding-couple-walker.is-performing .walker-rest-hands,
+.wedding-couple-walker.is-performing .couple-heart,
+.wedding-couple-walker.is-performing .walker-leg {
+  visibility: hidden;
+}
+
+/* One physical size for the couple from the car to the last footprints. */
+.wedding-couple-journey .wedding-couple-walker {
+  --walker-width: 92px;
+  --walker-height: 100px;
+  width: calc(var(--walker-width) * var(--walker-scale, 1));
+  height: calc(var(--walker-height) * var(--walker-scale, 1));
+}
+
+.wedding-couple-journey .wedding-couple-walker svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 780px) {
+  .wedding-couple-journey .wedding-couple-walker {
+    --walker-width: 68px;
+    --walker-height: 74px;
+  }
+
+  .venue-locations-stack {
+    --car-lane: 58px;
+  }
+
+  .venue-location-secondary .venue-address-card,
+  .venue-location-secondary .venue-location-desc {
+    width: calc(100% - var(--car-lane));
+    margin-inline: auto 0 !important;
+  }
+
+  .venue-location-main .venue-heading,
+  .venue-location-main .venue-location-kicker {
+    width: calc(100% - var(--car-lane));
+    margin-inline: 0 auto !important;
+  }
+}
+
+.timing-route-stops {
+  fill: #731c31;
+  stroke: #f5dcc7;
+  stroke-width: 1.8;
+}
+
+@media (min-width: 781px) {
+  .timing-scenes-ready .ll-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(74px, 8vw, 116px);
+    max-width: 1060px;
+    padding: 46px 0 56px;
+  }
+
+  .timing-scenes-ready .ob-timeline-line {
+    position: absolute;
+    inset: 0;
+  }
+
+  .timing-scenes-ready .ll-timeline > .sm-timing__item {
+    --card-column: 1;
+    --scene-column: 2;
+    display: grid;
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    justify-items: center;
+    justify-self: stretch;
+    gap: 14px clamp(32px, 7vw, 100px);
+    min-height: 212px;
+    margin: 0;
+    padding: 22px 0;
+    text-align: left;
+  }
+
+  .timing-scenes-ready .ll-timeline > .sm-timing__item:nth-of-type(even) {
+    --card-column: 2;
+    --scene-column: 1;
+  }
+
+  .timing-scenes-ready .sm-timing__item::before {
+    content: "";
+    grid-area: 1 / var(--card-column) / 3;
+    align-self: stretch;
+    width: min(100%, 440px);
+    margin-block: -22px;
+    background-color: #f2e9dd;
+    background-image: var(--cut-paper-grain);
+    clip-path: var(--scissor-a);
+    pointer-events: none;
+  }
+
+  .timing-scenes-ready .sm-timing__item > :is(.item-top-row, .timing-text-box) {
+    grid-column: var(--card-column);
+    position: relative;
+    width: min(calc(100% - 44px), 390px);
+    max-width: none;
+  }
+
+  .timing-scenes-ready .sm-timing__item .item-top-row {
+    grid-row: 1;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .timing-scenes-ready .sm-timing__item .timing-text-box {
+    grid-row: 2;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .timing-scenes-ready .timing-text-box .clip-body {
+    padding: 0 !important;
+    clip-path: none;
+    box-shadow: none;
+    background: transparent !important;
+    color: #4d1422 !important;
+    line-height: 1.15;
+    white-space: normal;
+  }
+
+  .timing-scenes-ready .timing-text-box > .scrap-clip:first-child .clip-body {
+    font-size: clamp(1.32rem, 2.1vw, 1.92rem) !important;
+  }
+
+  .timing-scenes-ready .timing-text-box .bg-news-typewriter {
+    font-size: 1rem !important;
+  }
+
+  .timing-scenes-ready .timing-text-box .cute-scribble {
+    color: #5e2735 !important;
+    font-size: clamp(1.15rem, 1.55vw, 1.4rem) !important;
+    line-height: 1.2;
+    text-shadow: none;
+  }
+
+  .timing-scenes-ready .timing-text-box > .scrap-clip::before {
+    display: none;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item .timing-icon-cutout {
+    grid-area: 1 / var(--scene-column) / 3;
+    align-self: center;
+    position: static !important;
+    width: 112px !important;
+    height: 112px !important;
+    margin: 0;
+    object-fit: contain;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 780px) {
+  .timing-scenes-ready .ll-timeline {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: clamp(116px, 30vw, 150px) !important;
+    padding-block: 26px 50px !important;
+  }
+
+  .timing-scenes-ready .ob-timeline-line {
+    position: absolute;
+    inset: 0;
+  }
+
+  .timing-scenes-ready .ll-timeline > .sm-timing__item {
+    --card-column: 1;
+    --scene-column: 2;
+    --scene-width: clamp(74px, 23vw, 176px);
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr) var(--scene-width);
+    grid-template-rows: auto 1fr;
+    align-items: start !important;
+    justify-items: center;
+    justify-self: stretch;
+    gap: 5px 12px;
+    min-height: 146px !important;
+    margin: 0;
+    padding: 12px 0 !important;
+    text-align: left !important;
+  }
+
+  .timing-scenes-ready .ll-timeline > .sm-timing__item:nth-of-type(even) {
+    --card-column: 2;
+    --scene-column: 1;
+    grid-template-columns: var(--scene-width) minmax(0, 1fr);
+  }
+
+  .timing-scenes-ready .ll-timeline > .sm-timing__item::before {
+    content: "";
+    grid-area: 1 / var(--card-column) / 3;
+    align-self: stretch;
+    width: calc(100% - 6px);
+    margin-block: -12px;
+    background-color: #f2e9dd;
+    background-image: var(--cut-paper-grain);
+    clip-path: var(--scissor-a);
+    pointer-events: none;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item > :is(.item-top-row, .timing-text-box) {
+    display: flex !important;
+    grid-column: var(--card-column);
+    position: relative;
+    width: calc(100% - 30px);
+    min-width: 0;
+    padding: 0 !important;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item > .item-top-row {
+    grid-row: 1;
+    min-height: 30px !important;
+    gap: 8px;
+    justify-content: flex-start !important;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item > .timing-text-box {
+    grid-row: 2;
+    align-items: flex-start !important;
+    gap: 3px !important;
+  }
+
+  .timing-scenes-ready .ll-timeline .item-top-row .num-cutout-box {
+    width: 28px !important;
+    min-block-size: 30px !important;
+    font-size: 1.36rem !important;
+  }
+
+  .timing-scenes-ready .timing-text-box > .scrap-clip::before {
+    display: none;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item .timing-text-box .clip-body {
+    padding: 0 !important;
+    clip-path: none;
+    box-shadow: none;
+    background: transparent !important;
+    color: #4d1422 !important;
+    text-align: left !important;
+    white-space: normal;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item .timing-text-box .bg-white-serif {
+    font-size: clamp(1.02rem, 4.35vw, 1.35rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item .timing-text-box .cute-scribble {
+    margin-left: 0;
+    color: #5e2735 !important;
+    font-size: clamp(1rem, 4.4vw, 1.3rem) !important;
+    line-height: 1.15 !important;
+    text-shadow: none;
+  }
+
+  .timing-scenes-ready .ll-timeline .sm-timing__item .timing-icon-cutout {
+    grid-area: 1 / var(--scene-column) / 3;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 84px) !important;
+    height: 74px !important;
+    margin: 0;
+  }
+
+  .timing-scenes-ready .timing-registration-full {
+    display: inline;
+  }
+
+  .timing-route-stops {
+    stroke-width: 1.45;
+  }
+}
+
+.timing-scenes-ready .ll-timeline .sm-timing__item .timing-text-box > .scrap-clip:first-child .clip-body {
+  display: inline-block;
+  padding: 6px 10px !important;
+  background-color: #751c31 !important;
+  background-image: var(--cut-paper-grain);
+  color: #fff8ed !important;
+  clip-path: var(--scissor-a);
+}
+
+@media (max-width: 780px) {
+  .timing-scenes-ready .ll-timeline .sm-timing__item .timing-text-box > .scrap-clip:first-child .clip-body {
+    padding: 4px 8px !important;
   }
 }

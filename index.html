@@ -346,7 +346,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
       font-size: 0.95rem;
-      border: 1px dashed rgba(104, 20, 39, 0.35);
+      border: 1px solid transparent;
     }
 
     /* НОМЕРНЫЕ БЕЙДЖИ 1, 2, 3, 4 (НЕБРЕЖНЫЙ СРЕЗ) */
@@ -1130,7 +1130,7 @@
       margin-bottom: 22px;
       padding: 14px 18px;
       background-color: #d8e5ea;
-      border: 1px dashed #643e49;
+      border: 1px solid transparent;
       color: #3c3534;
       font-size: 0.95rem;
       font-weight: 600;
@@ -1276,9 +1276,15 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261129bp">
+  <link rel="stylesheet" href="editorial.css?v=20261201l">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
+  <style>
+    html.layout-pending .magazine-canvas :is(.decor-object, .flatlay-bouquet) {
+      visibility: hidden !important;
+    }
+  </style>
   <script>
+    document.documentElement.classList.add('layout-pending');
     const entryParams = new URLSearchParams(location.search);
     const forceEnvelopeEntry = entryParams.get('envelope') === '1';
     const skipForEditMode = entryParams.get('edit') === '1' && !forceEnvelopeEntry;
@@ -1578,11 +1584,11 @@
           <img class="applique-pin" src="./assets/keepsakes/paper-pin.webp" alt="" width="160" height="160"
             loading="lazy" decoding="async" aria-hidden="true">
           <div class="photo-slot-frame photo-slot-video-frame">
-            <video id="storyVideo04" src="./assets/story-video-04.mp4" poster="./assets/story-photo-04.webp"
-              autoplay muted loop playsinline preload="metadata"
+            <video id="storyVideo04" data-src="./assets/story-video-04.mp4" poster="./assets/story-photo-04.webp"
+              muted loop playsinline preload="none"
               aria-label="Наше видео 04 — Сергей и Юлия"></video>
             <button type="button" id="storyVideoToggle" class="story-video-toggle"
-              aria-label="Поставить видео на паузу">❚❚</button>
+              aria-label="Воспроизвести видео">▶</button>
           </div>
           <figcaption class="photo-slot-caption">Наше фото · 04 ♡</figcaption>
         </figure>
@@ -1866,6 +1872,7 @@
       <svg class="couple-connector-svg" id="coupleConnectorSvg" fill="none" overflow="visible">
         <path id="coupleConnectorTrack" class="couple-connector-track" d="" />
         <path id="coupleConnectorProgress" class="couple-connector-progress" d="" />
+        <g id="timingRouteStops" class="timing-route-stops"></g>
         <defs>
           <clipPath id="coupleFootOnPaper"><path id="coupleFootPaperArea"/></clipPath>
           <mask id="coupleFootOffPaper" maskUnits="userSpaceOnUse">
@@ -1900,14 +1907,14 @@
             </g>
 
             <!-- Левая рука -->
-            <path d="M15 34.5 C12.2 39.5, 11.8 45.5, 13.6 50.2" stroke="#141011" stroke-width="3.6" stroke-linecap="round"/>
-            <circle cx="13.8" cy="51.2" r="2.2" fill="#ffffff" stroke="#141011" stroke-width="1.4"/>
+            <path class="walker-rest-hands" d="M15 34.5 C12.2 39.5, 11.8 45.5, 13.6 50.2" stroke="#141011" stroke-width="3.6" stroke-linecap="round"/>
+            <circle class="walker-rest-hands" cx="13.8" cy="51.2" r="2.2" fill="#ffffff" stroke="#141011" stroke-width="1.4"/>
 
             <!-- Правая рука тянется к невесте -->
-            <path d="M29.8 35.2 C32.6 39, 34.8 42.4, 37.2 44.2" stroke="#141011" stroke-width="3.6" stroke-linecap="round"/>
+            <path class="walker-rest-hands" d="M29.8 35.2 C32.6 39, 34.8 42.4, 37.2 44.2" stroke="#141011" stroke-width="3.6" stroke-linecap="round"/>
 
             <!-- Пиджак / смокинг -->
-            <path d="M15.5 32.5 C17 30.2, 20 29.6, 22.5 29.6 C25 29.6, 28 30.2, 29.5 32.5 L30.8 54 C30.8 55.4, 29.4 56.2, 27.6 56.2 H17.4 C15.6 56.2, 14.2 55.4, 14.2 54 Z" fill="#141011" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M15.5 32.5 C17 30.2, 20 29.6, 22.5 29.6 C25 29.6, 28 30.2, 29.5 32.5 L30.8 54 C30.8 55.4, 29.4 56.2, 27.6 56.2 H17.4 C15.6 56.2, 14.2 55.4, 14.2 54 Z" fill="#141011" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
             <!-- Белая рубашка и бабочка -->
             <path d="M19.4 30.2 L22.5 39.5 L25.6 30.2 Z" fill="#ffffff"/>
             <path d="M20.2 31.4 L22.5 32.6 L24.8 31.4 L24.8 33.8 L22.5 32.6 L20.2 33.8 Z" fill="#141011"/>
@@ -1915,17 +1922,17 @@
             <circle cx="26.5" cy="36.2" r="1.6" fill="#ffffff"/>
 
             <!-- Голова и волосы жениха -->
-            <circle cx="22.5" cy="21" r="7.4" fill="#ffffff" stroke="#141011" stroke-width="2"/>
+            <circle cx="22.5" cy="21" r="7.4" fill="#ffffff" stroke="#141011" stroke-width="2.4"/>
             <path d="M15.4 19.8 C15.2 14.2, 19.2 12.2, 23 12.6 C26.8 13, 29.6 15, 29.6 19.4 C27.2 16.8, 23.6 16.4, 19.4 17.4 C17.6 17.8, 16.4 18.8, 15.4 19.8 Z" fill="#141011"/>
-            <circle cx="20.1" cy="21.4" r="1" fill="#141011"/>
-            <circle cx="24.9" cy="21.4" r="1" fill="#141011"/>
-            <path d="M20.6 24.4 C21.6 25.5, 23.4 25.5, 24.4 24.4" stroke="#141011" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="20.1" cy="21.4" r="1.18" fill="#141011"/>
+            <circle cx="24.9" cy="21.4" r="1.18" fill="#141011"/>
+            <path d="M20.6 24.4 C21.6 25.5, 23.4 25.5, 24.4 24.4" stroke="#141011" stroke-width="1.65" stroke-linecap="round"/>
           </g>
 
           <!-- === НЕВЕСТА (справа, вид спереди в полный рост) === -->
           <g class="couple-bride">
             <!-- Фата позади -->
-            <path class="couple-veil" d="M43.2 16.5 C39.5 23, 39.2 34, 41.2 44.5 C46.5 46.5, 59.5 46.5, 64.5 44 C66.2 33.5, 65.2 22.5, 60.8 16.5 C57.5 12, 46.5 12, 43.2 16.5 Z" fill="#ffffff" fill-opacity="0.92" stroke="#141011" stroke-width="1.6" stroke-linejoin="round"/>
+            <path class="couple-veil" d="M43.2 16.5 C39.5 23, 39.2 34, 41.2 44.5 C46.5 46.5, 59.5 46.5, 64.5 44 C66.2 33.5, 65.2 22.5, 60.8 16.5 C57.5 12, 46.5 12, 43.2 16.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
 
             <!-- Туфельки и шагающие ножки под подолом -->
             <g class="walker-leg walker-leg-b" style="transform-origin: 48px 66px;">
@@ -1938,35 +1945,35 @@
             </g>
 
             <!-- Левая рука тянется к жениху -->
-            <path d="M45.5 36.2 C42.8 39.5, 40.6 42.4, 38.6 44.2" stroke="#141011" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M45.5 36.2 C42.8 39.5, 40.6 42.4, 38.6 44.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="walker-rest-hands" d="M45.5 36.2 C42.8 39.5, 40.6 42.4, 38.6 44.2" stroke="#141011" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="walker-rest-hands" d="M45.5 36.2 C42.8 39.5, 40.6 42.4, 38.6 44.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
 
             <!-- Свадебное платье (корсет + пышная юбка) -->
             <g class="couple-skirt" style="transform-origin: 52px 42px;">
-              <path d="M46.5 33 C48 31.6, 56 31.6, 57.5 33 L56.6 42.5 C61.2 49.5, 64.5 58.5, 65.5 68 C58.5 70.4, 45.5 70.4, 38.5 68 C39.5 58.5, 42.8 49.5, 47.4 42.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M46.5 33 C48 31.6, 56 31.6, 57.5 33 L56.6 42.5 C61.2 49.5, 64.5 58.5, 65.5 68 C58.5 70.4, 45.5 70.4, 38.5 68 C39.5 58.5, 42.8 49.5, 47.4 42.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2.4" stroke-linejoin="round"/>
               <!-- Пояс и складки юбки -->
               <path d="M47.4 42.5 C50 43.6, 54 43.6, 56.6 42.5" stroke="#141011" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M52 45 V67 M47 47 L44 66.5 M57 47 L60 66.5" stroke="#141011" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.45"/>
+              <path d="M49 48 L46 65 M55 48 L58 65" stroke="#141011" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.75"/>
             </g>
 
             <!-- Правая рука с мини-букетом невесты -->
-            <path d="M58 36 C60.5 39.5, 61.8 43.5, 60.4 47.2" stroke="#141011" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="60.4" cy="48.2" r="3.4" fill="#ffffff" stroke="#141011" stroke-width="1.5"/>
-            <circle cx="59.2" cy="47.2" r="1.3" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
-            <circle cx="61.6" cy="47.8" r="1.3" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
+            <path class="walker-rest-hands" d="M58 36 C60.5 39.5, 61.8 43.5, 60.4 47.2" stroke="#141011" stroke-width="2.6" stroke-linecap="round"/>
+            <circle class="walker-rest-hands" cx="60.4" cy="48.2" r="3.4" fill="#ffffff" stroke="#141011" stroke-width="1.5"/>
+            <circle class="walker-rest-hands" cx="59.2" cy="47.2" r="1.3" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
+            <circle class="walker-rest-hands" cx="61.6" cy="47.8" r="1.3" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
 
             <!-- Голова, причёска и диадема невесты -->
-            <circle cx="52" cy="22" r="7" fill="#ffffff" stroke="#141011" stroke-width="2"/>
+            <circle cx="52" cy="22" r="7" fill="#ffffff" stroke="#141011" stroke-width="2.4"/>
             <path d="M45.2 21 C45.2 15.8, 48.2 13.8, 52 13.8 C55.8 13.8, 58.8 15.8, 58.8 21 C57 18.4, 54.6 17.6, 52 17.6 C49.4 17.6, 47 18.4, 45.2 21 Z" fill="#141011"/>
             <circle cx="52" cy="12.6" r="2.4" fill="#141011"/>
             <path d="M49.2 14.4 C50.8 13.6, 53.2 13.6, 54.8 14.4" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-            <circle cx="49.7" cy="22.4" r="0.95" fill="#141011"/>
-            <circle cx="54.3" cy="22.4" r="0.95" fill="#141011"/>
-            <path d="M50.3 25.1 C51.2 26.1, 52.8 26.1, 53.7 25.1" stroke="#141011" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="49.7" cy="22.4" r="1.15" fill="#141011"/>
+            <circle cx="54.3" cy="22.4" r="1.15" fill="#141011"/>
+            <path d="M50.3 25.1 C51.2 26.1, 52.8 26.1, 53.7 25.1" stroke="#141011" stroke-width="1.65" stroke-linecap="round"/>
           </g>
 
           <!-- Сцепленные руки по центру -->
-          <circle cx="37.9" cy="44.4" r="2.4" fill="#ffffff" stroke="#141011" stroke-width="1.5"/>
+          <circle class="walker-rest-hands" cx="37.9" cy="44.4" r="2.4" fill="#ffffff" stroke="#141011" stroke-width="1.5"/>
         </svg>
       </span>
     </div>
@@ -2192,7 +2199,7 @@
         <div class="dress-style-callout">
           <span class="dress-style-tag">НАШ СТИЛЬ:</span>
           <span class="dress-style-title">Усадебная романтика</span>
-          <span class="dress-style-note">(бельевой, корсетный, с кружевом)</span>
+          <span class="dress-style-note">(бельевой-корсетный с кружевом)</span>
         </div>
 
         <!-- Бумажная папка-досье с разделительными ярлычками и внутренними полями -->
@@ -2971,6 +2978,7 @@
     </div>
   </dialog>
 
+  <script src="timing-scenes.js?v=11"></script>
   <script>
     // ==========================================
     // 1. АНИМАЦИЯ ВОЛНООБРАЗНОЙ ЛИНИИ ТАЙМЛАЙНА
@@ -3076,6 +3084,7 @@
       const carSvg = document.getElementById("venueRouteCarSvg");
       const coupleSvg = document.getElementById("coupleConnectorSvg");
       const coupleTrack = document.getElementById("coupleConnectorTrack");
+      const timingRouteStops = document.getElementById("timingRouteStops");
       const coupleProgress = document.getElementById("coupleConnectorProgress");
       const walker = document.getElementById("weddingCoupleWalker");
       if (!canvas || !stack || !layer || !svg || !trackPath || !progressPath || !car || !carSvg) return;
@@ -3404,6 +3413,7 @@
       }
 
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const timingScenes = hasTimeline ? window.initTimingScenes?.(walker, timingItems) : null;
       const clamp01 = (v) => Math.max(0, Math.min(1, v));
       const smoothstep = (a, b, x) => {
         const t = clamp01((x - a) / (b - a));
@@ -3415,7 +3425,8 @@
       let carSamples = [];
       let connLength = 0;
       let unifiedSamples = [];
-      let isDesktopMode = window.innerWidth >= 781;
+      const mobileRouteLayout = window.matchMedia("(max-width: 780px)");
+      let isDesktopMode = !mobileRouteLayout.matches;
       let carStartLocal = [0, 0];
       let carEndLocal = [0, 0];
       let lastViewportW = window.innerWidth;
@@ -3423,6 +3434,8 @@
       let lastMobileTimelineH = 0;
 
       const tireTrail = { group: document.getElementById("venueTireTrail"), marks: [], shown: 0, spacing: 6.5 };
+      let firstSceneDistance = 0;
+      let coupleStartScale = 1;
       const footTrail = { group: document.getElementById("coupleFootTrail"), marks: [], shown: 0, spacing: 12 };
 
       function buildTrail(trail, path, length, shape, mirrorOffset = 0) {
@@ -3586,13 +3599,12 @@
       let carCurrent = null;
       let connCurrent = null;
       let previousTime = 0;
-      let lastWalkerPt = null;
-      let walkStopTimer = 0;
       let isWalkingClass = false;
       let mobileParkedAt = null;
       let mobileWalkStrength = 0;
       let mobileWalkDistance = 0;
-      let mobileCarGroundOffset = 0;
+      let carFrontGroundOffset = 0;
+      let carSvgScale = 1;
 
       // Кривая с нулевой боковой скоростью и кривизной на обоих концах.
       function descendingCurve(fromX, fromY, toX, toY) {
@@ -3639,6 +3651,7 @@
         geo.mCenter = mRect.top + sy + mRect.height * 0.5;
         geo.bCenter = bRect.top + sy + bRect.height * 0.5;
         geo.itemTops = timingItems.map((item) => item.getBoundingClientRect().top + sy);
+        const sceneStops = timingScenes?.measure(cRect) ?? [];
 
         const W = sRect.width;
         const H = sRect.height;
@@ -3647,7 +3660,14 @@
         svg.setAttribute("height", String(H));
 
         const midY = ((fRect.bottom + secRect.top) / 2) - sRect.top;
-        isDesktopMode = window.innerWidth >= 781;
+        isDesktopMode = !mobileRouteLayout.matches;
+        const carViewBox = carSvg.viewBox.baseVal;
+        const carStyle = getComputedStyle(car);
+        carSvgScale = Math.min(parseFloat(carStyle.width) / carViewBox.width,
+          parseFloat(carStyle.height) / carViewBox.height);
+        const frontAngle = 76 * Math.PI / 180;
+        const tireBottom = 30.5 * Math.cos(frontAngle) + 15 * Math.sin(frontAngle);
+        carFrontGroundOffset = (tireBottom - carViewBox.y - carViewBox.height / 2) * carSvgScale;
         layer.hidden = false;
         let d = "";
 
@@ -3670,8 +3690,8 @@
           const bRight = bRect.right - sRect.left;
           const bTop = bRect.top - sRect.top;
 
-          const startPt = [mLeft - 56, mTop + mRect.height - 24];
-          const endPt = [bRight + 68, bTop + bRect.height - 24];
+          const startPt = [mLeft - 56, mTop + mRect.height - carFrontGroundOffset];
+          const endPt = [bRight + 68, bTop + bRect.height - carFrontGroundOffset];
           carStartLocal = startPt;
           carEndLocal = endPt;
 
@@ -3740,29 +3760,27 @@
         } else {
           const xStart = 28;
           const xEnd = W - 28;
-          const frontAngle = 76 * Math.PI / 180;
-          const tireBottom = 30.5 * Math.cos(frontAngle) + 15 * Math.sin(frontAngle);
-          const viewBox = carSvg.viewBox.baseVal;
-          const carStyle = getComputedStyle(carSvg);
-          const svgScale = Math.min(parseFloat(carStyle.width) / viewBox.width, parseFloat(carStyle.height) / viewBox.height);
-          mobileCarGroundOffset = (tireBottom - viewBox.y - viewBox.height / 2) * svgScale;
           // Нижняя кромка рисунка с учётом прозрачного поля исходного WebP.
-          const yStart = mRect.top + mRect.height * (340 / 358) - sRect.top - mobileCarGroundOffset;
-          const yEnd = bRect.top + bRect.height * (341 / 349) - sRect.top - mobileCarGroundOffset;
-          const crossTop = fRect.bottom - sRect.top + 12;
-          const crossBottom = secRect.top - sRect.top - 14;
+          const yStart = mRect.top + mRect.height * (340 / 358) - sRect.top - carFrontGroundOffset;
+          const yEnd = bRect.top + bRect.height * (341 / 349) - sRect.top - carFrontGroundOffset;
+          // Leave room for the long bend while the ends still run through the side lanes.
+          const bendRoom = Math.min(28, 8400 / W);
+          const crossTop = fRect.bottom - sRect.top - bendRoom;
+          const crossBottom = secRect.top - sRect.top + bendRoom;
           carStartLocal = [xStart, yStart];
           carEndLocal = [xEnd, yEnd];
 
-          d = [
+          const crossing = [
             `M ${xStart} ${yStart}`,
-            descendingWave(xStart, yStart, crossTop, -5),
-            descendingCurve(xStart, crossTop, xEnd, crossBottom),
-            descendingWave(xEnd, crossBottom, yEnd, 5)
+            descendingWave(xStart, yStart, crossTop, -10),
+            descendingCurve(xStart, crossTop, xEnd, crossBottom)
           ].join(" ");
+          trackPath.setAttribute("d", crossing);
+          const crossingLength = trackPath.getTotalLength();
+          d = `${crossing} ${descendingWave(xEnd, crossBottom, yEnd, 10)}`;
           trackPath.setAttribute("d", d);
           pathLength = trackPath.getTotalLength();
-          exitStartFrac = 0.77;
+          exitStartFrac = crossingLength / pathLength;
         }
 
         progressPath.setAttribute("d", d);
@@ -3773,7 +3791,7 @@
         carSamples = [];
         if (pathLength > 0) {
           const steps = 220;
-          const eps = Math.min(8, pathLength * 0.01);
+          const eps = Math.min(isDesktopMode ? 8 : 14, pathLength * (isDesktopMode ? .01 : .02));
           for (let i = 0; i <= steps; i += 1) {
             const dist = (pathLength * i) / steps;
             const pt = trackPath.getPointAtLength(dist);
@@ -3785,12 +3803,14 @@
         }
 
         layoutPaperTrail("venueTire", sRect, W, H);
-        buildTrail(tireTrail, trackPath, pathLength, tirePrint, 11.5);
+        buildTrail(tireTrail, trackPath, pathLength, tirePrint, 16.4 * carSvgScale);
 
         // Строим ЕДИНЫЙ непрерывный <path> от бампера машинки (в обход заголовка «ТАЙМИНГ» справа)
         // и дальше через все волны тайминга до самого финала — без стыков и смены цвета/толщины
         if (hasTimeline && coupleSvg && coupleTrack && coupleProgress) {
-          const timeline = isDesktopMode ? tlTrack : mobileTimeline;
+          firstSceneDistance = 0;
+          timingRouteStops.replaceChildren();
+          const timeline = sceneStops.length ? mobileTimeline : (isDesktopMode ? tlTrack : mobileTimeline);
           const tlRect = timeline.getBoundingClientRect();
           geo.tlTop = tlRect.top + sy;
           geo.tlBottom = tlRect.bottom + sy;
@@ -3810,9 +3830,54 @@
             let bypassEndY = 0;
             let maxX = cRect.width;
 
-            if (isDesktopMode) {
+            if (sceneStops.length) {
+              const startX = sRect.left - cRect.left + carEndLocal[0];
+              const startY = sRect.top - cRect.top + carEndLocal[1] +
+                carFrontGroundOffset - (isDesktopMode ? 0 : 9);
+              const header = document.querySelector(".timing-header-box");
+              const heading = header.getBoundingClientRect();
+              const labels = [...header.querySelectorAll(".clip-body, .cute-scribble")]
+                .map(label => label.getBoundingClientRect()).filter(rect => rect.width > 0);
+              const headingRight = Math.max(cRect.left, ...labels.map(rect => rect.right));
+              const first = sceneStops[0];
+              const venueEnd = Math.max(startY + 28, secRect.bottom - cRect.top + 12);
+              const entryY = Math.min(first.y - 38, Math.max(venueEnd + 32, heading.top - cRect.top - 14));
+              const laneX = isDesktopMode
+                ? Math.min(cRect.width - 52, Math.max(startX, headingRight - cRect.left + 60))
+                : first.x;
+              const pastHeading = Math.min(first.y - 20, Math.max(entryY + 8, heading.bottom - cRect.top + 12));
+              const segments = [
+                `M ${startX} ${startY}`,
+                descendingCurve(startX, startY, startX, venueEnd),
+                descendingCurve(startX, venueEnd, laneX, entryY),
+                descendingCurve(laneX, entryY, laneX, pastHeading)
+              ];
+
+              let from = { x: laneX, y: pastHeading };
+              for (const stop of sceneStops) {
+                segments.push(descendingCurve(from.x, from.y, stop.x, stop.y));
+                from = stop;
+                coupleTrack.setAttribute("d", segments.join(" "));
+                stop.distance = coupleTrack.getTotalLength();
+              }
+              connD = segments.join(" ");
+              firstSceneDistance = first.distance;
+              const walkerWidth = parseFloat(getComputedStyle(walker).getPropertyValue("--walker-width"));
+              // Сравниваем рисунки без прозрачных полей их SVG.
+              const walkerArtworkWidth = 54 / 76 * walkerWidth;
+              const carArtworkWidth = 41.2 * carSvgScale;
+              coupleStartScale = carArtworkWidth / walkerArtworkWidth;
+              timingRouteStops.replaceChildren(...sceneStops.map(stop => {
+                const marker = document.createElementNS(coupleTrack.namespaceURI, "circle");
+                marker.setAttribute("cx", stop.x);
+                marker.setAttribute("cy", stop.y);
+                marker.setAttribute("r", isDesktopMode ? "7" : "5");
+                return marker;
+              }));
+              maxX = Math.max(maxX, laneX + 45);
+            } else if (isDesktopMode) {
               const p0x = (sRect.left - cRect.left) + carEndLocal[0];
-              const p0y = (sRect.top - cRect.top) + carEndLocal[1] + 24;
+              const p0y = (sRect.top - cRect.top) + carEndLocal[1] + carFrontGroundOffset;
               maxX = Math.max(maxX, p0x + 120);
 
               // Точные правая и нижняя границы всех плашек и подписи в .timing-header-box, чтобы обойти их справа
@@ -3872,7 +3937,7 @@
               connD = segs.join(" ");
             } else {
               const startX = sRect.left - cRect.left + carEndLocal[0];
-              const startY = sRect.top - cRect.top + carEndLocal[1] + mobileCarGroundOffset - 9;
+              const startY = sRect.top - cRect.top + carEndLocal[1] + carFrontGroundOffset - 9;
               const venueEnd = secRect.bottom - cRect.top + 10;
               const laneX = tlRect.left - cRect.left + 22;
               const timingStart = tlRect.top - cRect.top;
@@ -3900,7 +3965,7 @@
             }
 
             if (connD) {
-            const svgH = Math.max((tlRect.bottom - cRect.top) + 100, 400);
+            const svgH = Math.max((tlRect.bottom - cRect.top) + 100, timingItems.at(-1).getBoundingClientRect().bottom - cRect.top + 120, 400);
             coupleSvg.setAttribute("viewBox", `0 0 ${maxX.toFixed(1)} ${svgH.toFixed(1)}`);
             coupleSvg.setAttribute("width", String(Math.ceil(maxX)));
             coupleSvg.setAttribute("height", String(Math.ceil(svgH)));
@@ -3950,9 +4015,9 @@
         const pt = sampleCarAt(p);
 
         // Наклон в вид спереди начинается строго ПОСЛЕ выхода из правой петли / поворота (exitStartFrac)
-        const steerToFront = smoothstep(exitStartFrac, Math.min(0.97, exitStartFrac + 0.16), p);
-        const parkMorph = smoothstep(Math.min(0.92, exitStartFrac + 0.02), 0.995, p);
-        const departure = smoothstep(0, 0.15, p);
+        const departure = smoothstep(0, Math.min(.18, 114 / pathLength), p);
+        const parkingStart = Math.max(exitStartFrac, 1 - 125 / pathLength);
+        const parkMorph = smoothstep(parkingStart, 1, p);
         const morph = Math.max(1 - departure, parkMorph);
         const relDeg = ((pt.angle - 90 + 540) % 360) - 180;
         const steering = departure * (1 - parkMorph);
@@ -3962,12 +4027,12 @@
 
         car.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(2)}deg)`;
         car.hidden = false;
-        const rearOffset = 26 - 17 * morph;
+        const rearOffset = (30 - 19 * morph) * carSvgScale;
         const traveled = Math.max(0, p * pathLength - rearOffset);
         revealTrail(tireTrail, traveled);
       }
 
-      function placeCouple(wx, wy, opacity, scale, walking) {
+      function placeCouple(wx, wy, opacity, walking, scale = 1) {
         if (!walker) return;
         if (opacity <= 0.005) {
           if (!walker.hidden) walker.hidden = true;
@@ -3979,7 +4044,8 @@
         }
         if (walker.hidden) walker.hidden = false;
         walker.style.opacity = String(opacity.toFixed(3));
-        walker.style.transform = `translate3d(${wx.toFixed(1)}px, ${wy.toFixed(1)}px, 0) translate(-50%, -72%) scale(${scale.toFixed(3)})`;
+        walker.style.setProperty("--walker-scale", scale.toFixed(3));
+        walker.style.transform = `translate(${wx.toFixed(1)}px, ${wy.toFixed(1)}px) translate(-50%, -90%)`;
         const shouldWalk = Boolean(walking && !prefersReduced.matches);
         if (shouldWalk !== isWalkingClass) {
           isWalkingClass = shouldWalk;
@@ -4005,12 +4071,13 @@
         if (!pathLength) return;
 
         if (prefersReduced.matches) {
+          timingScenes?.reset();
           placeCar(1);
           if (hasTimeline && connLength > 0 && coupleProgress) {
             coupleProgress.style.strokeDashoffset = `${(connLength * 0.5).toFixed(1)}`;
             const position = isDesktopMode ? connLength * 0.5 : arcLengthAtY(geo.tlTop - geo.canvasTop);
             const pt = sampleCoupleAt(position);
-            placeCouple(pt.x, pt.y, 1, 1, false);
+            placeCouple(pt.x, pt.y, 1, false);
             revealTrail(footTrail, position - 5);
             updateTimingHighlights(null, sy, vh);
           }
@@ -4038,23 +4105,22 @@
           rawCar = clamp01((startAnchor - mCenterY) / scrollSpan);
         }
         const easedCar = smoothstep(0, 1, rawCar);
-        const directResponse = isDesktopMode ? 0.65 : 0.3;
+        const directResponse = isDesktopMode ? 0.42 : 0.22;
         const carTarget = directResponse * rawCar + (1 - directResponse) * easedCar;
 
         const isInitial = carCurrent === null;
-        if (isInitial) {
+        const carAlreadyOffscreen = carTarget === 1 && bCenterY < -vh * 0.4;
+        if (isInitial || carAlreadyOffscreen) {
           carCurrent = carTarget;
         } else {
           const carGap = carTarget - carCurrent;
-          const carTau = isDesktopMode ? 420 : 150;
+          const carTau = isDesktopMode ? 320 : 180;
           const desiredCarDelta = carGap * (1 - Math.exp(-elapsed / carTau));
-          const maxCarStep = (elapsed / 1000) * (isDesktopMode ? 0.36 : 0.64);
+          const maxCarStep = elapsed / 1000 * (isDesktopMode ? 670 : 410) / pathLength;
           carCurrent += Math.max(-maxCarStep, Math.min(maxCarStep, desiredCarDelta));
         }
 
-        if (!isDesktopMode && carTarget === 1 && 1 - carCurrent <= 0.0004) {
-          carCurrent = 1;
-        }
+        if (Math.abs(carTarget - carCurrent) <= 0.0004) carCurrent = carTarget;
         placeCar(carCurrent);
 
         let needsMoreFrames = Math.abs(carTarget - carCurrent) > 0.0004;
@@ -4068,13 +4134,17 @@
           let carReadyGate = smoothstep(0.90, 0.99, carCurrent);
           let visible = smoothstep(0.89, 0.985, carCurrent);
           if (!isDesktopMode) {
-            mobileParkedAt = carCurrent === 1 ? (mobileParkedAt ?? now) : null;
+            mobileParkedAt = carCurrent === 1
+              ? (carAlreadyOffscreen ? now - 1000 : mobileParkedAt ?? now)
+              : null;
             const parkedFor = mobileParkedAt === null ? 0 : now - mobileParkedAt;
             visible = smoothstep(320, 480, parkedFor);
             carReadyGate = smoothstep(480, 1000, parkedFor);
             if (mobileParkedAt !== null && parkedFor < 1000) needsMoreFrames = true;
           }
-          const targetS = rawTargetS * carReadyGate;
+          const stop = timingScenes?.focus(anchorCanvasY, carReadyGate);
+          const reachedS = timingScenes?.reachedDistance(anchorCanvasY) ?? 0;
+          const targetS = stop ? stop.distance : Math.max(rawTargetS, reachedS) * carReadyGate;
 
           const previousPosition = connCurrent;
           if (connCurrent === null || isInitial) {
@@ -4087,52 +4157,46 @@
           } else {
             const gap = targetS - connCurrent;
             const desiredStep = gap * (1 - Math.exp(-elapsed / 85));
-            const maxStep = elapsed * 0.48;
+            const walkerY = sampleCoupleAt(connCurrent).y + cTop;
+            const outsideViewport = walkerY < -90 || walkerY > vh + 90;
+            const maxStep = elapsed * (outsideViewport ? 0.48 + Math.abs(gap) / 290 : 0.48);
             connCurrent += Math.max(-maxStep, Math.min(maxStep, desiredStep));
           }
 
           if (Math.abs(targetS - connCurrent) > 0.4) {
             needsMoreFrames = true;
+          } else {
+            connCurrent = targetS;
+          }
+
+          if (stop && connCurrent === targetS && !timingScenes.isPlaying() &&
+              timingScenes.geometryChanged(canvas.getBoundingClientRect())) {
+            rebuild(false);
+            return;
           }
 
           revealTrail(footTrail, visible > 0 ? connCurrent - 5 : 0);
 
-          const pt = sampleCoupleAt(connCurrent);
+          const arrived = stop && connCurrent === targetS;
+          const pt = arrived ? stop : sampleCoupleAt(connCurrent);
           const wx = pt.x;
-          const wy = pt.y - (1 - visible) * (isDesktopMode ? 10 : 3);
-
-          if (isDesktopMode) {
-            let stepDist = 0;
-            if (!isInitial && lastWalkerPt && visible > 0.15) {
-              stepDist = Math.hypot(wx - lastWalkerPt[0], wy - lastWalkerPt[1]);
-            }
-            lastWalkerPt = [wx, wy];
-
-            if (stepDist > 0.35 && stepDist < 160) {
-              walkStopTimer = 140;
-            } else if (walkStopTimer > 0) {
-              walkStopTimer = Math.max(0, walkStopTimer - elapsed);
-              needsMoreFrames = true;
-            }
-
-            placeCouple(wx, wy, visible, 0.58 + 0.42 * visible, walkStopTimer > 0);
-          } else {
+          const wy = pt.y - (firstSceneDistance ? 0 : (1 - visible) * (isDesktopMode ? 10 : 3));
+          if (timingScenes) {
             const distance = previousPosition === null ? 0 : connCurrent - previousPosition;
-            const speed = Math.abs(distance) / Math.max(1, elapsed);
-            const strength = smoothstep(0.01, 0.12, speed);
-            mobileWalkStrength += (strength - mobileWalkStrength) * (1 - Math.exp(-elapsed / 80));
+            const strength = smoothstep(0.01, 0.12, Math.abs(distance) / Math.max(1, elapsed));
+            mobileWalkStrength += (strength - mobileWalkStrength) * (1 - Math.exp(-elapsed / 85));
             if (Math.abs(strength - mobileWalkStrength) > 0.01) needsMoreFrames = true;
 
-            // Частота шага не ускоряется выше трёх циклов в секунду при резкой прокрутке.
-            const maxStrideDistance = elapsed * footTrail.spacing * 6 / 1000;
-            mobileWalkDistance += Math.max(-maxStrideDistance, Math.min(maxStrideDistance, distance));
-            const phase = mobileWalkDistance / (footTrail.spacing * 2) * 2 * Math.PI;
-            const stride = Math.sin(phase) * mobileWalkStrength;
-            walker.style.setProperty("--walk-stride", `${(stride * 12).toFixed(2)}deg`);
-            walker.style.setProperty("--walk-counter-stride", `${(-stride * 12).toFixed(2)}deg`);
-            walker.style.setProperty("--walk-sway", `${(stride * 1.5).toFixed(2)}deg`);
-            walker.style.setProperty("--walk-lift", `${(-Math.abs(stride) * 1.4).toFixed(2)}px`);
-            placeCouple(wx, wy, visible, 0.88 + 0.12 * visible, mobileWalkStrength > 0.01);
+            const limit = elapsed * footTrail.spacing * 6 / 1000;
+            mobileWalkDistance += Math.max(-limit, Math.min(limit, distance));
+            const stride = Math.sin(mobileWalkDistance / (footTrail.spacing * 2) * 2 * Math.PI) * mobileWalkStrength;
+            needsMoreFrames = timingScenes.draw(now, stop, arrived, stride) || needsMoreFrames;
+            const targetScale = isDesktopMode ? 1.5 : 1.3;
+            const growth = smoothstep(0, firstSceneDistance, connCurrent);
+            const scale = coupleStartScale + (targetScale - coupleStartScale) * growth;
+            placeCouple(wx, wy, arrived ? 1 : visible, false, scale);
+          } else {
+            placeCouple(wx, wy, visible, Math.abs(targetS - connCurrent) > 0.4);
           }
           const coupleViewportY = visible > 0.4 && connCurrent > 8 ? (cTop + wy) : null;
           updateTimingHighlights(coupleViewportY, sy, vh);
@@ -4152,7 +4216,7 @@
         if (resetProgress) {
           carCurrent = null;
           connCurrent = null;
-          lastWalkerPt = null;
+          timingScenes?.reset();
           previousTime = 0;
           mobileParkedAt = null;
           mobileWalkStrength = 0;
@@ -4162,6 +4226,8 @@
       }
 
       window.addEventListener("scroll", queue, { passive: true });
+      prefersReduced.addEventListener?.("change", queue);
+      mobileRouteLayout.addEventListener?.("change", () => rebuild(true));
       window.addEventListener("resize", () => {
         // Игнорируем скрытие/показ адресной строки на мобильных (когда меняется только высота, а ширина та же)
         if (Math.abs(window.innerWidth - lastViewportW) > 2) {
@@ -4174,13 +4240,19 @@
           const curH = stack.getBoundingClientRect().height;
           const mobileTimelineChanged = !isDesktopMode && mobileTimeline &&
             Math.abs(mobileTimeline.getBoundingClientRect().height - lastMobileTimelineH) > 1;
-          if (mobileTimelineChanged || Math.abs(curH - lastStackH) > 10 || Math.abs(window.innerWidth - lastViewportW) > 2) {
+          if (mobileTimelineChanged || Math.abs(curH - lastStackH) > 10 ||
+              Math.abs(window.innerWidth - lastViewportW) > 2 ||
+              timingScenes?.geometryChanged(canvas.getBoundingClientRect())) {
             rebuild(false);
           }
         });
         ro.observe(stack);
         if (tlTrack) ro.observe(tlTrack);
         if (mobileTimeline) ro.observe(mobileTimeline);
+        if (timingScenes) {
+          ro.observe(canvas);
+          timingItems.forEach(item => ro.observe(item));
+        }
       }
       buildPath();
       queue();
@@ -4272,18 +4344,16 @@
       updateSongsCounter();
     }
 
-    function showRsvpSavedNotice(name) {
+    function showRsvpSavedNotice(confirmed, savedLocally = true) {
       const notice = document.getElementById('rsvpSavedNotice');
       const submitBtn = document.getElementById('rsvpSubmitBtn');
-      if (notice) {
-        notice.textContent = name
-          ? `✔ Ваша анкета уже отправлена (${name}). Вы можете изменить ответ и отправить её повторно.`
-          : '✔ Ваша анкета уже отправлена. Вы можете изменить ответ и отправить её повторно.';
-        notice.hidden = false;
-      }
-      if (submitBtn) {
-        submitBtn.innerHTML = 'ОБНОВИТЬ ОТВЕТ ✉';
-      }
+      notice.textContent = confirmed
+        ? '✔ Ваш ответ получен. Вы можете изменить его и отправить повторно.'
+        : savedLocally
+          ? 'Доставка не подтверждена. Ответ сохранён на этом устройстве.'
+          : 'Доставка не подтверждена. Ваш ответ остался в форме.';
+      notice.hidden = false;
+      submitBtn.textContent = confirmed ? 'ОБНОВИТЬ ОТВЕТ ✉' : 'ПОВТОРИТЬ ОТПРАВКУ ✉';
     }
 
     function restoreSavedRsvp() {
@@ -4335,7 +4405,7 @@
       }
 
       updateRsvpAttendanceState();
-      showRsvpSavedNotice(saved.displaySummary || saved.rawName || saved.name || '');
+      showRsvpSavedNotice(saved.confirmed === true);
     }
 
     (function initRsvpSmartForm() {
@@ -4497,6 +4567,7 @@
 
       const form = this;
       const submitBtn = document.getElementById('rsvpSubmitBtn') || form.querySelector('button[type="submit"]');
+      if (submitBtn.disabled) return;
 
       const rawName = (document.getElementById('guestName').value || '').trim();
       const attendanceEl = form.querySelector('input[name="attendance"]:checked');
@@ -4550,11 +4621,9 @@
         timestamp
       };
 
-      const displaySummary = rawName;
       const savedState = {
         name: formattedName,
         rawName,
-        displaySummary,
         attendanceVal,
         attendance: attendanceText,
         selectedChips,
@@ -4564,26 +4633,39 @@
         timestamp
       };
 
-      // Резервное сохранение на устройстве
+      let savedLocally = false;
       try {
-        localStorage.setItem('wedding_rsvp_' + Date.now(), JSON.stringify(payload));
         localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(savedState));
+        savedLocally = true;
       } catch (err) { }
 
       submitBtn.disabled = true;
-      submitBtn.innerHTML = 'ОТПРАВЛЯЕМ… ✉';
+      submitBtn.textContent = 'ОТПРАВЛЯЕМ… ✉';
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
       let isSuccess = false;
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
-        isSuccess = true;
+        if (response.ok) {
+          const result = await response.json();
+          isSuccess = result?.ok === true;
+        }
       } catch (err) {
-        console.warn('Submission error:', err);
+        console.warn('RSVP confirmation unavailable:', err.name);
+      } finally {
+        clearTimeout(timeout);
+      }
+
+      if (isSuccess) {
+        try {
+          localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify({ ...savedState, confirmed: true }));
+        } catch (err) { }
       }
 
       const modalTitle = document.getElementById('successModalTitle');
@@ -4591,7 +4673,7 @@
       const modalNextSteps = document.getElementById('modalNextSteps');
 
       if (modalNextSteps) {
-        modalNextSteps.hidden = attendanceVal === 'no';
+        modalNextSteps.hidden = !isSuccess || attendanceVal === 'no';
       }
 
       if (isSuccess) {
@@ -4602,13 +4684,16 @@
             : 'Ваш ответ успешно доставлен Сергею и Юлии! Спасибо, мы с нетерпением ждём встречи с вами.';
         }
       } else {
-        if (modalTitle) modalTitle.textContent = 'ОТВЕТ СОХРАНЁН!';
+        if (modalTitle) modalTitle.textContent = 'ДОСТАВКА НЕ ПОДТВЕРЖДЕНА';
         if (modalDesc) {
-          modalDesc.textContent = 'Ответ сохранён на вашем устройстве. Из-за временной неполадки сети он может не дойти — пожалуйста, при случае продублируйте его Сергею или Юлии лично в MAX.';
+          const savedMessage = savedLocally
+            ? 'Ваш ответ сохранён на этом устройстве.'
+            : 'Ваш ответ остался в форме.';
+          modalDesc.textContent = `${savedMessage} Попробуйте отправить его снова или напишите Сергею или Юлии в MAX.`;
         }
       }
 
-      showRsvpSavedNotice(displaySummary);
+      showRsvpSavedNotice(isSuccess, savedLocally);
       submitBtn.disabled = false;
       if (rsvpModal && typeof rsvpModal.showModal === 'function') {
         if (!rsvpModal.open) rsvpModal.showModal();
@@ -4767,8 +4852,9 @@
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
         return;
       }
+      // Карточки тайминга задают координаты маршрута пары и не должны двигаться при появлении.
       const targets = document.querySelectorAll(
-        '.venue-card-frame, .photo-slot-card, .story-header, .story-ticket, .timing-section .sm-timing__item, .dresscode-section, .details-faq-header, .faq-scrap-card, .rsvp-section, .countdown-section, .guest-chat-card, .farewell-footer'
+        '.venue-card-frame, .photo-slot-card, .story-header, .story-ticket, .dresscode-section, .details-faq-header, .faq-scrap-card, .rsvp-section, .countdown-section, .guest-chat-card, .farewell-footer'
       );
       if (!targets.length) return;
 
@@ -5431,21 +5517,37 @@
       };
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (reducedMotion.matches) {
-        video.removeAttribute('autoplay');
-        video.pause();
+      let visible = false;
+      let manuallyPaused = false;
+
+      function playVideo() {
+        if (!video.hasAttribute('src')) video.src = video.dataset.src;
+        video.play().catch(syncLabel);
       }
-      reducedMotion.addEventListener?.('change', (e) => {
-        if (e.matches) video.pause();
-        syncLabel();
-      });
+
+      function syncPlayback() {
+        if (!visible || document.hidden || reducedMotion.matches || manuallyPaused) {
+          video.pause();
+        } else {
+          playVideo();
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+          syncPlayback();
+        }, { threshold: 0.5 });
+        observer.observe(video);
+      }
+
+      reducedMotion.addEventListener?.('change', syncPlayback);
+      document.addEventListener('visibilitychange', syncPlayback);
 
       toggle.addEventListener('click', () => {
-        if (video.paused) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        manuallyPaused = !video.paused;
+        if (manuallyPaused) video.pause();
+        else playVideo();
       });
 
       video.addEventListener('play', syncLabel);
@@ -5655,8 +5757,8 @@
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/confetti.browser.js" defer></script>
   <script src="envelope.js" defer></script>
-  <script src="layout-defaults.js" defer></script>
-  <script src="layout-editor.js?v=20261128m" defer></script>
+  <script src="layout-defaults.js?v=20261201a" defer></script>
+  <script src="layout-editor.js?v=20261201a" defer></script>
 </body>
 
 </html>
