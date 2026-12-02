@@ -5967,7 +5967,7 @@ dialog.dress-lightbox::backdrop {
     white-space: normal !important;
   }
 
-  /* На мобильном рендерим дальние секции по мере приближения к экрану. */
+  /* На мобильном упрощаем отрисовку декора и иллюстраций. */
   .decor-object,
   .timing-section .sm-timing__item .timing-icon-cutout,
   .timing-section .sm-timing__item.item-active .timing-icon-cutout,
@@ -5976,16 +5976,16 @@ dialog.dress-lightbox::backdrop {
   .dress-slide.is-center .dress-slide-zoom img {
     filter: none !important;
   }
+}
 
-  .dresscode-section,
-  .story-section,
-  .details-faq-section,
-  .guest-chat-section,
-  .countdown-section,
-  .rsvp-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 720px;
-  }
+.route-viewport-probe {
+  position: fixed;
+  top: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .venue-location-kicker {
