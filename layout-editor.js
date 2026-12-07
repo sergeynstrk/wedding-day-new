@@ -7,23 +7,23 @@
   const profile = () => innerWidth >= 781 ? 'desktop' : 'mobile';
 
   const STICKER_CATALOG = [
-    { src: './assets/wedding-rings-topdown.webp', name: 'Кольца' },
-    { src: './assets/keepsakes/envelope.webp', name: 'Конверт' },
-    { src: './assets/keepsakes/hearts.webp', name: 'Сердечки' },
-    { src: './assets/keepsakes/pearls.webp', name: 'Жемчуг' },
     { src: './assets/keepsakes/diamonds.webp', name: 'Россыпь бриллиантов' },
-    { src: './assets/keepsakes/flowers.webp', name: 'Цветы' },
-    { src: './assets/keepsakes/key.webp', name: 'Ключик' },
-    { src: './assets/keepsakes/bow.webp', name: 'Бант' },
-    { src: './assets/keepsakes/lace.webp', name: 'Кружево' },
-    { src: './assets/keepsakes/lace-corner.webp', name: 'Кружевной уголок' },
-    { src: './assets/keepsakes/lace-strip.webp', name: 'Кружевная лента' },
     { src: './assets/keepsakes/ruffle-lace-1.webp', name: 'Кружевная рюша 1' },
     { src: './assets/keepsakes/ruffle-lace-2.webp', name: 'Кружевная рюша 2' },
     { src: './assets/keepsakes/ruffle-satin-1.webp', name: 'Бордовая атласная рюша 1' },
     { src: './assets/keepsakes/ruffle-satin-2.webp', name: 'Бордовая атласная рюша 2' },
     { src: './assets/keepsakes/ruffle-organza-1.webp', name: 'Розовая рюша из органзы 1' },
     { src: './assets/keepsakes/ruffle-organza-2.webp', name: 'Розовая рюша из органзы 2' },
+    { src: './assets/wedding-rings-topdown.webp', name: 'Кольца' },
+    { src: './assets/keepsakes/envelope.webp', name: 'Конверт' },
+    { src: './assets/keepsakes/hearts.webp', name: 'Сердечки' },
+    { src: './assets/keepsakes/pearls.webp', name: 'Жемчуг' },
+    { src: './assets/keepsakes/flowers.webp', name: 'Цветы' },
+    { src: './assets/keepsakes/key.webp', name: 'Ключик' },
+    { src: './assets/keepsakes/bow.webp', name: 'Бант' },
+    { src: './assets/keepsakes/lace.webp', name: 'Кружево' },
+    { src: './assets/keepsakes/lace-corner.webp', name: 'Кружевной уголок' },
+    { src: './assets/keepsakes/lace-strip.webp', name: 'Кружевная лента' },
     { src: './assets/keepsakes/lace-oval.webp', name: 'Ажурный овал' },
     { src: './assets/keepsakes/lace-bow-corner.webp', name: 'Уголок с бантом' },
     { src: './assets/keepsakes/lace-edge-vertical.webp', name: 'Вертикальная кайма' },
@@ -221,13 +221,13 @@
   document.documentElement.classList.add('layout-editing');
 
   const toolbar = document.createElement('section');
-  toolbar.className = 'layout-toolbar layout-catalog-collapsed';
+  toolbar.className = 'layout-toolbar';
   toolbar.setAttribute('aria-label', 'Редактор расстановки декора');
   toolbar.innerHTML = `
     <div class="layout-heading">
       <strong>Расстановка декора</strong>
       <span id="layoutStatus" role="status">Потяните предмет или добавьте новый</span>
-      <button type="button" id="layoutToggleCatalog" class="layout-btn-mini" aria-expanded="false">+ Добавить стикер ▼</button>
+      <button type="button" id="layoutToggleCatalog" class="layout-btn-mini" aria-expanded="true">+ Добавить стикер ▲</button>
       <button type="button" id="layoutToggleGallery" class="layout-btn-mini" aria-expanded="true">На странице ▲</button>
       <button type="button" id="layoutTogglePanel" class="layout-btn-mini" aria-expanded="true">Свернуть ▼</button>
       <a href="./">Без редактора ↗</a>
