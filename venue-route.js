@@ -1,113 +1,18 @@
 (() => {
   "use strict";
-  // ==========================================
-  // 1. АНИМАЦИЯ ВОЛНООБРАЗНОЙ ЛИНИИ ТАЙМЛАЙНА
-  // ==========================================
-  function initTimelineAnimation() {
-    // Если на странице есть единый маршрут «машинка → пара → тайминг»,
-    // он сам синхронно управляет и волной тайминга, и шагающей парой.
-    if (document.getElementById("weddingCoupleWalker") && document.getElementById("venueLocationsStack")) {
-      return;
-    }
-
-    const track = document.querySelector(".ob-timeline-line");
-    if (!track) return;
-    const path = track.querySelector(".timeline-path-base") || track.querySelector("path");
-    const clipRect = document.getElementById("timelineClipRect");
-    const dot = track.querySelector(".ob-timeline-dot");
-    if (!path || !dot || typeof path.getPointAtLength !== "function") return;
-
-    const length = path.getTotalLength();
-    if (!length) return;
-
-    if (clipRect) {
-      clipRect.setAttribute("height", "0");
-    }
-
-    let top = { y: Infinity, length: 0 };
-    let bottom = { y: -Infinity, length: 0 };
-    for (let index = 0; index <= 600; index += 1) {
-      const at = (length * index) / 600;
-      const point = path.getPointAtLength(at);
-      if (point.y < top.y) top = { y: point.y, length: at };
-      if (point.y > bottom.y) bottom = { y: point.y, length: at };
-    }
-
-    let frame = null;
-    let current = null;
-    let previousTime = 0;
-
-    function draw(now) {
-      frame = null;
-      const rect = track.getBoundingClientRect();
-      if (!rect.height || rect.bottom < 0 || rect.top > window.innerHeight) {
-        current = null;
-        previousTime = 0;
-        return;
-      }
-
-      const target = Math.max(0, Math.min(1, (window.innerHeight * 0.52 - rect.top) / rect.height));
-      const elapsed = previousTime ? Math.min(64, now - previousTime) : 16;
-      previousTime = now;
-      current = current === null ? target : current + (target - current) * (1 - Math.exp(-elapsed / 80));
-
-      const point = path.getPointAtLength(top.length + (bottom.length - top.length) * current);
-      const dotX = (point.x / 44.57) * rect.width;
-      const dotY = (point.y / 548.09) * rect.height;
-      const items = Array.from(document.querySelectorAll(".sm-timing__item"));
-      const triggerY = window.innerHeight * 0.55;
-      const activeStates = items.map((item) => item.getBoundingClientRect().top < triggerY);
-
-      dot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) translate(-50%, -50%)`;
-      dot.hidden = false;
-
-      if (clipRect) {
-        clipRect.setAttribute("height", String(Math.max(0, point.y + 10)));
-      }
-
-      // Подсветка активных этапов (batched writes after reads)
-      items.forEach((item, index) => {
-        item.classList.toggle("item-active", activeStates[index]);
-      });
-
-      if (Math.abs(target - current) > 0.0002) {
-        frame = window.requestAnimationFrame(draw);
-      }
-    }
-
-    function queue() {
-      if (frame === null) frame = window.requestAnimationFrame(draw);
-    }
-
-    function reset() {
-      current = null;
-      previousTime = 0;
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      frame = null;
-      queue();
-    }
-
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", reset, { passive: true });
-    queue();
-  }
-
-  // 1.5 ЕДИНАЯ АНИМАЦИЯ: МАШИНКА (МУРАВЬЁВЫХ → БРАТЦЕВО, РАЗВОРОТ ПЕРЕДОМ) → ПАРА ИДЁТ ПО ТАЙМИНГУ
   function initVenueRouteAnimation() {
     const canvas = document.getElementById("invitation") || document.querySelector(".magazine-canvas");
     const stack = document.getElementById("venueLocationsStack");
     const layer = document.getElementById("venueRouteLayer");
     const svg = document.getElementById("venueRouteSvg");
     const trackPath = document.getElementById("venueRouteTrack");
-    const progressPath = document.getElementById("venueRouteProgress");
     const car = document.getElementById("venueRouteCar");
     const carSvg = document.getElementById("venueRouteCarSvg");
     const coupleSvg = document.getElementById("coupleConnectorSvg");
     const coupleTrack = document.getElementById("coupleConnectorTrack");
     const timingRouteStops = document.getElementById("timingRouteStops");
-    const coupleProgress = document.getElementById("coupleConnectorProgress");
     const walker = document.getElementById("weddingCoupleWalker");
-    if (!canvas || !stack || !layer || !svg || !trackPath || !progressPath || !car || !carSvg) return;
+    if (!canvas || !stack || !layer || !svg || !trackPath || !car || !carSvg) return;
 
     // Части единой 2.5D-модели ретро-автомобиля (проекция с сохранением ширины 1:1)
     const c3d = {
@@ -411,26 +316,9 @@
 
     const tlTrack = document.querySelector(".ob-timeline-line");
     const mobileTimeline = tlTrack?.closest(".ll-timeline");
-    const tlPath = tlTrack ? (tlTrack.querySelector(".timeline-path-base") || tlTrack.querySelector("path")) : null;
-    const tlClipRect = document.getElementById("timelineClipRect");
     const timingItems = Array.from(document.querySelectorAll(".sm-timing__item"));
-    const hasTimeline = Boolean(tlTrack && tlPath && typeof tlPath.getPointAtLength === "function" && walker);
-
-    let tlTop = { y: Infinity, length: 0, x: 41.19 };
-    let tlBottom = { y: -Infinity, length: 0, x: 3.5 };
-    if (hasTimeline) {
-      tlTrack.classList.add("has-couple-walker");
-      const tlTotal = tlPath.getTotalLength();
-      if (tlTotal) {
-        for (let index = 0; index <= 600; index += 1) {
-          const at = (tlTotal * index) / 600;
-          const pt = tlPath.getPointAtLength(at);
-          if (pt.y < tlTop.y) tlTop = { y: pt.y, length: at, x: pt.x };
-          if (pt.y > tlBottom.y) tlBottom = { y: pt.y, length: at, x: pt.x };
-        }
-      }
-      if (tlClipRect) tlClipRect.setAttribute("height", "0");
-    }
+    const hasTimeline = Boolean(mobileTimeline && walker);
+    if (hasTimeline) tlTrack.classList.add("has-couple-walker");
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const replayButtons = [];
@@ -833,9 +721,6 @@
         exitStartFrac = crossingLength / pathLength;
       }
 
-      progressPath.setAttribute("d", d);
-      progressPath.style.strokeDasharray = `${pathLength}`;
-      progressPath.style.strokeDashoffset = `${pathLength}`;
 
       // Предвычисляем точки и касательные машинки (0 вызовов getPointAtLength в скролле!)
       carSamples = [];
@@ -857,7 +742,7 @@
 
       // Строим ЕДИНЫЙ непрерывный <path> от бампера машинки (в обход заголовка «ТАЙМИНГ» справа)
       // и дальше через все волны тайминга до самого финала — без стыков и смены цвета/толщины
-      if (hasTimeline && coupleSvg && coupleTrack && coupleProgress) {
+      if (hasTimeline && coupleSvg && coupleTrack) {
         firstSceneDistance = 0;
         timingRouteStops.replaceChildren();
         const timeline = sceneStops.length ? mobileTimeline : (isDesktopMode ? tlTrack : mobileTimeline);
@@ -1027,15 +912,12 @@
           coupleSvg.hidden = false;
 
           coupleTrack.setAttribute("d", connD);
-          coupleProgress.setAttribute("d", connD);
           connLength = coupleTrack.getTotalLength();
           layoutPaperTrail("coupleFoot", cRect, Math.ceil(maxX), Math.ceil(svgH));
           buildTrail(footTrail, coupleTrack, connLength, (index) => {
             const offset = index % 2 ? 2.5 : -2.5;
             return heelPrint(-5 + offset) + footprint(5 - offset);
           });
-          coupleProgress.style.strokeDasharray = `${connLength}`;
-          coupleProgress.style.strokeDashoffset = `${connLength}`;
 
           // Предвычисляем таблицу { s, x, y, mappedY } (0 вызовов getPointAtLength в скролле -> 60fps на телефоне!)
           unifiedSamples = [];
@@ -1078,6 +960,8 @@
     let smokeTravel = 0;
     let smokeIndex = 0;
     let carEffectsActive = false;
+    let renderedDriftAngle;
+    let smokeVisible;
 
     function placeCar(progress, elapsed = 16) {
       if (!pathLength || !carSamples.length) return;
@@ -1110,7 +994,11 @@
       }
       const rotDeg = relDeg * steering;
 
-      driftBody.setAttribute("transform", `rotate(${driftAngle.toFixed(2)} 0 24)`);
+      const angle = driftAngle.toFixed(2);
+      if (angle !== renderedDriftAngle) {
+        driftBody.setAttribute("transform", `rotate(${angle} 0 24)`);
+        renderedDriftAngle = angle;
+      }
 
       if (slide > .08) {
         smokeTravel += traveledNow * smokeStrength;
@@ -1150,7 +1038,11 @@
         puff.node.setAttribute("ry", radius * .8);
         smokeOpacity = Math.max(smokeOpacity, opacity);
       });
-      smoke.setAttribute("opacity", smokeOpacity > 0 ? .92 : 0);
+      const hasSmoke = smokeOpacity > 0;
+      if (hasSmoke !== smokeVisible) {
+        smoke.setAttribute("opacity", hasSmoke ? .92 : 0);
+        smokeVisible = hasSmoke;
+      }
 
 
       car.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(2)}deg)`;
@@ -1230,8 +1122,7 @@
         timingScenes?.reset();
         placeCar(1);
         paintExitDoors(1);
-        if (hasTimeline && connLength > 0 && coupleProgress) {
-          coupleProgress.style.strokeDashoffset = `${(connLength * 0.5).toFixed(1)}`;
+        if (hasTimeline && connLength > 0) {
           const position = isDesktopMode ? connLength * 0.5 : arcLengthAtY(geo.tlTop - geo.canvasTop);
           const pt = sampleCoupleAt(position);
           placeCouple(pt.x, pt.y, 1, false);
@@ -1286,7 +1177,7 @@
       let needsMoreFrames = driftActive || Math.abs(carTarget - carCurrent) > 0.0004;
 
       // 2) ЖЕНИХ И НЕВЕСТА (единый сценарий и на ПК, и на мобильном — выходят из машинки и идут по таймингу!)
-      if (hasTimeline && geo.tlHeight > 0 && connLength > 0 && coupleProgress) {
+      if (hasTimeline && geo.tlHeight > 0 && connLength > 0) {
         const cTop = geo.canvasTop - sy;
         const walkAnchorY = vh * 0.54;
         const anchorCanvasY = walkAnchorY - cTop;
@@ -1346,10 +1237,12 @@
           const limit = elapsed * footTrail.spacing * 6 / 1000;
           mobileWalkDistance += Math.max(-limit, Math.min(limit, distance));
           const stride = Math.sin(mobileWalkDistance / (footTrail.spacing * 2) * 2 * Math.PI) * mobileWalkStrength;
+          // На мобильном мелкие изменения позы не требуют пересчёта SVG.
+          const paintedStride = isDesktopMode ? stride : Math.round(stride * 32) / 32;
           if (exitPhase > 0 && exitPhase < 1) {
             timingScenes.dismount(exitPhase);
           } else {
-            needsMoreFrames = timingScenes.draw(now, stop, arrived, stride) || needsMoreFrames;
+            needsMoreFrames = timingScenes.draw(now, stop, arrived, paintedStride) || needsMoreFrames;
           }
           const targetScale = isDesktopMode ? 1.5 : 1.3;
           const growth = smoothstep(0, firstSceneDistance, connCurrent);
@@ -1423,13 +1316,27 @@
     queue();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      initTimelineAnimation();
+  function prepareRoute() {
+    const stack = document.getElementById("venueLocationsStack");
+    if (!stack) return;
+    const timing = document.getElementById("timing");
+    if (!("IntersectionObserver" in window) || ["#venue", "#timing"].includes(location.hash)) {
       initVenueRouteAnimation();
-    });
+      return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      initVenueRouteAnimation();
+    }, { rootMargin: "700px 0px" });
+    observer.observe(stack);
+    if (timing) observer.observe(timing);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", prepareRoute, { once: true });
   } else {
-    initTimelineAnimation();
-    initVenueRouteAnimation();
+    prepareRoute();
   }
 })();

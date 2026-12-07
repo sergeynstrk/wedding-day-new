@@ -123,10 +123,10 @@
     const burst = artwork(props, `<path d="M0-7v3m0 8v3M-7 0h3m8 0h3m-9-5 2 2m6 6 2 2m0-10-2 2m-6 6-2 2" stroke="${gold}" fill="none" stroke-linecap="round" stroke-width="1.35"/>`);
     const hearts = artwork(props, `<path d="M0 4C-11-3-3-7 0-3 3-7 11-3 0 4Z" fill="${rose}" stroke="${cream}" stroke-width=".9"/><path d="M-15 2C-21-2-16-5-15-2-12-5-9-1-15 2ZM14-2C8-6 12-9 14-6 17-9 20-5 14-2Z" fill="${gold}"/>`);
     const show = (node, visible) => { node.style.display = visible ? '' : 'none'; };
-    let standing = false;
+    let lastWalkingStride = null;
 
     function clear() {
-      standing = false;
+      lastWalkingStride = null;
       walker.classList.remove('is-performing');
       delete walker.dataset.timingScene;
       [groom, bride].forEach(node => node.removeAttribute('transform'));
@@ -135,10 +135,10 @@
     }
 
     function paint(pose, index, time, stride) {
-      const isStanding = index < 0 && pose === stand && Math.abs(stride) < .002;
-      if (isStanding && standing) return;
-      standing = isStanding;
-      if (standing) stride = 0;
+      const walking = index < 0 && pose === stand;
+      if (walking && Math.abs(stride) < .002) stride = 0;
+      if (walking && stride === lastWalkingStride) return;
+      lastWalkingStride = walking ? stride : null;
       walker.classList.add('is-performing');
       if (index >= 0 && time < 1) walker.dataset.timingScene = index + 1;
       else delete walker.dataset.timingScene;

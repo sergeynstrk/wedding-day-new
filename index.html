@@ -141,7 +141,6 @@
       }
 
       .magazine-canvas {
-        padding: 16px 14px 28px;
         width: 100%;
         background-size: 100% auto;
         box-shadow: none;
@@ -1276,7 +1275,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261202a">
+  <link rel="stylesheet" href="editorial.css?v=20261203a">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <style>
     html.layout-pending .magazine-canvas :is(.decor-object, .flatlay-bouquet) {
@@ -1301,7 +1300,6 @@
       document.documentElement.classList.add('fonts-loading');
       const finishFonts = () => {
         document.documentElement.classList.remove('fonts-loading');
-        document.documentElement.classList.add('fonts-loaded');
       };
       Promise.race([
         Promise.allSettled([
@@ -1584,7 +1582,7 @@
           <img class="applique-pin" src="./assets/keepsakes/paper-pin.webp" alt="" width="160" height="160"
             loading="lazy" decoding="async" aria-hidden="true">
           <div class="photo-slot-frame photo-slot-video-frame">
-            <video id="storyVideo04" data-src="./assets/story-video-04.mp4?v=2" poster="./assets/story-photo-04.webp?v=2"
+            <video id="storyVideo04" data-src="./assets/story-video-04.mp4?v=3" poster="./assets/story-photo-04.webp?v=2"
               width="540" height="812" loading="lazy" loop playsinline preload="none"
               aria-label="Наше видео 04 — Сергей и Юлия"></video>
             <button type="button" id="storyVideoToggle" class="story-video-toggle"
@@ -1642,7 +1640,6 @@
           <div class="venue-route-layer" id="venueRouteLayer" aria-hidden="true">
             <svg class="venue-route-svg" id="venueRouteSvg" fill="none" overflow="visible">
               <path id="venueRouteTrack" class="venue-route-track" d="" />
-              <path id="venueRouteProgress" class="venue-route-progress" d="" />
               <defs>
                 <clipPath id="venueTireOnPaper"><path id="venueTirePaperArea"/></clipPath>
                 <mask id="venueTireOffPaper" maskUnits="userSpaceOnUse">
@@ -1890,7 +1887,6 @@
     <div class="wedding-couple-journey" id="weddingCoupleJourney">
       <svg class="couple-connector-svg" id="coupleConnectorSvg" aria-hidden="true" fill="none" overflow="visible">
         <path id="coupleConnectorTrack" class="couple-connector-track" d="" />
-        <path id="coupleConnectorProgress" class="couple-connector-progress" d="" />
         <g id="timingRouteStops" class="timing-route-stops"></g>
         <defs>
           <clipPath id="coupleFootOnPaper"><path id="coupleFootPaperArea"/></clipPath>
@@ -2025,17 +2021,8 @@
         <!-- Анимированная волнообразная кривая и скользящая точка из референса -->
         <span class="ob-timeline-line" aria-hidden="true">
           <svg viewBox="0 0 44.57 548.09" preserveAspectRatio="none" focusable="false">
-            <defs>
-              <clipPath id="timelineProgressClip">
-                <rect id="timelineClipRect" x="-10" y="-10" width="65" height="0" />
-              </clipPath>
-            </defs>
             <path class="timeline-path-base" fill="none" stroke="#c5d6dc" stroke-opacity="0.38" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"
-              d="M41.19,4.43 C41.19,42 3.87,48 3.87,85.32 C3.87,124 40.86,128 40.86,166.93 C40.86,204 4.6,200 4.6,238 C4.6,276 40.3,276 40.3,314 C40.3,352 4.39,354 4.39,392 C4.39,430 41.46,430 41.46,468 C41.46,506 6,510 3.5,543.87">
-            </path>
-            <path class="timeline-path-progress" clip-path="url(#timelineProgressClip)" fill="none" stroke="#f1ece4"
-              stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"
               d="M41.19,4.43 C41.19,42 3.87,48 3.87,85.32 C3.87,124 40.86,128 40.86,166.93 C40.86,204 4.6,200 4.6,238 C4.6,276 40.3,276 40.3,314 C40.3,352 4.39,354 4.39,392 C4.39,430 41.46,430 41.46,468 C41.46,506 6,510 3.5,543.87">
             </path>
           </svg>
@@ -2218,7 +2205,7 @@
         <div class="dress-style-callout">
           <span class="dress-style-tag">НАШ СТИЛЬ:</span>
           <span class="dress-style-title">Усадебная романтика</span>
-          <span class="dress-style-note">(бельевой-корсетный с кружевом)</span>
+          <span class="dress-style-note">(бельевой-корсетный с кружевом)<br>Камни и стразы приветствуются 🧡</span>
         </div>
 
         <!-- Бумажная папка-досье с разделительными ярлычками и внутренними полями -->
@@ -2420,7 +2407,7 @@
                     </div>
                     <div class="dress-slide" role="group" aria-roledescription="slide" aria-label="16 из 16" data-marker-name="Образ 16 из 16">
                       <button type="button" class="dress-slide-zoom" data-zoom-group="women" data-zoom-index="15" data-zoom-caption="Женский образ · 16 из 16" aria-label="Увеличить женский образ 16">
-                        <img loading="lazy" decoding="async" src="./assets/dress-ref-16.png" alt="Сливочно-жёлтое макси-платье на бретелях с драпировкой" width="720" height="1080">
+                        <img loading="lazy" decoding="async" src="./assets/dress-ref-16.webp" alt="Сливочно-жёлтое макси-платье на бретелях с драпировкой" width="720" height="1080">
                         <span class="dress-zoom-pill cut-scissor-2" aria-hidden="true">Приблизить ↗</span>
                       </button>
                     </div>
@@ -2997,8 +2984,8 @@
     </div>
   </dialog>
 
-  <script src="timing-scenes.js?v=15"></script>
-  <script src="venue-route.js"></script>
+  <script src="timing-scenes.js?v=16"></script>
+  <script src="venue-route.js?v=2"></script>
   <script>
     // ==========================================
     // 2. УМНАЯ ЛОГИКА RSVP И ОТПРАВКА АНКЕТЫ (GOOGLE SHEETS)
@@ -3635,16 +3622,6 @@
     } else {
       initScrollReveal();
     }
-
-    // ==========================================
-    // 6. ФИКСИРОВАННАЯ РАССТАНОВКА ДЕКОРА (1:1 С РЕДАКТОРОМ, БЕЗ СДВИГОВ И НАКЛОНОВ ПАРАЛЛАКСА)
-    // ==========================================
-    function initDecorParallax() {
-      // Отключено, чтобы координаты и углы поворота стикеров из layout-defaults.js
-      // совпадали с редактором (?edit=1) пиксель в пиксель.
-    }
-
-    document.addEventListener('DOMContentLoaded', initDecorParallax);
 
     // ==========================================
     // 7. КОМПАКТНАЯ ПЛАВАЮЩАЯ НАВИГАЦИЯ + ИНТЕРАКТИВ ПАЛИТРЫ И КОПИРОВАНИЕ АДРЕСА
@@ -4506,7 +4483,7 @@
   <script src="vendor/confetti.browser.js" defer></script>
   <script src="envelope.js" defer></script>
   <script src="layout-defaults.js?v=20261201a" defer></script>
-  <script src="layout-editor.js?v=20261201a" defer></script>
+  <script src="layout-editor.js?v=20261207b" defer></script>
 </body>
 
 </html>

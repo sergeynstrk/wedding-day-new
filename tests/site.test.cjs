@@ -35,6 +35,7 @@ test('mobile route idles near RSVP and moves again after scrolling back', async 
   await page.goto(baseUrl);
   await page.locator('#waxSealBtn').click();
   await page.locator('#envelopeScreen').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#venueRouteTrack').getAttribute('d'), '');
 
   await scrollToSection(page, '#rsvp');
   await page.evaluate(async () => {
