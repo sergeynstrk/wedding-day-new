@@ -233,6 +233,17 @@
       <a href="./">Без редактора ↗</a>
     </div>
     <div class="layout-body" id="layoutToolbarBody">
+      <div class="layout-catalog" id="layoutCatalog" role="list" aria-label="Библиотека стикеров для добавления">
+        ${STICKER_CATALOG.map((st, idx) => `
+          <div class="layout-catalog-card" role="listitem" title="Добавить: ${st.name}">
+            <button type="button" class="layout-catalog-add" data-catalog-index="${idx}" aria-label="Добавить стикер: ${st.name}">
+              <img src="${st.src}" alt="" width="48" height="44" loading="lazy" decoding="async">
+              <span>${st.name}</span>
+            </button>
+            <span class="layout-catalog-plus" aria-hidden="true">+</span>
+          </div>
+        `).join('')}
+      </div>
       <div class="layout-controls">
         <select id="layoutItemSelect" aria-label="Выбрать предмет"></select>
         <div class="layout-nudge-group">
@@ -251,17 +262,6 @@
         <button type="button" id="layoutUndo" disabled>Отменить</button>
         <button type="button" id="layoutResetAll">Сбросить экран</button>
         <button type="button" id="layoutExport">Скачать расстановку</button>
-      </div>
-      <div class="layout-catalog" id="layoutCatalog" role="list" aria-label="Библиотека стикеров для добавления">
-        ${STICKER_CATALOG.map((st, idx) => `
-          <div class="layout-catalog-card" role="listitem" title="Добавить: ${st.name}">
-            <button type="button" class="layout-catalog-add" data-catalog-index="${idx}" aria-label="Добавить стикер: ${st.name}">
-              <img src="${st.src}" alt="" width="48" height="44" loading="lazy" decoding="async">
-              <span>${st.name}</span>
-            </button>
-            <span class="layout-catalog-plus" aria-hidden="true">+</span>
-          </div>
-        `).join('')}
       </div>
       <div class="layout-gallery" id="layoutGallery" role="list" aria-label="Стикеры на странице"></div>
       <p>Нажмите «+ Добавить стикер», чтобы добавить новый или повторный стикер, либо «⧉ Дублировать» для копии выбранного. Положение сохраняется в браузере автоматически.</p>
