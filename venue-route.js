@@ -105,8 +105,9 @@
       }
 
       // 3. Передние шины под крыльями (естественно выходят снизу при виде спереди)
-      const yTireTop = py(30.5, 10.0);
+      const yTireTop = py(19, 10);
       const yTireBot = py(30.5, 0);
+      axleY = (yTireTop + yTireBot) / 2;
       const tireH = Math.max(1.5, yTireBot - yTireTop);
       if (c3d.tireL && c3d.tireR) {
         c3d.tireL.setAttribute("y", f(yTireTop));
@@ -202,6 +203,7 @@
       if (c3d.windshield) {
         const wsTop = yRoofFront + 0.8;
         const wsBot = yWsBase - 0.8;
+        passengers.setAttribute("transform", `translate(0 ${f((wsTop + wsBot) / 2)}) scale(1 ${f(Math.min(1, (wsBot - wsTop) / 11))})`);
         const wsTopW = 10.5 + 0.7 * sinT;
         const wsBotW = 11.0 + 1.9 * sinT;
         c3d.windshield.setAttribute(
@@ -259,6 +261,8 @@
       }
 
       const yLamp = py(37.4, 14.2);
+      lights.setAttribute("transform", `translate(0 ${f(yLamp)})`);
+      hazards.setAttribute("transform", `translate(0 ${f(yLamp)})`);
       const lampRx = 2.6 + 1.1 * sinT;
       const lampRy = 2.1 + 1.6 * sinT;
       if (c3d.lampOL && c3d.lampOR && c3d.lampIL && c3d.lampIR) {
@@ -325,7 +329,7 @@
     const timingScenes = hasTimeline ? window.initTimingScenes?.(walker, timingItems, (index) => {
       replayButtons[index].disabled = false;
       timingRouteStops.children[index]?.setAttribute("visibility", "hidden");
-    }) : null;
+    }, queue) : null;
     if (timingScenes) {
       timingItems.forEach((item, index) => {
         const button = document.createElement("button");
@@ -374,28 +378,57 @@
     let coupleStartScale = 1;
     const footTrail = { group: document.getElementById("coupleFootTrail"), marks: [], shown: 0, spacing: 12 };
 
-    function buildTrail(trail, path, length, shape, mirrorOffset = 0) {
+    // Повторная разметка после загрузки шрифтов часто сохраняет ту же кривую.
+    const pathCache = new WeakMap();
+    function samplePath(path, length, steps) {
+      const d = path.getAttribute("d");
+      const cached = pathCache.get(path);
+      if (cached?.d === d && cached.steps === steps) return cached.points;
+      const points = Array.from({ length: steps + 1 }, (_, i) => {
+        const { x, y } = path.getPointAtLength(length * i / steps);
+        return { x, y, angle: 0 };
+      });
+      pathCache.set(path, { d, steps, points });
+      return points;
+    }
+
+    function buildTrail(trail, length, pointAt, origin, shape, mirrorOffset = 0) {
+      const paper = paperSurfaces.map(surface => surface.getBoundingClientRect())
+        .filter(rect => rect.width && rect.height);
       const fragment = document.createDocumentFragment();
       trail.marks = [];
       trail.shown = 0;
       for (let distance = trail.spacing; distance < length; distance += trail.spacing) {
-        const point = path.getPointAtLength(distance);
-        const before = path.getPointAtLength(distance - 2);
-        const after = path.getPointAtLength(Math.min(length, distance + 2));
-        const angle = Math.atan2(after.y - before.y, after.x - before.x) * 180 / Math.PI;
-        const print = document.createElementNS(path.namespaceURI, "path");
+        const point = pointAt(distance);
+        const before = pointAt(distance - 2);
+        const after = pointAt(distance + 2);
+        const radians = Math.atan2(after.y - before.y, after.x - before.x);
+        const angle = radians * 180 / Math.PI;
+        // Цвет выбирается в центре каждого отпечатка, без маски размером со страницу.
+        function tint(node, offset) {
+          const x = point.x + origin.left - offset * Math.sin(radians);
+          const y = point.y + origin.top + offset * Math.cos(radians);
+          if (paper.some(r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)) {
+            node.setAttribute("class", "on-paper");
+          }
+        }
+        const print = document.createElementNS(trail.group.namespaceURI, "path");
         print.setAttribute("d", shape(trail.marks.length));
         let mark = print;
         if (mirrorOffset) {
-          mark = document.createElementNS(path.namespaceURI, "g");
+          mark = document.createElementNS(trail.group.namespaceURI, "g");
           const mirrored = print.cloneNode();
           print.setAttribute("transform", `translate(0 ${-mirrorOffset}) scale(1 0.7)`);
           mirrored.setAttribute("transform", `translate(0 ${mirrorOffset}) scale(1 -0.7)`);
+          tint(mirrored, mirrorOffset);
           mark.append(print, mirrored);
         }
+        tint(print, -mirrorOffset);
         mark.setAttribute("transform", `translate(${point.x} ${point.y}) rotate(${angle})`);
-        mark.setAttribute("visibility", "hidden");
-        fragment.appendChild(mark);
+        if (trail !== footTrail) {
+          mark.setAttribute("visibility", "hidden");
+          fragment.appendChild(mark);
+        }
         trail.marks.push(mark);
       }
       trail.group.replaceChildren(fragment);
@@ -403,6 +436,13 @@
 
     function revealTrail(trail, distance) {
       const count = Math.min(trail.marks.length, Math.max(0, Math.floor(distance / trail.spacing)));
+      // В SVG есть только уже пройденная часть пешеходного пути.
+      if (trail === footTrail) {
+        if (count > trail.shown) trail.group.append(...trail.marks.slice(trail.shown,count));
+        while (trail.shown > count) trail.marks[--trail.shown].remove();
+        trail.shown = count;
+        return;
+      }
       while (trail.shown < count) trail.marks[trail.shown++].removeAttribute("visibility");
       while (trail.shown > count) trail.marks[--trail.shown].setAttribute("visibility", "hidden");
     }
@@ -435,30 +475,7 @@
       "#venue .venue-address-card, #venue .clip-body, #venue .btn-paper-scrap, #timing .clip-body, #timing .num-cutout-box"
     )).filter(surface => !surface.closest(".venue-address-card") || surface.matches(".venue-address-card"));
 
-    function rectPath(left, top, right, bottom) {
-      return `M ${left} ${top} H ${right} V ${bottom} H ${left} Z `;
-    }
-
-    function layoutPaperTrail(prefix, origin, width, height) {
-      const padding = 320;
-      const paper = paperSurfaces.map(surface => {
-        const rect = surface.getBoundingClientRect();
-        const x = rect.left - origin.left;
-        const y = rect.top - origin.top;
-        if (!rect.width || !rect.height || y + rect.height < 0 || y > height) return "";
-        return rectPath(x, y, x + rect.width, y + rect.height);
-      }).join("");
-      document.getElementById(`${prefix}PaperArea`).setAttribute("d", paper);
-      document.getElementById(`${prefix}BackgroundArea`).setAttribute("d",
-        rectPath(-padding, -padding, width + padding, height + padding));
-      const mask = document.getElementById(`${prefix}OffPaper`);
-      mask.setAttribute("x", String(-padding));
-      mask.setAttribute("y", String(-padding));
-      mask.setAttribute("width", String(width + 2 * padding));
-      mask.setAttribute("height", String(height + 2 * padding));
-    }
-
-    // Кэш координат в пространстве документа (пересчитывается только в buildPath — 0 вызовов getBoundingClientRect в скролле!)
+    // Координаты в пространстве документа. При входе в сцену проверяем положение карточек.
     let geo = {
       canvasTop: 0,
       stackTop: 0,
@@ -533,18 +550,29 @@
 
     let frame = null;
     let carCurrent = null;
+    let carVelocity = 0;
+    const walkSpeedFactor = 0.5;
     let connCurrent = null;
     let previousTime = 0;
     let isWalkingClass = false;
-    let parkedAt = null;
+    const exitDuration = 1850;
+    const walkStart = exitDuration + 400;
+    let exitTime = 0;
     const exitDoors = document.getElementById("carExitDoors");
-    let mobileWalkStrength = 0;
-    let mobileWalkDistance = 0;
+    let walkerUnit = 1;
+    let walkStrength = 0;
+    let walkDistance = 0;
+    let previousScroll = null;
+    let runningUntil = 0;
+    let sway = 0;
+    let boardStarted = null;
+    let boarded = false;
     let carFrontGroundOffset = 0;
     let carSvgScale = 1;
 
     // Кривая с нулевой боковой скоростью и кривизной на обоих концах.
     function descendingCurve(fromX, fromY, toX, toY) {
+      if (fromX === toX) return `L ${toX} ${toY}`;
       const dx = toX - fromX;
       const dy = toY - fromY;
       const subdivisions = 8;
@@ -586,6 +614,7 @@
 
       geo.canvasTop = cRect.top + sy;
       geo.stackTop = sRect.top + sy;
+      geo.stackLeft = sRect.left - cRect.left;
       geo.mCenter = mRect.top + sy + mRect.height * 0.5;
       geo.bCenter = bRect.top + sy + bRect.height * 0.5;
       geo.itemTops = timingItems.map((item) => item.getBoundingClientRect().top + sy);
@@ -633,10 +662,13 @@
         carStartLocal = startPt;
         carEndLocal = endPt;
 
-        // Левая наклонная круговая петля (CW, радиус 90px, наклон -8°)
-        const lR = 90;
+        // Левая наклонная круговая петля (CW, радиус до 90px, наклон -8°)
+        const carClearance = Math.ceil(Math.hypot(car.offsetWidth, car.offsetHeight) / 2);
+        const sideRoom = Math.min(mRect.left, document.documentElement.clientWidth - bRect.right);
+        const loopScale = Math.min(1, Math.max(.36, (sideRoom - carClearance - 6) / 186));
+        const lR = 90 * loopScale;
         const lAng = -8;
-        const lCenter = [mLeft - 96, midY + 76];
+        const lCenter = [mLeft - 96 * loopScale, midY + 76];
         const lQ0 = add(lCenter, rot(lR, 0, lAng));
         const lQ1 = add(lCenter, rot(0, lR, lAng));
         const lQ2 = add(lCenter, rot(-lR, 0, lAng));
@@ -644,10 +676,10 @@
         const lInDir = rot(0, 1, lAng);
         const lOutDir = rot(1, 0, lAng);
 
-        // Правая наклонная круговая петля (CCW, радиус 84px, наклон -8°)
-        const rR = 84;
+        // Правая наклонная круговая петля (CCW, радиус до 84px, наклон -8°)
+        const rR = 84 * loopScale;
         const rAng = -8;
-        const rCenter = [bRight + 88, midY - 68];
+        const rCenter = [bRight + 88 * loopScale, midY - 68];
         const rQ0 = add(rCenter, rot(0, rR, rAng));
         const rQ1 = add(rCenter, rot(rR, 0, rAng));
         const rQ2 = add(rCenter, rot(0, -rR, rAng));
@@ -666,7 +698,7 @@
             [lQ0[0] - lInDir[0] * 105, lQ0[1] - lInDir[1] * 105],
             lQ0
           ),
-          // 3 четверти точной окружности левой петли (постоянный радиус lR = 90px)
+          // 3 четверти точной окружности левой петли (постоянный радиус lR)
           segStr(add(lQ0, rot(0, K * lR, lAng)), add(lQ1, rot(K * lR, 0, lAng)), lQ1),
           segStr(add(lQ1, rot(-K * lR, 0, lAng)), add(lQ2, rot(0, K * lR, lAng)), lQ2),
           segStr(add(lQ2, rot(0, -K * lR, lAng)), add(lQ3, rot(-K * lR, 0, lAng)), lQ3),
@@ -676,7 +708,7 @@
             [rQ0[0] - rInDir[0] * (spanC * 0.38), rQ0[1] - rInDir[1] * (spanC * 0.38)],
             rQ0
           ),
-          // 3 четверти точной окружности правой петли (постоянный радиус rR = 84px)
+          // 3 четверти точной окружности правой петли (постоянный радиус rR)
           segStr(add(rQ0, rot(K * rR, 0, rAng)), add(rQ1, rot(0, K * rR, rAng)), rQ1),
           segStr(add(rQ1, rot(0, -K * rR, rAng)), add(rQ2, rot(K * rR, 0, rAng)), rQ2),
           segStr(add(rQ2, rot(-K * rR, 0, rAng)), add(rQ3, rot(0, -K * rR, rAng)), rQ3)
@@ -727,18 +759,15 @@
       if (pathLength > 0) {
         const steps = 220;
         const eps = Math.min(isDesktopMode ? 8 : 14, pathLength * (isDesktopMode ? .01 : .02));
-        for (let i = 0; i <= steps; i += 1) {
-          const dist = (pathLength * i) / steps;
-          const pt = trackPath.getPointAtLength(dist);
-          const p0 = trackPath.getPointAtLength(Math.max(0, dist - eps));
-          const p1 = trackPath.getPointAtLength(Math.min(pathLength, dist + eps));
-          const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x) * (180 / Math.PI);
-          carSamples.push({ x: pt.x, y: pt.y, angle });
-        }
+        carSamples = samplePath(trackPath, pathLength, steps);
+        carSamples.forEach((pt, i) => {
+          const p0 = sampleCarAt(i / steps - eps / pathLength);
+          const p1 = sampleCarAt(i / steps + eps / pathLength);
+          pt.angle = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI;
+        });
       }
 
-      layoutPaperTrail("venueTire", sRect, W, H);
-      buildTrail(tireTrail, trackPath, pathLength, tirePrint, 16.4 * carSvgScale);
+      buildTrail(tireTrail, pathLength, s => sampleCarAt(s / pathLength), sRect, tirePrint, 16.4 * carSvgScale);
 
       // Строим ЕДИНЫЙ непрерывный <path> от бампера машинки (в обход заголовка «ТАЙМИНГ» справа)
       // и дальше через все волны тайминга до самого финала — без стыков и смены цвета/толщины
@@ -768,7 +797,7 @@
           if (sceneStops.length) {
             const startX = sRect.left - cRect.left + carEndLocal[0];
             const startY = sRect.top - cRect.top + carEndLocal[1] +
-              carFrontGroundOffset + (isDesktopMode ? 24 : 18);
+              carFrontGroundOffset + (isDesktopMode ? 31 : 23);
             const header = document.querySelector(".timing-header-box");
             const heading = header.getBoundingClientRect();
             const labels = [...header.querySelectorAll(".clip-body, .cute-scribble")]
@@ -799,7 +828,8 @@
             firstSceneDistance = first.distance;
             const walkerWidth = parseFloat(getComputedStyle(walker).getPropertyValue("--walker-width"));
             // Сравниваем рисунки без прозрачных полей их SVG.
-            const walkerArtworkWidth = 54 / 76 * walkerWidth;
+            walkerUnit = walkerWidth / 76;
+            const walkerArtworkWidth = 54 * walkerUnit;
             const carArtworkWidth = 41.2 * carSvgScale;
             coupleStartScale = carArtworkWidth / walkerArtworkWidth;
             timingRouteStops.replaceChildren(...sceneStops.map(stop => {
@@ -913,20 +943,15 @@
 
           coupleTrack.setAttribute("d", connD);
           connLength = coupleTrack.getTotalLength();
-          layoutPaperTrail("coupleFoot", cRect, Math.ceil(maxX), Math.ceil(svgH));
-          buildTrail(footTrail, coupleTrack, connLength, (index) => {
-            const offset = index % 2 ? 2.5 : -2.5;
-            return heelPrint(-5 + offset) + footprint(5 - offset);
-          });
-
-          // Предвычисляем таблицу { s, x, y, mappedY } (0 вызовов getPointAtLength в скролле -> 60fps на телефоне!)
+          // Одна таблица для шагов, следов и привязки к прокрутке.
           unifiedSamples = [];
           if (connLength > 0) {
             let monoY = bypassLen > 0 ? bypassEndY : -Infinity;
             const steps = isDesktopMode ? 520 : 320;
+            const points = samplePath(coupleTrack, connLength, steps);
             for (let i = 0; i <= steps; i += 1) {
               const s = (connLength * i) / steps;
-              const pt = coupleTrack.getPointAtLength(s);
+              const pt = points[i];
               let mappedY;
               if (bypassLen > 0 && s <= bypassLen) {
                 mappedY = bypassStartY + (s / bypassLen) * (bypassEndY - bypassStartY);
@@ -936,6 +961,10 @@
               }
               unifiedSamples.push({ s, x: pt.x, y: pt.y, mappedY });
             }
+            buildTrail(footTrail, connLength, sampleCoupleAt, cRect, index => {
+              const offset = index % 2 ? 2.5 : -2.5;
+              return heelPrint(-5 + offset) + footprint(5 - offset);
+            });
           }
           }
         } else {
@@ -947,23 +976,133 @@
     }
 
     const driftBody = document.getElementById("venueCarDrift");
-    const smoke = document.getElementById("venueCarSmoke");
     let previousCarProgress = null;
-    const smokeParticles = Array.from({ length: 36 }, () => {
-      const node = document.createElementNS(smoke.namespaceURI, "ellipse");
-      node.setAttribute("opacity", "0");
-      smoke.append(node);
-      return { node, age: 1 };
-    });
-    let smokeStrength = 0;
     let driftAngle = 0;
-    let smokeTravel = 0;
-    let smokeIndex = 0;
     let carEffectsActive = false;
     let renderedDriftAngle;
-    let smokeVisible;
 
-    function placeCar(progress, elapsed = 16) {
+    const passengers = document.getElementById("carPassengers");
+    const lights = document.getElementById("carLights");
+    const suspension = document.getElementById("carSuspension");
+    const love = document.getElementById("carLove");
+    const [ribbons, cans] = c3d.rearRibbons.children;
+    let speed = 0;
+    let rolling = 0;
+    let wheelPhase = 0;
+    let axleY = 0;
+    let steeringAngle = 0;
+    let pitchAngle = 0;
+    const hazards = document.getElementById("carHazards");
+    // Каждая подвеска хранит собственный угол и угловую скорость.
+    const pendulums = [0, 1].map(() => ({ angle: 0, velocity: 0 }));
+    let ribbonLag = 0;
+    let facing = 0;
+    let reverse = false;
+    let approachingStart = false;
+    let lastTap = -Infinity;
+    let taps = 0;
+    let hornAt = -Infinity;
+    let audio;
+
+    // Звук создаётся только по явному жесту. Без Web Audio остаётся визуальный отклик.
+    function honk() {
+      if (!window.AudioContext) return;
+      try {
+        audio ??= new AudioContext();
+        if (audio.state === "suspended") audio.resume().catch(() => {});
+        for (const delay of [0, .17]) {
+          const start = audio.currentTime + delay;
+          const gain = audio.createGain();
+          gain.gain.setValueAtTime(0, start);
+          gain.gain.linearRampToValueAtTime(.045, start + .012);
+          gain.gain.exponentialRampToValueAtTime(.0001, start + .16);
+          gain.connect(audio.destination);
+          for (const frequency of [392, 494]) {
+            const tone = audio.createOscillator();
+            tone.type = "triangle";
+            tone.frequency.value = frequency;
+            tone.connect(gain);
+            tone.start(start);
+            tone.stop(start + .17);
+          }
+        }
+      } catch { /* Встроенный браузер может запретить аудиовывод. */ }
+    }
+
+    car.addEventListener("click", () => {
+      if (prefersReduced.matches) return;
+      const now = performance.now();
+      taps = now - lastTap < 650 ? taps + 1 : 1;
+      lastTap = now;
+      if (taps === 3) {
+        taps = 0;
+        hornAt = now;
+        honk();
+      }
+      carEffectsActive = true;
+      queue();
+    });
+
+    function animateCar(distance, elapsed, turn, morph, p, now) {
+      const delta = 1 - Math.exp(-elapsed / 110);
+      const velocity = Math.max(-1, Math.min(1, distance / Math.max(1, elapsed * .38)));
+      const pitch = velocity - speed;
+      speed += pitch * delta;
+      rolling += (Math.max(-3, Math.min(3, turn * speed * .14)) - rolling) * delta;
+      wheelPhase += distance / 9;
+      const motion = Math.abs(speed);
+      const steer = Math.max(-26, Math.min(26, turn * .46)) * (1 - morph) * Math.min(1, motion * 4);
+      steeringAngle += (steer - steeringAngle) * (1 - Math.exp(-elapsed / 85));
+      pitchAngle += (pitch * 3.4 - pitchAngle) * (1 - Math.exp(-elapsed / 90));
+      ribbonLag += (rolling * 2.6 - ribbonLag) * (1 - Math.exp(-elapsed / 180));
+      for (const [i, tire] of [c3d.tireL, c3d.tireR].entries()) {
+        const x = i ? 16.4 : -16.4;
+        tire.setAttribute("transform", `rotate(${steeringAngle.toFixed(2)} ${x} ${axleY.toFixed(2)})`);
+      }
+      let swinging = false;
+      if (morph < .72) {
+        for (let i = 0; i < 3; i++) {
+          const x = (i - 1) * 9;
+          const flutter = 4 * motion * Math.sin(wheelPhase + i);
+          const y = -52 - motion * 6;
+          ribbons.children[i].setAttribute("d",
+            `M${x} -39 C${x + rolling} -43 ${x + flutter} -49 ${x - flutter + ribbonLag} ${y}`);
+        }
+        for (let i = 0; i < 2; i++) {
+          const bounce = Math.abs(Math.sin(wheelPhase * 1.3 + 2 * i)) * motion;
+          const x = i ? 5 : -5;
+          const pendulum = pendulums[i];
+          const target = rolling * 4 + (i ? -1 : 1) * (bounce * 7 + pitch * 5);
+          // Короткий шаг интегрирования сохраняет устойчивость на редких кадрах.
+          for (let ms = elapsed; ms > 0; ms -= 12) {
+            const dt = Math.min(ms,12)/1000;
+            pendulum.velocity += ((target - pendulum.angle) * (i ? 98 : 130) - 8 * pendulum.velocity) * dt;
+            pendulum.angle += pendulum.velocity * dt;
+          }
+          swinging ||= Math.abs(pendulum.angle) + Math.abs(pendulum.velocity) > .12;
+          const yaw = (i ? 9 : -9) + pendulum.angle;
+          const length = 19 - 4 * bounce + 3 * i;
+          const can = cans.children[i];
+          can.setAttribute("transform", `translate(${x} -39) rotate(${yaw}) translate(0 ${-length})`);
+          can.firstElementChild.setAttribute("d", `M0 0V${length}`);
+        }
+      }
+      const t = clamp01((now - hornAt) / 1100);
+      const hop = 3.5 * Math.sin(t * Math.PI * 5) * Math.exp(-6*t);
+      const y = pitchAngle + motion * Math.sin(wheelPhase * .6) * .55 - hop;
+      suspension.setAttribute("transform", `translate(0 ${y.toFixed(2)}) rotate(${rolling.toFixed(2)}) scale(1 ${(1 + pitchAngle * .013).toFixed(3)})`);
+      if (t < 1 || love.getAttribute("opacity") !== "0") {
+        love.setAttribute("opacity", String(1 - smoothstep(.58, 1, t)));
+        love.setAttribute("transform", `translate(0 ${-28 - 30 * t - (1 - morph) * 22}) scale(${.5 + t})`);
+      }
+      const tapped = now - lastTap < 220;
+      const lit = tapped || t < .6 || (p === 0 && approachingStart) || (p > 0 && p < 1);
+      lights.setAttribute("opacity", lit ? "1" : "0");
+      return tapped || t < 1 || swinging || motion > .008 || Math.abs(rolling) > .02 ||
+        Math.abs(steeringAngle) > .08 || Math.abs(pitchAngle) > .02 || Math.abs(ribbonLag) > .08;
+    }
+
+    function placeCar(progress, elapsed = 16, now = performance.now()) {
       if (!pathLength || !carSamples.length) return;
       const p = clamp01(progress);
       if (p === previousCarProgress && !carEffectsActive) return false;
@@ -981,17 +1120,14 @@
       const before = sampleCarAt(p - look);
       const after = sampleCarAt(p + look);
       const turn = ((after.angle - before.angle + 540) % 360) - 180;
-      const traveledNow = previousCarProgress === null ? 0 : Math.max(0, p - previousCarProgress) * pathLength;
+      const distance = previousCarProgress === null ? 0 : (p - previousCarProgress) * pathLength;
+
+      const moving = !prefersReduced.matches && animateCar(distance, elapsed, turn, morph, p, now);
       previousCarProgress = p;
-      const effects = !prefersReduced.matches && p > 0 && p < 1;
-      const slide = traveledNow > .015 && effects ? smoothstep(4, 22, Math.abs(turn)) * steering : 0;
+      const effects = !prefersReduced.matches && now - hornAt >= 1100 && p > 0 && p < 1;
+      const slide = effects ? smoothstep(8, 48, Math.abs(turn)) * steering * speed * Math.abs(speed) : 0;
       const easing = 1 - Math.exp(-elapsed / 92);
-      smokeStrength += (slide - smokeStrength) * easing;
-      driftAngle += (Math.sign(turn) * slide * 30 - driftAngle) * easing;
-      if (!effects) {
-        smokeStrength = driftAngle = smokeTravel = 0;
-        smokeParticles.forEach(puff => { puff.age = 1; });
-      }
+      driftAngle = effects ? driftAngle + (Math.sign(turn) * slide * 9 - driftAngle) * easing : 0;
       const rotDeg = relDeg * steering;
 
       const angle = driftAngle.toFixed(2);
@@ -1000,61 +1136,25 @@
         renderedDriftAngle = angle;
       }
 
-      if (slide > .08) {
-        smokeTravel += traveledNow * smokeStrength;
-        if (smokeTravel >= 5) {
-          smokeTravel %= 5;
-          const theta = rotDeg * Math.PI / 180;
-          const yaw = driftAngle * Math.PI / 180;
-          for (const side of [-1, 1]) {
-            const puff = smokeParticles[smokeIndex++ % smokeParticles.length];
-            // Rotate each rear wheel around the front axle, then convert it to road coordinates.
-            const x = side * 16 * Math.cos(yaw) + 47 * Math.sin(yaw);
-            const y = 24 + side * 16 * Math.sin(yaw) - 47 * Math.cos(yaw) + 4;
-            puff.x = pt.x + carSvgScale * (x * Math.cos(theta) - y * Math.sin(theta));
-            puff.y = pt.y + carSvgScale * (x * Math.sin(theta) + y * Math.cos(theta));
-            puff.vx = -Math.cos(pt.angle * Math.PI / 180) * 13 + side * 10 + Math.sign(turn) * 12;
-            puff.vy = -Math.sin(pt.angle * Math.PI / 180) * 13;
-            puff.age = 0;
-            puff.strength = smokeStrength;
-          }
-        }
-      } else {
-        smokeTravel = 0;
-      }
-
-      let smokeOpacity = 0;
-      smokeParticles.forEach(puff => {
-        if (puff.age >= 1 && puff.node.getAttribute("opacity") === "0") return;
-        puff.age = Math.min(1, puff.age + elapsed / 950);
-        const life = puff.age;
-        const opacity = (1 - life) ** 1.5 * puff.strength;
-        puff.node.setAttribute("opacity", opacity);
-        if (life === 1) return;
-        const radius = carSvgScale * (7 + life * 25);
-        puff.node.setAttribute("cx", puff.x + puff.vx * life);
-        puff.node.setAttribute("cy", puff.y + puff.vy * life);
-        puff.node.setAttribute("rx", radius);
-        puff.node.setAttribute("ry", radius * .8);
-        smokeOpacity = Math.max(smokeOpacity, opacity);
-      });
-      const hasSmoke = smokeOpacity > 0;
-      if (hasSmoke !== smokeVisible) {
-        smoke.setAttribute("opacity", hasSmoke ? .92 : 0);
-        smokeVisible = hasSmoke;
-      }
-
-
       car.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${rotDeg.toFixed(2)}deg)`;
-      car.hidden = false;
+      if (car.hidden) car.hidden = false;
       const rearOffset = (30 - 19 * morph) * carSvgScale;
       const traveled = Math.max(0, p * pathLength - rearOffset);
       revealTrail(tireTrail, traveled);
-      carEffectsActive = smokeOpacity > 0 || Math.abs(driftAngle) > .1;
+      carEffectsActive = moving || Math.abs(driftAngle) > .1;
       return carEffectsActive;
     }
 
     function paintExitDoors(phase) {
+      if (phase === lastExitPhase) return;
+      lastExitPhase = phase;
+      for (const [i, passenger] of Array.from(passengers.children).entries()) {
+        const leave = smoothstep(.09 + i*.22, .24 + i*.22, phase);
+        passenger.style.opacity = 1 - leave;
+        passenger.setAttribute("transform", `translate(${(i ? 1 : -1)*leave*7} ${leave*2})`);
+      }
+      const flash = (a) => smoothstep(a, a+.018, phase) * (1 - smoothstep(a+.095, a+.12, phase));
+      hazards.setAttribute("opacity", prefersReduced.matches || carCurrent !== 1 ? 0 : flash(.01) + flash(.23));
       const left = smoothstep(.03, .20, phase) * (1 - smoothstep(.60, .80, phase));
       const right = smoothstep(.26, .45, phase) * (1 - smoothstep(.70, .92, phase));
       if (left === lastLeftDoor && right === lastRightDoor) return;
@@ -1063,7 +1163,7 @@
       exitDoors.setAttribute("visibility", left || right ? "visible" : "hidden");
       [left, right].forEach((open, index) => {
         exitDoors.children[index].setAttribute("transform",
-          `translate(${index ? 16 : -16} 0) scale(${open} 1)`);
+          `translate(${index ? 16 : -16} 0) scale(${Math.sin(open * 1.32)} 1) skewY(${(index ? -1 : 1) * 7 * open})`);
       });
     }
 
@@ -1079,8 +1179,7 @@
       }
       if (walker.hidden) walker.hidden = false;
       walker.style.opacity = String(opacity.toFixed(3));
-      walker.style.setProperty("--walker-scale", scale.toFixed(3));
-      walker.style.transform = `translate(${wx.toFixed(1)}px, ${wy.toFixed(1)}px) translate(-50%, -90%)`;
+      walker.style.transform = `translate3d(${wx.toFixed(1)}px, ${wy.toFixed(1)}px, 0) translate(-50%, -90%) scale(${scale.toFixed(3)})`;
       const shouldWalk = Boolean(walking && !prefersReduced.matches);
       if (shouldWalk !== isWalkingClass) {
         isWalkingClass = shouldWalk;
@@ -1097,6 +1196,7 @@
       }
     }
 
+    let lastExitPhase;
     let lastLeftDoor;
     let lastRightDoor;
 
@@ -1108,18 +1208,17 @@
       if (!pathLength) buildPath();
       if (!pathLength) return;
 
-      if (mobileRouteLayout.matches) {
-        // Запас позволяет подготовить позы до появления маршрута в кадре.
-        const margin = vh / 2;
-        const routeBottom = Math.max(geo.stackTop + lastStackH, geo.tlBottom + 120);
-        if (sy + vh + margin < geo.stackTop || sy - margin > routeBottom) {
-          previousTime = 0;
-          return;
-        }
+      // Запас позволяет подготовить позы до появления маршрута в кадре.
+      const margin = vh / 2;
+      const routeBottom = Math.max(geo.stackTop + lastStackH, geo.tlBottom + 120);
+      if (sy + vh + margin < geo.stackTop || sy - margin > routeBottom) {
+        timingScenes?.stopIdle();
+        previousTime = 0;
+        previousScroll = null;
+        return;
       }
 
       if (prefersReduced.matches) {
-        timingScenes?.reset();
         placeCar(1);
         paintExitDoors(1);
         if (hasTimeline && connLength > 0) {
@@ -1134,12 +1233,20 @@
 
       const elapsed = previousTime ? Math.min(64, now - previousTime) : 16;
       previousTime = now;
+      const scrollDelta = previousScroll === null ? 0 : sy - previousScroll;
+      previousScroll = sy;
+      if (Math.abs(scrollDelta) > Math.max(9, elapsed * .62)) runningUntil = now + 1050;
 
       // 1) МАШИНКА (0 вызовов getBoundingClientRect — всё из кэша geo - scrollY):
       //    - Стартует после того, как картинка Усадьбы Муравьёвых поднимется выше середины экрана (< 48% vh).
       //    - Едет с мягкой задержкой и спокойной скоростью, паркуясь передом к зрителю.
       const mCenterY = geo.mCenter - sy;
       const bCenterY = geo.bCenter - sy;
+      const nearStart = mCenterY < vh * (isDesktopMode ? .48 : .42) + 42;
+      if (nearStart !== approachingStart) {
+        approachingStart = nearStart;
+        carEffectsActive = true;
+      }
       let rawCar = 0;
       if (isDesktopMode) {
         const startAnchor = vh * 0.48;
@@ -1154,27 +1261,72 @@
       }
       const easedCar = smoothstep(0, 1, rawCar);
       const directResponse = isDesktopMode ? 0.42 : 0.22;
-      const carTarget = directResponse * rawCar + (1 - directResponse) * easedCar;
+      let carTarget = directResponse * rawCar + (1 - directResponse) * easedCar;
 
+      // Посадка один раз при появлении первой усадьбы. Переход по якорю
+      // сразу к таймингу не должен ждать сцену за пределами экрана.
+      if (timingScenes && !boarded) {
+        if (mCenterY < 0 || rawCar > .72) boarded = true;
+        else if (mCenterY < vh * .78) boardStarted ??= now;
+        if (boardStarted !== null && now - boardStarted >= 1650) boarded = true;
+      }
+      const boarding = !boarded && boardStarted !== null;
+      if (boarding) carTarget = 0;
+      // Небольшое движение страницы не должно закрывать двери и прятать пару.
+      if (carCurrent === 1 && rawCar > .98) carTarget = 1;
+      const returning = exitTime > 0 && carTarget < 1 && bCenterY < vh && rawCar > .35;
+      if (returning) carTarget = 1;
       const isInitial = carCurrent === null;
       const carAlreadyOffscreen = carTarget === 1 && bCenterY < -vh * 0.4;
       if (isInitial || carAlreadyOffscreen) {
         carCurrent = carTarget;
+        carVelocity = 0;
       } else {
-        const carGap = carTarget - carCurrent;
-        const carTau = isDesktopMode ? 320 : 180;
-        const desiredCarDelta = carGap * (1 - Math.exp(-elapsed / carTau));
-        const maxCarStep = elapsed / 1000 * (isDesktopMode ? 670 : 410) / pathLength;
-        carCurrent += Math.max(-maxCarStep, Math.min(maxCarStep, desiredCarDelta));
+        // Критически затухающий отклик. Скорость сохраняется между событиями
+        // прокрутки, а перед поворотом ограничивается кривизной дороги.
+        const gap = (carTarget - carCurrent) * pathLength;
+        const dt = elapsed / 1000;
+        const omega = isDesktopMode ? 12 : 16;
+        const look = Math.sign(gap) * 54 / pathLength;
+        const heading = sampleCarAt(carCurrent).angle;
+        const ahead = sampleCarAt(carCurrent + look).angle;
+        const bend = Math.abs(((ahead - heading + 540) % 360) - 180);
+        const limit = (isDesktopMode ? 680 : 440) / (1 + bend / 175);
+        const decay = Math.exp(-omega * dt);
+        const impulse = omega * gap - carVelocity;
+        const step = gap - (gap + impulse * dt) * decay;
+        carVelocity = Math.max(-limit, Math.min(limit, (carVelocity + impulse * omega * dt) * decay));
+        const travel = Math.max(-limit * dt, Math.min(limit * dt, step));
+        if (Math.abs(gap) < .35 || (gap - travel) * gap <= 0) {
+          carCurrent = carTarget;
+          carVelocity = 0;
+        } else {
+          carCurrent = clamp01(carCurrent + travel / pathLength);
+        }
       }
 
-      if (Math.abs(carTarget - carCurrent) <= 0.0004) carCurrent = carTarget;
       const carAreaNearby = isDesktopMode ||
         (geo.stackTop <= sy + vh * 1.5 && geo.stackTop + lastStackH >= sy - vh * .5);
-      const driftActive = carAreaNearby && placeCar(carCurrent, elapsed);
+      const driftActive = carAreaNearby && placeCar(carCurrent, elapsed, now);
       if (!carAreaNearby) previousCarProgress = null;
 
-      let needsMoreFrames = driftActive || Math.abs(carTarget - carCurrent) > 0.0004;
+      let needsMoreFrames = driftActive || carTarget !== carCurrent;
+
+      if (boarding) {
+        revealTrail(footTrail, 0);
+        const phase = clamp01((now - boardStarted) / 1650);
+        const walk = smoothstep(0, .38, phase);
+        const offset = (isDesktopMode ? 86 : 62) * (1 - walk);
+        const entry = smoothstep(.25,1,phase);
+        paintExitDoors(1 - entry);
+        timingScenes.board(entry, Math.sin(phase * 10 * Math.PI) * (1-walk));
+        placeCouple(geo.stackLeft + carStartLocal[0] + offset,
+          geo.stackTop - geo.canvasTop + carStartLocal[1] + carFrontGroundOffset +
+            (isDesktopMode ? 31 : 23) - 17 * (1 - walk),
+          1 - smoothstep(.84, .98, phase), false, coupleStartScale);
+        queue();
+        return;
+      }
 
       // 2) ЖЕНИХ И НЕВЕСТА (единый сценарий и на ПК, и на мобильном — выходят из машинки и идут по таймингу!)
       if (hasTimeline && geo.tlHeight > 0 && connLength > 0) {
@@ -1182,16 +1334,19 @@
         const walkAnchorY = vh * 0.54;
         const anchorCanvasY = walkAnchorY - cTop;
         const rawTargetS = arcLengthAtY(anchorCanvasY);
-        parkedAt = carCurrent === 1 ? (carAlreadyOffscreen ? now - 1900 : parkedAt ?? now) : null;
-        const parkedFor = parkedAt === null ? 0 : now - parkedAt;
-        const exitPhase = clamp01(parkedFor / 1500);
-        const visible = smoothstep(170, 350, parkedFor);
-        const carReadyGate = smoothstep(1500, 1900, parkedFor);
+        // При прокрутке назад проигрываем посадку с текущей позы до старта машины.
+        if (carCurrent !== 1) exitTime = 0;
+        else if (returning) exitTime = connCurrent > .4 ? walkStart : Math.max(0, exitTime - elapsed * 1.65);
+        else if (carAlreadyOffscreen) exitTime = walkStart;
+        else exitTime = Math.min(walkStart, exitTime + elapsed);
+        const exitPhase = clamp01(exitTime / exitDuration);
+        const visible = smoothstep(110, 235, exitTime);
+        const carReadyGate = smoothstep(exitDuration, walkStart, exitTime);
         paintExitDoors(exitPhase);
-        if (parkedAt !== null && parkedFor < 1900) needsMoreFrames = true;
-        const stop = timingScenes?.focus(anchorCanvasY, carReadyGate);
+        if (returning || (carCurrent === 1 && exitTime < walkStart)) needsMoreFrames = true;
+        const stop = timingScenes?.focus(anchorCanvasY, returning ? 0 : carReadyGate, -cTop);
         const reachedS = timingScenes?.reachedDistance(anchorCanvasY) ?? 0;
-        const targetS = stop ? stop.distance : (timingScenes?.heldDistance() ?? Math.max(rawTargetS, reachedS)) * carReadyGate;
+        const targetS = returning ? 0 : stop ? stop.distance : (timingScenes?.heldDistance() ?? Math.max(rawTargetS, reachedS)) * carReadyGate;
 
         const previousPosition = connCurrent;
         if (connCurrent === null || isInitial) {
@@ -1199,14 +1354,14 @@
         } else if (isDesktopMode) {
           const sGap = targetS - connCurrent;
           const desiredS = sGap * (1 - Math.exp(-elapsed / 185));
-          const maxStepS = (elapsed / 1000) * (360 + Math.abs(sGap) * 1.45);
+          const maxStepS = walkSpeedFactor * (elapsed / 1000) * (360 + Math.abs(sGap) * 1.45);
           connCurrent += Math.max(-maxStepS, Math.min(maxStepS, desiredS));
         } else {
           const gap = targetS - connCurrent;
           const desiredStep = gap * (1 - Math.exp(-elapsed / 85));
           const walkerY = sampleCoupleAt(connCurrent).y + cTop;
           const outsideViewport = walkerY < -90 || walkerY > vh + 90;
-          const maxStep = elapsed * (outsideViewport ? 0.48 + Math.abs(gap) / 290 : 0.48);
+          const maxStep = walkSpeedFactor * elapsed * (outsideViewport ? 0.48 + Math.abs(gap) / 290 : 0.48);
           connCurrent += Math.max(-maxStep, Math.min(maxStep, desiredStep));
         }
 
@@ -1222,7 +1377,7 @@
           return;
         }
 
-        revealTrail(footTrail, visible > 0 ? connCurrent - 5 : 0);
+        revealTrail(footTrail, carReadyGate > 0 ? connCurrent - 5 : 0);
 
         const arrived = stop && connCurrent === targetS;
         const pt = arrived ? stop : sampleCoupleAt(connCurrent);
@@ -1230,23 +1385,50 @@
         const wy = pt.y - (firstSceneDistance ? 0 : (1 - visible) * (isDesktopMode ? 10 : 3));
         if (timingScenes) {
           const distance = previousPosition === null ? 0 : connCurrent - previousPosition;
-          const strength = smoothstep(0.01, 0.12, Math.abs(distance) / Math.max(1, elapsed));
-          mobileWalkStrength += (strength - mobileWalkStrength) * (1 - Math.exp(-elapsed / 85));
-          if (Math.abs(strength - mobileWalkStrength) > 0.01) needsMoreFrames = true;
+          const strength = smoothstep(.003, .028, Math.abs(distance) / Math.max(1, elapsed));
+          walkStrength += (strength - walkStrength) * (1 - Math.exp(-elapsed / 85));
+          if (Math.abs(strength - walkStrength) > 0.01) needsMoreFrames = true;
 
-          const limit = elapsed * footTrail.spacing * 6 / 1000;
-          mobileWalkDistance += Math.max(-limit, Math.min(limit, distance));
-          const stride = Math.sin(mobileWalkDistance / (footTrail.spacing * 2) * 2 * Math.PI) * mobileWalkStrength;
+          const remaining = targetS - connCurrent;
+          if (Math.abs(remaining) > 10) reverse = remaining < 0;
+          else if (Math.abs(remaining) < 2) reverse = false;
+          const direction = reverse ? 1 : 0;
+          facing += Math.sign(direction-facing) * Math.min(Math.abs(direction-facing), elapsed / 280);
+          if (facing !== direction) needsMoreFrames = true;
+          const running = !reverse && (now < runningUntil || Math.abs(distance) > elapsed*.155) &&
+            Math.abs(remaining) > 10;
+          const targetScale = isDesktopMode ? 1.5 : 1.3;
+          const growth = smoothstep(0, firstSceneDistance, connCurrent);
+          const scale = coupleStartScale + (targetScale - coupleStartScale) * growth;
+          // При резком скролле ограничиваем частоту шагов всей фигуры.
+          const spacing = Math.min(footTrail.spacing, walkerUnit * 11);
+          const limit = elapsed * spacing * (running ? 4.5 : 2.65) / 1000;
+          walkDistance += Math.max(-limit, Math.min(limit, distance));
+          const phase = walkDistance * Math.PI / spacing;
+          const stride = Math.sin(phase) * walkStrength;
+          const pass = Math.cos(phase) * walkStrength;
           // На мобильном мелкие изменения позы не требуют пересчёта SVG.
           const paintedStride = isDesktopMode ? stride : Math.round(stride * 32) / 32;
           if (exitPhase > 0 && exitPhase < 1) {
             timingScenes.dismount(exitPhase);
           } else {
-            needsMoreFrames = timingScenes.draw(now, stop, arrived, paintedStride) || needsMoreFrames;
+            const inView = visible === 1 && wy + cTop > 45 && wy + cTop < vh + 10;
+            const settled = connCurrent === targetS && walkStrength < .02;
+            const deltaX = previousPosition === null ? 0 : wx - sampleCoupleAt(previousPosition).x;
+            const lateral = Math.max(-1, Math.min(1, deltaX / Math.max(1, elapsed * .16)));
+            // Ткань догоняет корпус после поворота и затухает после остановки.
+            const gust = 11 * lateral + 4 * stride;
+            sway += (gust - sway) * (1 - Math.exp(-elapsed / 135));
+            if (Math.abs(sway) < .15 && settled) sway = 0;
+            const motion = {
+              running, facing: smoothstep(0,1,facing), distance: connCurrent, phase,
+              scale: walkerUnit * scale, spacing, strength: walkStrength,
+              pointAt: sampleCoupleAt, pass: Math.round(pass * 32) / 32,
+              sway: Math.round(sway * 10) / 10
+            };
+            needsMoreFrames = timingScenes.draw(now, stop, arrived && facing === 0, paintedStride, inView, settled, motion)
+              || needsMoreFrames || (settled && sway !== 0);
           }
-          const targetScale = isDesktopMode ? 1.5 : 1.3;
-          const growth = smoothstep(0, firstSceneDistance, connCurrent);
-          const scale = coupleStartScale + (targetScale - coupleStartScale) * growth;
           placeCouple(wx, wy, arrived ? 1 : visible, false, scale);
         } else {
           placeCouple(wx, wy, visible, Math.abs(targetS - connCurrent) > 0.4);
@@ -1272,15 +1454,41 @@
         connCurrent = null;
         timingScenes?.reset();
         previousTime = 0;
-        parkedAt = null;
-        mobileWalkStrength = 0;
-        mobileWalkDistance = 0;
+        exitTime = 0;
+        walkStrength = 0;
+        walkDistance = facing = 0;
+        reverse = false;
+        sway = runningUntil = 0;
+        previousScroll = null;
       }
       queue();
     }
 
     window.addEventListener("scroll", queue, { passive: true });
-    prefersReduced.addEventListener?.("change", queue);
+    function updateMotionPreference() {
+      lastExitPhase = undefined;
+      car.disabled = prefersReduced.matches;
+      if (walker) walker.disabled = prefersReduced.matches;
+      if (prefersReduced.matches) {
+        timingScenes?.reset();
+        boardStarted = null;
+        exitTime = 0;
+        hornAt = lastTap = -Infinity;
+        carVelocity = speed = rolling = taps = 0;
+        steeringAngle = pitchAngle = ribbonLag = facing = 0;
+        reverse = false;
+        for (const tire of [c3d.tireL,c3d.tireR]) tire.removeAttribute("transform");
+        for (const state of pendulums) state.angle = state.velocity = 0;
+        hazards.setAttribute("opacity", "0");
+        suspension.removeAttribute("transform");
+        lights.setAttribute("opacity", "0");
+        love.setAttribute("opacity", "0");
+      }
+      previousCarProgress = null;
+      queue();
+    }
+    updateMotionPreference();
+    prefersReduced.addEventListener?.("change", updateMotionPreference);
     mobileRouteLayout.addEventListener?.("change", () => rebuild(true));
     window.addEventListener("resize", () => {
       const height = viewportProbe.offsetHeight;

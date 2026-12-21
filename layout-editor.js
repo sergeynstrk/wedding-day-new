@@ -90,6 +90,8 @@
     const raw = getRawState(item.dataset.layoutId);
     const number = (value, fallback, min, max) => typeof value === 'number' && Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
     const state = {
+      anchor: raw.anchor,
+      placement: raw.placement,
       x: number(raw.x, 0, -10000, 10000),
       y: number(raw.y, 0, -20000, 20000),
       scale: number(raw.scale, 1, .4, 2.5),
@@ -120,6 +122,14 @@
     }
     const state = getState(item);
     item.style.display = state.hidden ? 'none' : '';
+    // Offsets are relative to the section for anchored stickers, including in the editor.
+    if (state.anchor && state.placement) {
+      const host = canvas.querySelector(state.anchor);
+      if (host) {
+        if (item.parentElement !== host) host.append(item);
+        item.dataset.placement = state.placement;
+      }
+    }
     item.style.translate = `${state.x}px ${state.y}px`;
     const sx = (state.flipX ? -1 : 1) * state.scale;
     const sy = (state.flipY ? -1 : 1) * state.scale;
@@ -483,10 +493,10 @@
     const canvasRect = canvas.getBoundingClientRect();
     const selRect = selected.getBoundingClientRect();
     const size = profile() === 'desktop' ? 220 : 90;
-    const x = selected.dataset.layoutCustom === '1'
+    const x = selected.dataset.layoutCustom === '1' && !st.anchor
       ? Math.round(st.x + 28)
       : Math.round((selRect.left - canvasRect.left) + (selRect.width - size) / 2 + 28);
-    const y = selected.dataset.layoutCustom === '1'
+    const y = selected.dataset.layoutCustom === '1' && !st.anchor
       ? Math.round(st.y + 28)
       : Math.round((selRect.top - canvasRect.top) + (selRect.height - size) / 2 + 28);
     spawnSticker(src, baseName, {

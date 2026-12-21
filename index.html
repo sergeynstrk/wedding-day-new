@@ -1275,7 +1275,7 @@
     }
   </style>
   <link rel="stylesheet" href="collage.css">
-  <link rel="stylesheet" href="editorial.css?v=20261203a">
+  <link rel="stylesheet" href="editorial.css?v=20261221i">
   <link rel="stylesheet" href="envelope.css?v=20261129a">
   <style>
     html.layout-pending .magazine-canvas :is(.decor-object, .flatlay-bouquet) {
@@ -1400,8 +1400,36 @@
 
       <!-- Главный заголовок: гирлянда «приглашение на СВАДЬБУ» с двумя голубями -->
       <h1 class="hero-garland-title">
-        <img class="hero-garland-img" src="./assets/hero-garland-doves.webp" alt="Приглашение на свадьбу Сергея и Юлии"
-          width="1334" height="589" decoding="async" fetchpriority="high">
+        <svg class="hero-garland-img" viewBox="0 0 1334 589" width="1334" height="589"
+          role="img" aria-label="Приглашение на свадьбу Сергея и Юлии">
+          <defs>
+            <image id="garland-art" href="./assets/hero-garland-doves.webp" width="1334" height="589"/>
+            <clipPath id="garland-caption"><rect x="395" y="44" width="542" height="122"/></clipPath>
+            <!-- Маски обоих голубей заданы относительно левого. -->
+            <clipPath id="dove-far">
+              <path d="M88 0H148V114L132 128Q120 135 114 132C103.4 124 103.5 118.6 100.7 108C98 98 92 94 94 80Z"/>
+            </clipPath>
+            <clipPath id="dove-near">
+              <path d="M0 0H84V84C90 91.5 98.3 97.4 101.2 108C104.3 118.6 104.8 124 114.4 131.6L121 138Q126 158 100 159L84 163L68 169H0Z"/>
+            </clipPath>
+            <clipPath id="garland-base">
+              <path d="M0 169H68L79 161Q98 131 110 131.5Q122 134 133 126L148 105H194V174H1140V109H1186L1201 130Q1212 138 1224 135.5Q1236 135 1255 165L1266 173H1334V589H0Z"/>
+            </clipPath>
+            <g id="right-dove-art" transform="translate(1334 -4) scale(-1 1)"><use href="#garland-art"/></g>
+          </defs>
+          <g transform="translate(667 102) scale(1.47) translate(-667 -104)" clip-path="url(#garland-caption)">
+            <use href="#garland-art"/>
+          </g>
+          <g class="dove-wing dove-far" clip-path="url(#dove-far)"><use href="#garland-art"/></g>
+          <g transform="translate(1334 4) scale(-1 1)">
+            <g class="dove-wing dove-far dove-right" clip-path="url(#dove-far)"><use href="#right-dove-art"/></g>
+          </g>
+          <use href="#garland-art" clip-path="url(#garland-base)"/>
+          <g class="dove-wing dove-near" clip-path="url(#dove-near)"><use href="#garland-art"/></g>
+          <g transform="translate(1334 4) scale(-1 1)">
+            <g class="dove-wing dove-near dove-right" clip-path="url(#dove-near)"><use href="#right-dove-art"/></g>
+          </g>
+        </svg>
       </h1>
 
       <!-- Стикер пары по центру -->
@@ -1637,46 +1665,38 @@
 
         <div class="venue-locations-stack" id="venueLocationsStack">
           <!-- Анимированный маршрут с машинкой от Усадьбы Муравьёвых до Усадьбы Братцево -->
-          <div class="venue-route-layer" id="venueRouteLayer" aria-hidden="true">
-            <svg class="venue-route-svg" id="venueRouteSvg" fill="none" overflow="visible">
+          <div class="venue-route-layer" id="venueRouteLayer">
+            <svg class="venue-route-svg" id="venueRouteSvg" aria-hidden="true" fill="none" overflow="visible">
               <path id="venueRouteTrack" class="venue-route-track" d="" />
-              <defs>
-                <clipPath id="venueTireOnPaper"><path id="venueTirePaperArea"/></clipPath>
-                <mask id="venueTireOffPaper" maskUnits="userSpaceOnUse">
-                  <path id="venueTireBackgroundArea" fill="white"/>
-                  <use href="#venueTirePaperArea" fill="black"/>
-                </mask>
-                <radialGradient id="venueSmokePaint">
-                  <stop stop-color="#f8eff2" stop-opacity=".92"/>
-                  <stop offset=".5" stop-color="#e4d9df" stop-opacity=".62"/>
-                  <stop offset="1" stop-color="#c8bbc6" stop-opacity="0"/>
-                </radialGradient>
-                <g id="venueTireMarks">
-                  <g id="venueTireTrail" class="tire-trail"></g>
-                </g>
-              </defs>
-              <g class="mobile-route-trail">
-                <use href="#venueTireMarks" mask="url(#venueTireOffPaper)"/>
-                <use href="#venueTireMarks" class="tire-on-paper" clip-path="url(#venueTireOnPaper)"/>
-              </g>
-              <g id="venueCarSmoke" fill="url(#venueSmokePaint)" opacity="0"></g>
+              <g id="venueTireTrail" class="tire-trail"></g>
             </svg>
-            <span class="venue-route-car" id="venueRouteCar" hidden>
+            <button type="button" aria-label="Свадебная машина. Нажмите трижды для звукового сигнала" class="venue-route-car" id="venueRouteCar" hidden>
               <!-- Единая параметрическая 2.5D-модель ретро-автомобиля:
                    ширина кузова, крыльев и капота остаётся строго 1:1 при переходе от вида сверху к виду спереди -->
               <svg id="venueRouteCarSvg" viewBox="-34 -60 68 112" width="76" height="125" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ivoryEnamel">
+                    <stop stop-color="#d4b394"/><stop offset=".23" stop-color="#fff8e9"/>
+                    <stop offset=".58" stop-color="#fffef9"/><stop offset="1" stop-color="#e8c6a5"/>
+                  </linearGradient>
+                  <linearGradient id="carGlass" x2=".35" y2="1">
+                    <stop stop-color="#608294"/><stop offset=".65" stop-color="#293744"/><stop offset="1" stop-color="#17212c"/>
+                  </linearGradient>
+                </defs>
                 <g id="venueCarDrift">
+                <g id="carSuspension">
                 <!-- Мягкая тень под передними колёсами (проявляется при наклоне камеры спереди) -->
                 <ellipse id="car3dShadow" cx="0" cy="24" rx="25" ry="3.4" fill="#141011" fill-opacity="0"/>
 
                 <!-- Развевающиеся свадебные ленты позади заднего бампера -->
                 <g id="car3dRearRibbons">
-                  <path d="M-8 -40 C-10.5 -46.5, -6.5 -51, -9 -56.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M0 -40 C-2 -46.5, 2 -51, 0 -57" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                  <path d="M8 -40 C10.5 -46.5, 6.5 -51, 9 -56.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
-                  <circle cx="-8.8" cy="-55" r="1.8" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
-                  <circle cx="0" cy="-56" r="1.8" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
-                  <circle cx="8.8" cy="-55" r="1.8" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
+                  <g stroke-linecap="round" stroke-width="2">
+                    <path stroke="#fff1da"/><path stroke="#ed93a1"/><path stroke="#fff1da"/>
+                  </g>
+                  <g stroke="#271c22" stroke-width=".95" fill="#c8d7de">
+                    <g><path stroke="#fff3d9"/><rect width="5" height="8" x="-2.5" y="-8" rx="1.4"/><path d="M-2 -6H2M-2 -2H2" stroke="#fff"/></g>
+                    <g><path stroke="#fff3d9"/><rect width="5" height="8" x="-2.5" y="-8" rx="1.4" fill="#efac91"/><path d="M-2 -6H2M-2 -2H2" stroke="#fff"/></g>
+                  </g>
                 </g>
 
                 <!-- Передние шины (под крыльями: скрыты сверху, естественно выходят снизу при виде спереди) -->
@@ -1687,13 +1707,13 @@
                 <g id="car3dRearGroup">
                   <path id="car3dRearBumperW" d="M-12 -39 C-6 -41.2, 6 -41.2, 12 -39" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
                   <path id="car3dRearBumperB" d="M-12 -39 C-6 -41.2, 6 -41.2, 12 -39" stroke="#141011" stroke-width="1.6" stroke-linecap="round"/>
-                  <path id="car3dRearFenderL" d="M-16.2 -33.5 L-20.2 -30.5 C-20.8 -26, -20.8 -21, -20.2 -18 L-16.2 -16 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
-                  <path id="car3dRearFenderR" d="M16.2 -33.5 L20.2 -30.5 C20.8 -26, 20.8 -21, 20.2 -18 L16.2 -16 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
+                  <path id="car3dRearFenderL" d="M-16.2 -33.5 L-20.2 -30.5 C-20.8 -26, -20.8 -21, -20.2 -18 L-16.2 -16 Z" fill="#9c3b4c" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
+                  <path id="car3dRearFenderR" d="M16.2 -33.5 L20.2 -30.5 C20.8 -26, 20.8 -21, 20.2 -18 L16.2 -16 Z" fill="#9c3b4c" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
                 </g>
 
                 <!-- Передние рельефные крылья (строго ±20.6 по ширине в любом ракурсе) -->
-                <path id="car3dFrontFenderL" d="M-16.0 13.5 L-20.2 16.5 C-20.8 22, -20.8 31, -19.8 36.5 L-16.0 37.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
-                <path id="car3dFrontFenderR" d="M16.0 13.5 L20.2 16.5 C20.8 22, 20.8 31, 19.8 36.5 L16.0 37.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
+                <path id="car3dFrontFenderL" d="M-16.0 13.5 L-20.2 16.5 C-20.8 22, -20.8 31, -19.8 36.5 L-16.0 37.5 Z" fill="#9c3b4c" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
+                <path id="car3dFrontFenderR" d="M16.0 13.5 L20.2 16.5 C20.8 22, 20.8 31, 19.8 36.5 L16.0 37.5 Z" fill="#9c3b4c" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
 
                 <!-- Боковые зеркала (постоянный размах ±22.4) -->
                 <ellipse id="car3dMirrorL" cx="-22.4" cy="10.5" rx="2.3" ry="1.6" fill="#ffffff" stroke="#141011" stroke-width="1.6"/>
@@ -1704,33 +1724,48 @@
                   <path d="M0 -3-13 -9-15 4 0 11Z"/>
                   <path d="M0 -3 13 -9 15 4 0 11Z"/>
                 </g>
-                <path id="car3dBody" d="M-16.5 -32 C-16.5 -36.5, -13 -37.5, -8 -37.5 H8 C13 -37.5, 16.5 -36.5, 16.5 -32 V33 C16.5 37.5, 11 39.2, 0 39.5 C-11 39.2, -16.5 37.5, -16.5 33 Z" fill="#ffffff" stroke="#141011" stroke-width="2.3" stroke-linejoin="round"/>
+                <path id="car3dBody" d="M-16.5 -32 C-16.5 -36.5, -13 -37.5, -8 -37.5 H8 C13 -37.5, 16.5 -36.5, 16.5 -32 V33 C16.5 37.5, 11 39.2, 0 39.5 C-11 39.2, -16.5 37.5, -16.5 33 Z" fill="url(#ivoryEnamel)" stroke="#141011" stroke-width="2.3" stroke-linejoin="round"/>
 
                 <!-- Задние габариты -->
                 <g id="car3dTailLights">
-                  <rect id="car3dTailL" x="-14.6" y="-38.2" width="4.6" height="2" rx="0.9" fill="#141011"/>
-                  <rect id="car3dTailR" x="10.0" y="-38.2" width="4.6" height="2" rx="0.9" fill="#141011"/>
+                  <rect id="car3dTailL" x="-14.6" y="-38.2" width="4.6" height="2" rx="0.9" fill="#c8495a"/>
+                  <rect id="car3dTailR" x="10.0" y="-38.2" width="4.6" height="2" rx="0.9" fill="#c8495a"/>
                 </g>
 
                 <!-- Купол салона: внутри бортов при виде сверху, поднимается аркой со стойками при виде спереди -->
-                <path id="car3dCabinShell" d="" fill="#ffffff" stroke="#141011" stroke-width="1.9" stroke-linejoin="round"/>
-                <path id="car3dRearGlass" d="" fill="#141011" stroke="#141011" stroke-width="1.2" stroke-linejoin="round"/>
-                <path id="car3dWindshield" d="" fill="#141011" stroke="#141011" stroke-width="1.3" stroke-linejoin="round"/>
+                <path id="car3dCabinShell" d="" fill="url(#ivoryEnamel)" stroke="#141011" stroke-width="1.9" stroke-linejoin="round"/>
+                <path id="car3dRearGlass" d="" fill="url(#carGlass)" stroke="#141011" stroke-width="1.2" stroke-linejoin="round"/>
+                <path id="car3dWindshield" d="" fill="url(#carGlass)" stroke="#141011" stroke-width="1.3" stroke-linejoin="round"/>
+                <g id="carPassengers" fill="#ffdfc7" stroke="#24191d" stroke-width=".7">
+                  <g>
+                    <circle cx="-5" cy="0" r="3.75"/>
+                    <path d="M-9 0Q-10-5-5-4Q0-5-1 0L-3-2Q-6 0-9 0" fill="#16151b"/>
+                    <path d="M-6.3 0v1M-3.7 0v1" stroke-width="1.15"/>
+                    <path d="M-9 5a4 4 0 0 1 8 0" fill="none" stroke-width="1.4"/>
+                  </g>
+                  <g>
+                    <circle cx="6" cy="-3.4" r="2" fill="#c45a23"/>
+                    <circle cx="5" cy="0" r="3.75"/>
+                    <path d="M1 1Q0-4 5-4T9 1L5-2Z" fill="#c45a23"/>
+                    <path d="M3.7 0v1M6.3 0v1" stroke-width="1.15"/>
+                    <path d="M4 2q1 1 2 0" fill="none"/>
+                  </g>
+                </g>
                 <g id="car3dWsDetails" opacity="0">
-                  <path id="car3dWsGlare" d="" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.72"/>
+                  <path id="car3dWsGlare" d="" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-opacity=".3"/>
                   <rect id="car3dRearviewMirror" x="-3.2" y="-14" width="6.4" height="1.9" rx="0.9" fill="#ffffff"/>
                 </g>
 
                 <!-- Рельефный капот (та же ширина ±16.5, V-ленты и букетик роз на одном месте) -->
                 <path id="car3dHoodCrease" d="" stroke="#141011" stroke-width="1.3" stroke-linecap="round"/>
-                <path id="car3dRibbonSolid" d="" stroke="#141011" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path id="car3dRibbonSolid" d="" stroke="#933447" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
                 <path id="car3dRibbonDash" d="" stroke="#141011" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5 2"/>
                 <g id="car3dBouquet">
-                  <ellipse cx="-3.4" cy="-0.4" rx="2.2" ry="1.05" transform="rotate(-22 -3.4 -0.4)" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
-                  <ellipse cx="3.4" cy="-0.4" rx="2.2" ry="1.05" transform="rotate(22 3.4 -0.4)" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
-                  <circle cx="0" cy="1.1" r="2.4" fill="#ffffff" stroke="#141011" stroke-width="1.4"/>
-                  <circle cx="-2.0" cy="-1.1" r="1.7" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
-                  <circle cx="2.0" cy="-1.1" r="1.7" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
+                  <ellipse cx="-3.4" cy="-0.4" rx="2.2" ry="1.05" transform="rotate(-22 -3.4 -0.4)" fill="#719183" stroke="#141011" stroke-width=".85"/>
+                  <ellipse cx="3.4" cy="-0.4" rx="2.2" ry="1.05" transform="rotate(22 3.4 -0.4)" fill="#719183" stroke="#141011" stroke-width=".85"/>
+                  <circle cx="0" cy="1.1" r="2.4" fill="#e98c98" stroke="#141011" stroke-width="1.4"/>
+                  <circle cx="-2.0" cy="-1.1" r="1.7" fill="#e98c98" stroke="#141011" stroke-width=".85"/>
+                  <circle cx="2.0" cy="-1.1" r="1.7" fill="#e98c98" stroke="#141011" stroke-width=".85"/>
                 </g>
 
                 <!-- Передок: классическая решётка радиатора, круглые фары и передний бампер -->
@@ -1739,21 +1774,34 @@
                   <path id="car3dGrilleSlats" d="" stroke="#141011" stroke-width="1.2" stroke-linecap="round"/>
 
                   <ellipse id="car3dLampOuterL" cx="-14.4" cy="37.2" rx="2.6" ry="2.2" fill="#ffffff" stroke="#141011" stroke-width="1.7"/>
-                  <ellipse id="car3dLampInnerL" cx="-14.4" cy="37.2" rx="1.2" ry="1.0" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
+                  <ellipse id="car3dLampInnerL" cx="-14.4" cy="37.2" rx="1.2" ry="1.0" fill="#ffd17d" stroke="#141011" stroke-width="1.1"/>
                   <ellipse id="car3dLampOuterR" cx="14.4" cy="37.2" rx="2.6" ry="2.2" fill="#ffffff" stroke="#141011" stroke-width="1.7"/>
-                  <ellipse id="car3dLampInnerR" cx="14.4" cy="37.2" rx="1.2" ry="1.0" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
+                  <ellipse id="car3dLampInnerR" cx="14.4" cy="37.2" rx="1.2" ry="1.0" fill="#ffd17d" stroke="#141011" stroke-width="1.1"/>
 
                   <rect id="car3dFrontBumper" x="-11.5" y="40" width="23" height="1.8" rx="0.9" fill="#ffffff" stroke="#141011" stroke-width="1.7"/>
                   <g id="car3dBumperExtras" opacity="0">
                     <rect id="car3dGuardL" x="-10.6" y="13.5" width="2.6" height="5.4" rx="1.1" fill="#ffffff" stroke="#141011" stroke-width="1.3"/>
                     <rect id="car3dGuardR" x="8.0" y="13.5" width="2.6" height="5.4" rx="1.1" fill="#ffffff" stroke="#141011" stroke-width="1.3"/>
                     <rect id="car3dPlate" x="-4.8" y="15" width="9.6" height="4.5" rx="1.0" fill="#ffffff" stroke="#141011" stroke-width="1.2"/>
-                    <path id="car3dPlateHeart" d="" fill="#141011"/>
+                    <path id="car3dPlateHeart" d="" fill="#c8495a"/>
                   </g>
                 </g>
+                <g id="carHazards" opacity="0" fill="#ffac32" stroke="#ffdb86" stroke-width="1.3">
+                  <circle cx="-18" cy="2" r="2.2"/><circle cx="18" cy="2" r="2.2"/>
+                  <path d="M-22 2h-5m6-3-4-3m4 9-4 3M22 2h5m-6-3 4-3m-4 9 4 3" stroke-linecap="round"/>
+                </g>
+                <g id="carLights" opacity="0" fill="#fff5b3">
+                  <circle cx="-14.4" r="2.7"/><circle cx="14.4" r="2.7"/>
+                  <path d="M-20 0h-4m5-4-3-3m3 11-3 3M20 0h4m-5-4 3-3m-3 11 3 3" stroke="#ffe69e" stroke-width="1.6" stroke-linecap="round"/>
+                </g>
+                </g>
+                </g>
+                <g id="carLove" opacity="0" fill="#e77688" stroke="#fff3e5" stroke-width="1.2">
+                  <path d="M0 5C-14-3-4-10 0-5C4-10 14-3 0 5Z"/>
+                  <path d="M-15 10C-25 3-18-1-15 3C-12-1-5 3-15 10Z M14 6C4-1 11-5 14-1C17-5 24-1 14 6Z"/>
                 </g>
               </svg>
-            </span>
+            </button>
           </div>
 
           <!-- Локация 1: Регистрация брака (12:30) -->
@@ -1867,7 +1915,7 @@
               После регистрации встречаемся в усадьбе Братцево, чтобы разделить с вами наш день: обнять близких, сказать самое важное и отпраздновать начало нашей семьи.
             </p>
 
-            <div style="margin-top: 6px;">
+            <div class="venue-location-note" style="margin-top: 6px;">
               <span class="cute-scribble cute-scribble-blue" style="transform: rotate(-1.5deg);">
                 * наш день в кругу самых близких ♡
               </span>
@@ -1888,20 +1936,9 @@
       <svg class="couple-connector-svg" id="coupleConnectorSvg" aria-hidden="true" fill="none" overflow="visible">
         <path id="coupleConnectorTrack" class="couple-connector-track" d="" />
         <g id="timingRouteStops" class="timing-route-stops"></g>
-        <defs>
-          <clipPath id="coupleFootOnPaper"><path id="coupleFootPaperArea"/></clipPath>
-          <mask id="coupleFootOffPaper" maskUnits="userSpaceOnUse">
-            <path id="coupleFootBackgroundArea" fill="white"/>
-            <use href="#coupleFootPaperArea" fill="black"/>
-          </mask>
-          <g id="coupleFootTrail" class="foot-trail"></g>
-        </defs>
-        <g class="mobile-route-trail">
-          <use href="#coupleFootTrail" mask="url(#coupleFootOffPaper)"/>
-          <use href="#coupleFootTrail" class="foot-on-paper" clip-path="url(#coupleFootOnPaper)"/>
-        </g>
+        <g id="coupleFootTrail" class="foot-trail"></g>
       </svg>
-      <span class="wedding-couple-walker" id="weddingCoupleWalker" hidden>
+      <button type="button" aria-label="Поприветствовать молодожёнов" class="wedding-couple-walker" id="weddingCoupleWalker" hidden>
         <svg viewBox="0 0 76 82" width="76" height="82" fill="none" aria-hidden="true">
           <!-- Мягкая тень под ногами -->
           <ellipse cx="38" cy="76.5" rx="22" ry="3.2" fill="#141011" fill-opacity="0.28"/>
@@ -1933,21 +1970,26 @@
             <!-- Белая рубашка и бабочка -->
             <path d="M19.4 30.2 L22.5 39.5 L25.6 30.2 Z" fill="#ffffff"/>
             <path d="M20.2 31.4 L22.5 32.6 L24.8 31.4 L24.8 33.8 L22.5 32.6 L20.2 33.8 Z" fill="#141011"/>
-            <!-- Бутоньерка -->
-            <circle cx="26.5" cy="36.2" r="1.6" fill="#ffffff"/>
 
-            <!-- Голова и волосы жениха -->
-            <circle cx="22.5" cy="21" r="7.4" fill="#ffffff" stroke="#141011" stroke-width="2.4"/>
-            <path d="M15.4 19.8 C15.2 14.2, 19.2 12.2, 23 12.6 C26.8 13, 29.6 15, 29.6 19.4 C27.2 16.8, 23.6 16.4, 19.4 17.4 C17.6 17.8, 16.4 18.8, 15.4 19.8 Z" fill="#141011"/>
-            <circle cx="20.1" cy="21.4" r="1.18" fill="#141011"/>
-            <circle cx="24.9" cy="21.4" r="1.18" fill="#141011"/>
-            <path d="M20.6 24.4 C21.6 25.5, 23.4 25.5, 24.4 24.4" stroke="#141011" stroke-width="1.65" stroke-linecap="round"/>
+
+            <path d="M17 34l5.5 9 5-9M22.5 43v10" stroke="#697281" stroke-width="1.1"/>
+            <path d="M18 31l4.5 1.5L27 31v5l-4.5-2-4.5 2Z" fill="#b3495b"/>
+            <circle cx="27" cy="37" r="1.65" fill="#efadab"/>
+            <g class="groom-head">
+              <circle cx="22.5" cy="20.6" r="9" fill="#ffdfc7" stroke="#24191d" stroke-width="2"/>
+              <path d="M13.6 22Q9 12 17 11Q22 5 31 12L33 10Q34 16 30 21L27 15Q23 19 16 18L15 23Z" fill="#16151b"/>
+              <path d="M17 14q4-4 9-2" fill="none" stroke="#47434b" stroke-width="1.5" stroke-linecap="round"/>
+              <g transform="translate(23 21)" stroke="#24191d" stroke-width="1.8" stroke-linecap="round">
+                <path class="eyes" d="M-3 0v1M3 0v1"/>
+                <path class="smile" d="M-2 4q2 1.8 4 0"/>
+              </g>
+            </g>
           </g>
 
           <!-- === НЕВЕСТА (справа, вид спереди в полный рост) === -->
           <g class="couple-bride">
             <!-- Фата позади -->
-            <path class="couple-veil" d="M43.2 16.5 C39.5 23, 39.2 34, 41.2 44.5 C46.5 46.5, 59.5 46.5, 64.5 44 C66.2 33.5, 65.2 22.5, 60.8 16.5 C57.5 12, 46.5 12, 43.2 16.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2" stroke-linejoin="round"/>
+            <path class="couple-veil" d="M44 17Q38 22 40 44Q45 53 58 49Q65 53 71 47C64 37 69 16 57 13Z" fill="#dce8ec" fill-opacity=".88" stroke="#fffaf1" stroke-width="1.8" stroke-linejoin="round"/>
 
             <!-- Туфельки и шагающие ножки под подолом -->
             <g class="walker-leg walker-leg-b" style="transform-origin: 48px 66px;">
@@ -1965,10 +2007,12 @@
 
             <!-- Свадебное платье (корсет + пышная юбка) -->
             <g class="couple-skirt" style="transform-origin: 52px 42px;">
-              <path d="M46.5 33 C48 31.6, 56 31.6, 57.5 33 L56.6 42.5 C61.2 49.5, 64.5 58.5, 65.5 68 C58.5 70.4, 45.5 70.4, 38.5 68 C39.5 58.5, 42.8 49.5, 47.4 42.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2.4" stroke-linejoin="round"/>
-              <!-- Пояс и складки юбки -->
-              <path d="M47.4 42.5 C50 43.6, 54 43.6, 56.6 42.5" stroke="#141011" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M49 48 L46 65 M55 48 L58 65" stroke="#141011" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.75"/>
+              <g class="dress-motion">
+                <path d="M46.5 33 C48 31.6, 56 31.6, 57.5 33 L56.6 42.5 C61.2 49.5, 64.5 58.5, 65.5 68 C58.5 70.4, 45.5 70.4, 38.5 68 C39.5 58.5, 42.8 49.5, 47.4 42.5 Z" fill="#ffffff" stroke="#141011" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M48 44Q39 60 40 67L46 68ZM56 44L59 68L64 67Q63 56 56 44ZM51 50L49 68H54Z" fill="#cbdce4"/>
+                <path d="M47 42Q52 44 57 42" stroke="#bb596b" stroke-width="2.5"/>
+                <path d="M41 65Q52 69 63 65" stroke="#d6a778" stroke-width="1.2"/>
+              </g>
             </g>
 
             <!-- Правая рука с мини-букетом невесты -->
@@ -1977,20 +2021,25 @@
             <circle class="walker-rest-hands" cx="59.2" cy="47.2" r="1.3" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
             <circle class="walker-rest-hands" cx="61.6" cy="47.8" r="1.3" fill="#ffffff" stroke="#141011" stroke-width="1.1"/>
 
-            <!-- Голова, причёска и диадема невесты -->
-            <circle cx="52" cy="22" r="7" fill="#ffffff" stroke="#141011" stroke-width="2.4"/>
-            <path d="M45.2 21 C45.2 15.8, 48.2 13.8, 52 13.8 C55.8 13.8, 58.8 15.8, 58.8 21 C57 18.4, 54.6 17.6, 52 17.6 C49.4 17.6, 47 18.4, 45.2 21 Z" fill="#141011"/>
-            <circle cx="52" cy="12.6" r="2.4" fill="#141011"/>
-            <path d="M49.2 14.4 C50.8 13.6, 53.2 13.6, 54.8 14.4" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-            <circle cx="49.7" cy="22.4" r="1.15" fill="#141011"/>
-            <circle cx="54.3" cy="22.4" r="1.15" fill="#141011"/>
-            <path d="M50.3 25.1 C51.2 26.1, 52.8 26.1, 53.7 25.1" stroke="#141011" stroke-width="1.65" stroke-linecap="round"/>
+            <g class="bride-head">
+              <circle class="bride-bun" cx="55" cy="11" r="6.3" fill="#c45a23" stroke="#271c22" stroke-width="1.7"/>
+              <circle cx="52" cy="21.5" r="9" fill="#ffdfc7" stroke="#271c22" stroke-width="2"/>
+              <path d="M43 25Q39 11 52 11Q64 11 61 25Q58 19 51 16Q49 20 44 21Z" fill="#c45a23"/>
+              <g transform="translate(51 22)" stroke="#24191d" stroke-width="1.8" stroke-linecap="round">
+                <path class="eyes" d="M-3 0v1M3 0v1"/>
+                <path class="smile" d="M-2 4q2 1.8 4 0"/>
+              </g>
+              <path d="M46 25h1m9 0h1" stroke="#e9928e" stroke-linecap="round" stroke-width="2"/>
+              <path d="M45 14Q51 9 59 14" stroke="#fff4da" stroke-width="2"/>
+              <circle cx="58" cy="13" r="2.7" fill="#c2566b"/><circle cx="61" cy="15" r="1.9" fill="#f9c2ad"/>
+              <circle cx="61" cy="26" r="1.7" fill="#ffde94"/>
+            </g>
           </g>
 
           <!-- Сцепленные руки по центру -->
           <circle class="walker-rest-hands" cx="37.9" cy="44.4" r="2.4" fill="#ffffff" stroke="#141011" stroke-width="1.5"/>
         </svg>
-      </span>
+      </button>
     </div>
 
     <!-- ==========================================
@@ -2662,7 +2711,9 @@
           aria-labelledby="rsvpFormHeading">
           <div id="rsvpSavedNotice" class="rsvp-saved-notice" role="status" aria-live="polite" hidden></div>
 
-          <span id="rsvpStepLabel" class="visually-hidden">Шаг 1 из 4</span>
+          <div class="guest-guide">
+            <span id="rsvpStepLabel">Шаг 1 из 4</span>
+          </div>
 
           <div class="rsvp-step" data-rsvp-step="1">
           <!-- ФИО -->
@@ -2937,6 +2988,10 @@
           style="font-size: 1.8rem; padding: 10px 22px;">ОТВЕТ ОТПРАВЛЕН!</span>
       </span>
     </h2>
+    <div id="guestFarewell" class="guest-farewell" hidden>
+      <span>До встречи!</span>
+      <canvas aria-hidden="true"></canvas>
+    </div>
     <p id="successModalDesc"
       style="font-size: 1.05rem; margin: 18px 0 20px; line-height: 1.6; color: var(--ink-soft); font-weight: 500;">
       Ваш ответ успешно доставлен Сергею и Юлии! Спасибо, мы с нетерпением ждём встречи с вами.
@@ -2984,8 +3039,9 @@
     </div>
   </dialog>
 
-  <script src="timing-scenes.js?v=16"></script>
-  <script src="venue-route.js?v=2"></script>
+  <script src="invitation-effects.js?v=5"></script>
+  <script src="timing-scenes.js?v=24"></script>
+  <script src="venue-route.js?v=11"></script>
   <script>
     // ==========================================
     // 2. УМНАЯ ЛОГИКА RSVP И ОТПРАВКА АНКЕТЫ (GOOGLE SHEETS)
@@ -3427,7 +3483,10 @@
       showRsvpSavedNotice(isSuccess, savedLocally);
       submitBtn.disabled = false;
       if (rsvpModal && typeof rsvpModal.showModal === 'function') {
+        const farewell = document.getElementById('guestFarewell');
+        farewell.hidden = !isSuccess || attendanceVal !== 'yes';
         if (!rsvpModal.open) rsvpModal.showModal();
+        if (!farewell.hidden) farewell.dispatchEvent(new Event('celebrate'));
       }
     });
 
@@ -4455,6 +4514,7 @@
         }
         if (currentStep === 1 && isDeclining()) showStep(4);
         else showStep(currentStep + 1);
+        form.dispatchEvent(new Event('rsvp-advanced'));
       });
 
       showStep(1);
@@ -4482,8 +4542,8 @@
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/confetti.browser.js" defer></script>
   <script src="envelope.js" defer></script>
-  <script src="layout-defaults.js?v=20261201a" defer></script>
-  <script src="layout-editor.js?v=20261207d" defer></script>
+  <script src="layout-defaults.js?v=20261221h" defer></script>
+  <script src="layout-editor.js?v=20261221h" defer></script>
 </body>
 
 </html>

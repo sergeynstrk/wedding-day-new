@@ -1628,31 +1628,25 @@ body {
     translate 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
-/* Живой бумажный стол: мягкое покачивание гирлянды с голубями и дыхание стикера пары */
-@keyframes garlandSway {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-  }
-
-  25% {
-    transform: translate3d(0, -2.5px, 0) rotate(0.55deg);
-  }
-
-  50% {
-    transform: translate3d(0, -4.5px, 0) rotate(0deg);
-  }
-
-  75% {
-    transform: translate3d(0, -2px, 0) rotate(-0.55deg);
-  }
+/* Точки крепления крыльев в системе координат исходного рисунка. */
+@keyframes doveNearStroke {
+  from { transform: rotate(0deg) scale(1, 1); }
+  to { transform: rotate(-18deg) scale(.87, .88); }
 }
-
-html.envelope-revealing .hero-garland-img,
-html:not(.envelope-active) .hero-garland-img {
-  transform-origin: 50% 10%;
-  animation: garlandSway 8s ease-in-out infinite;
+@keyframes doveFarStroke {
+  from { transform: rotate(0deg) scale(1, 1); }
+  to { transform: rotate(13deg) scale(1, .87); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dove-wing {
+    transform-box: view-box;
+    /* Одна непрерывная дуга в каждую сторону, без остановки при подъёме. */
+    animation: var(--stroke) 1.16s cubic-bezier(.37, 0, .63, 1) infinite alternate;
+  }
+  .dove-near { --stroke: doveNearStroke; transform-origin: 82px 161px; }
+  .dove-far { --stroke: doveFarStroke; transform-origin: 119px 130px; }
+  .dove-right { animation-delay: -.46s; animation-duration: 1.23s; }
+  html.envelope-active:not(.envelope-revealing) .dove-wing { animation-play-state: paused; }
 }
 
 /* Каскадное появление обложки после открытия конверта */
@@ -1764,12 +1758,6 @@ html.envelope-active:not(.envelope-revealing) .hero-details {
     translate: none !important;
     scale: none !important;
     transition: none !important;
-  }
-
-  html.envelope-revealing .hero-garland-img,
-  html:not(.envelope-active) .hero-garland-img {
-    animation: none !important;
-    transform: none !important;
   }
 
   .countdown-card.is-ticking .countdown-num {
@@ -2782,7 +2770,7 @@ html.layout-editing .floating-nav {
 
 .hero-section {
   margin-top: max(0px, calc((100svh - 810px) / 2));
-  margin-bottom: clamp(88px, 9vw, 128px);
+  margin-bottom: clamp(76px, 7.5vw, 108px);
 }
 
 .venue-card-frame,
@@ -2790,7 +2778,7 @@ html.layout-editing .floating-nav {
 .timing-section,
 .details-faq-section,
 .magazine-canvas>.decorated-section {
-  margin-block: clamp(92px, 9.5vw, 132px);
+  margin-block: clamp(76px, 7.5vw, 108px);
 }
 
 .decorated-section>.dresscode-section,
@@ -2934,7 +2922,7 @@ html.layout-editing .floating-nav {
   }
 
   .hero-garland-title {
-    max-width: 1060px;
+    max-width: min(1060px, 98svh);
     margin: 0 auto 2px;
   }
 
@@ -2950,7 +2938,7 @@ html.layout-editing .floating-nav {
   }
 
   .hero-section>.couple-photo-frame .couple-photo-inner img {
-    height: clamp(348px, 38.4svh, 444px) !important;
+    height: clamp(212px, 30svh, 364px) !important;
     max-height: none;
     object-fit: contain !important;
   }
@@ -3027,8 +3015,8 @@ html.layout-editing .floating-nav {
   .story-photos-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     max-width: 1160px;
-    gap: 30px;
-    margin-top: 56px;
+    gap: 24px;
+    margin-top: 40px;
     padding-inline: 0;
   }
 
@@ -3110,7 +3098,7 @@ html.layout-editing .floating-nav {
   }
 
   .story-tickets {
-    gap: 20px;
+    gap: 24px;
     align-items: stretch;
   }
 
@@ -3121,36 +3109,17 @@ html.layout-editing .floating-nav {
 
   .story-ticket,
   .faq-scrap-card {
-    padding: 26px 24px 28px;
+    padding: 22px clamp(16px, 1.55vw, 22px) 24px;
   }
 
-  .story-tilt-1 {
-    transform: rotate(-3.4deg) translateY(10px);
+  .story-ticket-badge {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
   }
 
-  .story-tilt-2 {
-    transform: rotate(2.7deg) translateY(-16px);
-  }
-
-  .story-tilt-3 {
-    transform: rotate(-2.8deg) translateY(18px);
-  }
-
-  .story-tilt-4 {
-    transform: rotate(2.4deg) translateY(-8px);
-  }
-
-  .faq-tilt-1 {
-    transform: rotate(3.1deg) translateY(-12px);
-  }
-
-  .faq-tilt-2 {
-    transform: rotate(-3.5deg) translateY(18px);
-  }
-
-  .faq-tilt-3 {
-    transform: rotate(2.4deg) translateY(-8px);
-  }
+  .story-ticket-top { min-height: 48px; }
+  .details-faq-grid { align-items: stretch; }
 
   .story-ticket-title,
   .faq-scrap-title {
@@ -3898,13 +3867,6 @@ dialog.rsvp-dialog::backdrop {
    ======================================================== */
 :root {
   --cut-paper-grain: none !important;
-}
-
-/* Отключаем постоянное субпиксельное покачивание главного заголовка-гирлянды */
-html.envelope-revealing .hero-garland-img,
-html:not(.envelope-active) .hero-garland-img {
-  animation: none !important;
-  transform: none !important;
 }
 
 /* Убираем мутную sepia/saturate дымку с иллюстраций усадьбы и тайминга */
@@ -5373,29 +5335,14 @@ dialog.dress-lightbox::backdrop {
   overflow: visible;
 }
 
-.mobile-route-trail {
-  display: inline;
+.tire-trail, .foot-trail {
+  fill: #f1ece4;
+  fill-opacity: .46;
 }
 
-.tire-trail {
-  fill: var(--tire-color, #f1ece4);
-  fill-opacity: var(--tire-opacity, 0.46);
-}
-
-.tire-on-paper {
-  --tire-color: #422a25;
-  --tire-opacity: 0.58;
-}
-
-.foot-trail {
-  fill: var(--foot-color, #f1ece4);
-  fill-opacity: var(--foot-opacity, 0.28);
-}
-
-.foot-on-paper {
-  --foot-color: #422a25;
-  --foot-opacity: 0.45;
-}
+.foot-trail { fill-opacity: .28; }
+.tire-trail .on-paper { fill: #422a25; fill-opacity: .58; }
+.foot-trail .on-paper { fill: #422a25; fill-opacity: .45; }
 
 .timing-finale-short {
   display: none;
@@ -5413,29 +5360,7 @@ dialog.dress-lightbox::backdrop {
     stroke: none;
   }
 
-  .mobile-route-trail {
-    display: inline;
-  }
-
-  .tire-trail {
-    fill: var(--tire-color, #f1ece4);
-    fill-opacity: var(--tire-opacity, 0.46);
-  }
-
-  .tire-on-paper {
-    --tire-color: #422a25;
-    --tire-opacity: 0.58;
-  }
-
-  .foot-trail {
-    fill: var(--foot-color, #f1ece4);
-    fill-opacity: var(--foot-opacity, 0.28);
-  }
-
-  .foot-on-paper {
-    --foot-color: #422a25;
-    --foot-opacity: 0.4;
-  }
+  .foot-trail .on-paper { fill-opacity: .4; }
 }
 
 /* Прогулка жениха и невесты от припаркованной машинки к таймингу и вниз по волне */
@@ -6528,7 +6453,7 @@ p,
     display: flex !important;
     flex-wrap: nowrap !important;
     gap: 14px !important;
-    margin: 22px -16px 0 !important;
+    margin: 0 -16px !important;
     padding-inline: calc((100dvw - var(--story-slide-w)) / 2) !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
@@ -6702,7 +6627,7 @@ p,
 
   /* Общие мобильные значения и финальные уточнения компонентов. */
   :root {
-    --mobile-section-gap: 48px;
+    --mobile-section-gap: clamp(44px, 12vw, 64px);
     --mobile-control-height: 44px;
     --mobile-copy-size: 0.9rem;
   }
@@ -7415,8 +7340,10 @@ p,
 .wedding-couple-journey .wedding-couple-walker {
   --walker-width: 92px;
   --walker-height: 100px;
-  width: calc(var(--walker-width) * var(--walker-scale, 1));
-  height: calc(var(--walker-height) * var(--walker-scale, 1));
+  width: var(--walker-width);
+  height: var(--walker-height);
+  transform-origin: 50% 90%;
+  contain: layout style;
 }
 
 .wedding-couple-journey .wedding-couple-walker svg {
@@ -7441,7 +7368,11 @@ p,
   }
 
   .venue-location-main .venue-heading,
-  .venue-location-main .venue-location-kicker {
+  .venue-location-main .venue-location-kicker,
+  .venue-location-main .venue-address-card,
+  .venue-location-main .venue-location-desc,
+  .venue-location-main .venue-location-note,
+  .venue-location-main .venue-location-actions {
     width: calc(100% - var(--car-lane));
     margin-inline: 0 auto !important;
   }
@@ -7456,7 +7387,7 @@ p,
 @media (min-width: 781px) {
   .timing-scenes-ready .ll-timeline {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(74px, 8vw, 116px);
+    row-gap: clamp(58px, 5.5vw, 84px);
     max-width: 1060px;
     padding: 46px 0 56px;
   }
@@ -7563,7 +7494,7 @@ p,
 @media (max-width: 780px) {
   .timing-scenes-ready .ll-timeline {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: clamp(116px, 30vw, 150px) !important;
+    gap: clamp(76px, 22vw, 116px) !important;
     padding-block: 26px 50px !important;
   }
 
@@ -7744,4 +7675,263 @@ p,
   .timing-replay {
     display: none;
   }
+}
+
+/* Область нажатия движется вместе с рисунком. Прокрутку обрабатывает браузер. */
+button.venue-route-car,
+button.wedding-couple-walker {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.venue-route-car[hidden],
+button.wedding-couple-walker[hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  button.venue-route-car,
+  button.wedding-couple-walker:not(.has-left) {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  button.venue-route-car:focus-visible,
+  button.wedding-couple-walker:focus-visible {
+    outline: 2px dashed #f4cc87;
+    outline-offset: 2px;
+  }
+}
+
+button.venue-route-car svg,
+button.wedding-couple-walker svg { pointer-events: none; }
+
+.venue-photo-wrapper.venue-illustration { position: relative; }
+.venue-life {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  fill: #ffd38b;
+}
+.venue-life .window-light { opacity: 0; }
+@keyframes quietBreath {
+  0%, 100% { translate: 0 0; }
+  44% { translate: 0 -.8px; }
+}
+@keyframes quietBlink {
+  0%, 44%, 48%, 100% { scale: 1 1; }
+  46% { scale: 1 .09; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-resting .groom-head, .is-resting .bride-head { animation: quietBreath 3.6s ease-in-out infinite; }
+  .is-resting .bride-head { animation-duration: 3.1s; animation-delay: -.8s; }
+  .is-resting .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: quietBlink 3.9s linear infinite;
+  }
+  .is-resting .bride-head .eyes { animation-duration: 3.3s; animation-delay: -.5s; }
+}
+.guest-guide, .guest-farewell {
+  text-align: center;
+  position: relative;
+  pointer-events: none;
+}
+.guest-guide { margin: 0 auto 14px; }
+.guest-guide svg, .guest-farewell svg {
+  display: block;
+  width: 88px;
+  margin: 0 auto -5px;
+  overflow: hidden;
+}
+.guest-guide span, .guest-farewell span {
+  display: inline-block;
+  position: relative;
+  background: #721c31;
+  color: #fff6e6;
+  padding: 4px 18px;
+  transform: rotate(-2deg);
+  clip-path: polygon(1% 4%, 53% 0, 100% 5%, 98% 96%, 46% 100%, 0 94%);
+  font: 600 15px/1.3 sans-serif;
+}
+.guest-farewell { margin-top: 14px; }
+.guest-farewell svg { width: 112px; }
+.guest-farewell span { font: italic bold 22px/1.2 Georgia, serif; }
+.guest-farewell canvas { position: absolute; inset: -26px 0 auto; width: 100%; height: 150px; }
+@keyframes peekOverCard {
+  0% { transform: translateY(27px); }
+  55% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+@keyframes straightenCard {
+  0% { transform: rotate(8deg) translateY(7px); }
+  68% { transform: rotate(-5deg); }
+  100% { transform: rotate(-2deg); }
+}
+@keyframes coupleCheer {
+  0%, 100% { transform: translateY(0); }
+  18% { transform: translateY(1.5px); }
+  46% { transform: translateY(-3px); }
+  78% { transform: translateY(.6px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-near .window-light {
+    opacity: .87;
+    transition: opacity .48s ease-out var(--delay);
+  }
+  .guest-guide .eyes { transition: transform .22s ease-in-out; }
+  .guest-guide[data-response="look"] .eyes { transform: translateY(1.6px); }
+  .guest-guide[data-response="joy"] .couple-groom,
+  .guest-guide[data-response="joy"] .couple-bride { animation: coupleCheer .72s ease-in-out; }
+  .guest-guide[data-response="joy"] .couple-bride { animation-delay: .12s; }
+  .guest-guide[data-response="joy"] span { animation: straightenCard .65s ease-out; }
+  .rsvp-dialog[open] .guest-farewell svg { animation: peekOverCard .6s ease-out both; }
+  .rsvp-dialog[open] .guest-farewell span { animation: straightenCard .8s ease-out both; }
+}
+
+button.wedding-couple-walker[data-action="board"] { pointer-events: none; }
+
+.guest-hand {
+  position: absolute;
+  left: calc(50% - 30px);
+  top: 40px;
+  background: #ffdfc7;
+  border: 1.5px solid #271c22;
+  border-radius: 50%;
+  width: 10px;
+  height: 9px;
+}
+.guest-hand-right { left: calc(50% + 20px); top: 38px; }
+.guest-farewell .guest-hand { top: 52px; left: calc(50% - 37px); }
+.guest-farewell .guest-hand-right { top: 50px; left: calc(50% + 28px); }
+@keyframes peekFromBehind {
+  0% { transform: translateY(25px); clip-path: inset(0 0 25px); }
+  65% { transform: translateY(-2px); clip-path: inset(0); }
+  100% { transform: translateY(0); clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guest-guide.is-peeking:not([data-response]) svg { animation: peekFromBehind .65s ease-out; }
+  .guest-guide.is-peeking:not([data-response]) span { animation: straightenCard .68s ease-out; }
+}
+
+/* Общие правила для подписей на бумажных полосках. */
+.venue-heading, .venue-kicker-badge, .story-ticket-title, .faq-scrap-title,
+.hero-invitation-note, .venue-location-desc, .guest-chat-text, .cute-scribble {
+  text-wrap: balance;
+}
+
+.story-ticket-text, .faq-scrap-text, .dress-note-box {
+  text-wrap: pretty;
+}
+
+@media (max-width: 780px) {
+  .magazine-canvas > .decorated-section {
+    margin-block: var(--mobile-section-gap);
+  }
+
+  .venue-kicker-badge {
+    font-size: clamp(.8125rem, 3.55vw, 1rem) !important;
+    letter-spacing: .025em;
+    padding-inline: 10px !important;
+  }
+
+  .timing-header-box {
+    padding-right: 54px !important;
+  }
+
+  .story-carousel-slide .story-ticket-text {
+    font-size: clamp(.9rem, 3.8vw, 1rem) !important;
+    line-height: 1.5 !important;
+  }
+
+  .faq-scrap-card, .guest-chat-card, .rsvp-section {
+    padding-inline: clamp(16px, 4.6vw, 28px) !important;
+  }
+}
+
+@media (min-width: 781px) {
+  .story-photos-grid .photo-slot-card:nth-child(odd) { transform: rotate(-1.6deg); }
+  .story-photos-grid .photo-slot-card:nth-child(even) { transform: rotate(1.6deg); }
+  .story-ticket-num { font-size: .78rem; }
+  .story-ticket-text, .faq-scrap-text, .guest-chat-text {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .guest-chat-section, .countdown-section { max-width: 840px; margin-inline: auto; }
+  .guest-chat-text { max-width: 54ch; }
+  .timing-header-box > div:nth-child(2) .clip-body { font-size: clamp(28px, 3.6vw, 44px) !important; }
+
+  /* Декор остаётся у края своей секции при изменении высоты текста и анкеты. */
+  .magazine-canvas .decor-object[data-placement] {
+    position: absolute;
+    inset: var(--placement) !important;
+    width: var(--size, clamp(88px, 12vw, 160px)) !important;
+    height: var(--size, clamp(88px, 12vw, 160px)) !important;
+    object-fit: contain;
+    transform: none;
+    margin: 0;
+  }
+  [data-placement="hearts"] { --placement: auto auto 19% 3%; }
+  [data-placement="flowers"] { --placement: auto 3% 28% auto; }
+  [data-placement="cat"] { --placement: 4px 6% auto auto; }
+  [data-placement="strip"] { --placement: auto auto -92px 4%; --size: clamp(80px, 9vw, 120px); }
+  #venue [data-placement="strip"] { --placement: auto 4% -2% auto; }
+  [data-placement="rings"] { --placement: 0 auto auto 0; --size: clamp(76px, 9vw, 128px); }
+  [data-placement="lace-left"] { --placement: -16px auto auto -14px; }
+  [data-placement="lace-right"] { --placement: -16px -14px auto auto; }
+  [data-placement="corner"] { --placement: -32px auto auto -32px; }
+  [data-placement="bow"] { --placement: -42px -24px auto auto; }
+  [data-placement="chat-left"] { --placement: -24px auto auto -24px; --size: 86px; }
+  [data-placement="chat-right"] { --placement: auto -24px -24px auto; --size: 86px; }
+  [data-placement="top-right"] { --placement: 0 8% auto auto; }
+  [data-placement="bottom-left"] { --placement: auto auto 16% 8%; }
+  [data-placement="bottom-right"] { --placement: auto 8% 16% auto; }
+}
+
+/* Два рассказа в ряду, под каждым его фотография. */
+@media (781px <= width < 1200px) {
+  .magazine-canvas { padding-inline: 5vw; }
+  .story-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    max-width: 840px;
+  }
+  .story-header { grid-column: 1 / -1; margin-bottom: 0; }
+  .story-tickets, .story-photos-grid { display: contents; }
+  .story-ticket { min-height: 0; }
+  .story-ticket:nth-child(n+3) { order: 2; }
+  .story-photos-grid .photo-slot-card { order: 1; }
+  .story-photos-grid .photo-slot-card:nth-child(n+3) { order: 3; }
+  .details-faq-grid { gap: 18px; }
+  .dresscode-section, .rsvp-section { padding-inline: 28px; }
+}
+
+@media (max-width: 365px) {
+  .rsvp-step-actions { gap: 6px; }
+  .rsvp-step-btn { padding-inline: 10px; white-space: nowrap; }
+}
+
+@media (min-width: 781px) {
+  /* Свободные поля для поворотов машины с обеих сторон усадеб. */
+  .venue-location-block .venue-photo-wrapper.venue-illustration {
+    max-width: min(780px, calc(100vw - 336px));
+  }
+}
+
+@media (540px <= width <= 780px) {
+  .venue-locations-stack, .timing-section, .details-faq-section,
+  .magazine-canvas > .decorated-section, .countdown-section {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .venue-locations-stack { width: 100%; }
+  .venue-location-block .venue-photo-wrapper.venue-illustration { max-width: none; }
 }

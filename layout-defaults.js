@@ -4,8 +4,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
   "layouts": {
     "desktop": {
       "decoration-01": {
-        "x": 1220,
-        "y": 2135,
+        "anchor": "#venue",
+        "placement": "rings",
+        "x": 0,
+        "y": 0,
         "scale": 0.88,
         "rotation": 0,
         "flipX": false,
@@ -22,8 +24,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-03": {
-        "x": 218,
-        "y": 317,
+        "anchor": ".hero-section",
+        "placement": "hearts",
+        "x": 0,
+        "y": 0,
         "scale": 1.2,
         "rotation": 29,
         "flipX": false,
@@ -40,8 +44,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-05": {
-        "x": 1214,
-        "y": -2265,
+        "anchor": ".hero-section",
+        "placement": "flowers",
+        "x": 0,
+        "y": 0,
         "scale": 0.82,
         "rotation": 8,
         "flipX": true,
@@ -58,8 +64,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-11": {
-        "x": 226,
-        "y": -211,
+        "anchor": "#dresscode",
+        "placement": "lace-left",
+        "x": 0,
+        "y": 0,
         "scale": 1.15,
         "rotation": 3,
         "flipX": false,
@@ -67,8 +75,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": false
       },
       "decoration-12": {
-        "x": 1152,
-        "y": -215,
+        "anchor": "#dresscode",
+        "placement": "lace-right",
+        "x": 0,
+        "y": 0,
         "scale": 1.1,
         "rotation": 3,
         "flipX": true,
@@ -85,8 +95,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-14": {
-        "x": -338,
-        "y": 1429,
+        "anchor": "#rsvp",
+        "placement": "bow",
+        "x": 0,
+        "y": 0,
         "scale": 0.78,
         "rotation": 8,
         "flipX": false,
@@ -103,8 +115,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-16": {
-        "x": -789,
-        "y": -8103,
+        "anchor": "#story",
+        "placement": "cat",
+        "x": 0,
+        "y": 0,
         "scale": 0.8,
         "rotation": 30,
         "flipX": false,
@@ -148,8 +162,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-23": {
-        "x": 412,
-        "y": 8042,
+        "anchor": "#rsvp",
+        "placement": "corner",
+        "x": 0,
+        "y": 0,
         "scale": 0.65,
         "rotation": 3,
         "flipX": false,
@@ -157,8 +173,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": false
       },
       "decoration-24": {
-        "x": -561,
-        "y": 811,
+        "anchor": "#story",
+        "placement": "strip",
+        "x": 0,
+        "y": 0,
         "scale": 1.2,
         "rotation": -8,
         "flipX": false,
@@ -175,8 +193,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-26": {
-        "x": -1007,
-        "y": 338,
+        "anchor": "#guestChat",
+        "placement": "chat-left",
+        "x": 0,
+        "y": 0,
         "scale": 1.65,
         "rotation": 88,
         "flipX": false,
@@ -193,8 +213,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "custom-01": {
-        "x": 133,
-        "y": 2717,
+        "anchor": "#venue",
+        "placement": "strip",
+        "x": 0,
+        "y": 0,
         "scale": 1.5,
         "rotation": -4,
         "flipX": false,
@@ -226,8 +248,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевная лента #4"
       },
       "custom-04": {
-        "x": 875,
-        "y": 9820,
+        "anchor": ".farewell-footer",
+        "placement": "top-right",
+        "x": 0,
+        "y": 0,
         "scale": 0.75,
         "rotation": -1,
         "flipX": true,
@@ -237,8 +261,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевной уголок с розами #2"
       },
       "custom-05": {
-        "x": 255,
-        "y": 10065,
+        "anchor": ".farewell-footer",
+        "placement": "bottom-left",
+        "x": 0,
+        "y": 0,
         "scale": 0.75,
         "rotation": -180,
         "flipX": true,
@@ -248,8 +274,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевной уголок с розами #3"
       },
       "custom-06": {
-        "x": 879,
-        "y": 10054,
+        "anchor": ".farewell-footer",
+        "placement": "bottom-right",
+        "x": 0,
+        "y": 0,
         "scale": 0.75,
         "rotation": -180,
         "flipX": false,
@@ -259,8 +287,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевной уголок с розами #4"
       },
       "custom-07": {
-        "x": 889,
-        "y": 9551,
+        "anchor": "#guestChat",
+        "placement": "chat-right",
+        "x": 0,
+        "y": 0,
         "scale": 1.65,
         "rotation": 91,
         "flipX": true,
