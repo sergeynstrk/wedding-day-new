@@ -7647,16 +7647,20 @@ p,
   -webkit-tap-highlight-color: transparent;
 }
 
-.timing-replay span {
-  display: grid;
-  place-items: center;
-  width: 25px;
-  height: 25px;
-  border: 1px solid currentColor;
+.timing-replay svg {
+  color: #791c34;
+  background: #f7ead9 var(--cut-paper-grain) center / 160px;
   border-radius: 50%;
-  background: #731c31;
-  font: 600 18px/1 system-ui, sans-serif;
+  box-shadow: inset 0 0 0 1px #fff7e8, 0 2px 4px #31071266;
+  pointer-events: none;
+  transition: transform .18s ease;
 }
+
+@media (hover: hover) {
+  .timing-replay:hover svg { transform: scale(1.08) rotate(12deg); }
+}
+
+.timing-replay:active svg { transform: scale(.92); }
 
 .timing-replay:disabled {
   visibility: hidden;

@@ -337,7 +337,12 @@
         button.type = "button";
         button.className = "timing-replay";
         button.disabled = true;
-        button.innerHTML = '<span aria-hidden="true">↻</span>';
+        button.innerHTML = `
+          <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32">
+            <path d="M24.5 11a9.5 9.5 0 1 0 .8 7M24.5 5.5V11H19"
+              fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path fill="currentColor" d="M16 20.5C14.8 19.3 11.6 17.4 11.6 15a2.4 2.4 0 0 1 4.4-1.3 2.4 2.4 0 0 1 4.4 1.3c0 2.4-3.2 4.3-4.4 5.5Z"/>
+          </svg>`;
         button.setAttribute("aria-label", `Повторить сцену: ${title?.innerText || index + 1}`);
         button.addEventListener("click", () => {
           const rect = item.getBoundingClientRect();
