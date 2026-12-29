@@ -28,6 +28,30 @@ async function scrollToSection(page, selector) {
   });
 }
 
+test('cover dance respects reduced motion and pauses off screen', async t => {
+  const page = await openPage(t, { reducedMotion: 'reduce' });
+  await page.goto(baseUrl + '/#invitation');
+  const sticker = page.locator('.couple-photo-inner img');
+  const dance = page.locator('.couple-photo-inner canvas');
+  await sticker.evaluate(img => img.decode());
+  assert.equal(await dance.count(), 0);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await dance.waitFor();
+  const moving = await dance.evaluate(async canvas => {
+    const before = canvas.toDataURL();
+    await new Promise(resolve => setTimeout(resolve, 180));
+    return before !== canvas.toDataURL();
+  });
+  assert.ok(moving);
+  await scrollToSection(page, '#rsvp');
+  await dance.waitFor({ state: 'detached' });
+  await scrollToSection(page, '#invitation');
+  await dance.waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await dance.waitFor({ state: 'detached' });
+  assert.equal(await sticker.evaluate(img => getComputedStyle(img).opacity), '1');
+});
+
 test('mobile route idles near RSVP and moves again after scrolling back', async t => {
   const page = await openPage(t, devices['iPhone 13']);
   const errors = [];
