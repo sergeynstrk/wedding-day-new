@@ -82,7 +82,7 @@
     visible = true;
     opening = false;
     seal.disabled = false;
-    hint.textContent = 'Нажмите на печать — внутри приглашение';
+    hint.textContent = 'Нажмите на печать';
     overlay.classList.remove('envelope-keyboard');
     overlay.hidden = false;
     overlay.removeAttribute('aria-busy');

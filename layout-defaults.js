@@ -4,10 +4,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
   "layouts": {
     "desktop": {
       "decoration-01": {
-        "anchor": "#venue",
+        "anchor": "#story .photo-slot-card:nth-of-type(4)",
         "placement": "rings",
-        "x": 1078,
-        "y": -532,
+        "x": 0,
+        "y": 0,
         "scale": 1.1,
         "rotation": 0,
         "flipX": false,
@@ -32,7 +32,7 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "rotation": -31,
         "flipX": false,
         "flipY": false,
-        "hidden": false
+        "hidden": true
       },
       "decoration-04": {
         "x": -312,
@@ -52,7 +52,7 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "rotation": 8,
         "flipX": true,
         "flipY": false,
-        "hidden": false
+        "hidden": true
       },
       "decoration-06": {
         "x": -1168,
@@ -97,8 +97,8 @@ window.WEDDING_LAYOUT_DEFAULTS = {
       "decoration-14": {
         "anchor": "#rsvp",
         "placement": "bow",
-        "x": 10,
-        "y": 13,
+        "x": -705,
+        "y": 11,
         "scale": 1.55,
         "rotation": -1,
         "flipX": false,
@@ -115,10 +115,10 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-16": {
-        "anchor": "#story",
+        "anchor": "#story .photo-slot-card:nth-of-type(2)",
         "placement": "cat",
-        "x": -495,
-        "y": 466,
+        "x": 0,
+        "y": 0,
         "scale": 0.5,
         "rotation": 30,
         "flipX": false,
@@ -162,11 +162,11 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-23": {
-        "anchor": "#rsvp",
+        "anchor": "#guestChat",
         "placement": "corner",
-        "x": -3,
-        "y": 763,
-        "scale": 1,
+        "x": 7,
+        "y": 12,
+        "scale": 1.35,
         "rotation": 3,
         "flipX": false,
         "flipY": false,
@@ -193,12 +193,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "decoration-26": {
-        "anchor": "#guestChat",
+        "anchor": "#rsvp",
         "placement": "chat-left",
-        "x": 46,
-        "y": -719,
-        "scale": 2.5,
-        "rotation": 88,
+        "x": 680,
+        "y": 37,
+        "scale": 2.3,
+        "rotation": 180,
         "flipX": false,
         "flipY": false,
         "hidden": false
@@ -213,15 +213,15 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "hidden": true
       },
       "custom-01": {
-        "anchor": "#venue",
+        "anchor": "#story .photo-slot-card:nth-of-type(1)",
         "placement": "strip",
-        "x": -364,
-        "y": -3054,
+        "x": 0,
+        "y": 0,
         "scale": 1.5,
         "rotation": -1,
         "flipX": false,
         "flipY": false,
-        "hidden": false,
+        "hidden": true,
         "src": "./assets/keepsakes/lace-strip.webp",
         "name": "Кружевная лента #2"
       },
@@ -248,11 +248,11 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевная лента #4"
       },
       "custom-04": {
-        "anchor": ".farewell-footer",
+        "anchor": "#guestChat",
         "placement": "top-right",
-        "x": -37,
-        "y": -713,
-        "scale": 1,
+        "x": -4,
+        "y": 2,
+        "scale": 1.3,
         "rotation": -1,
         "flipX": true,
         "flipY": false,
@@ -261,11 +261,11 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевной уголок с розами #2"
       },
       "custom-05": {
-        "anchor": ".farewell-footer",
+        "anchor": "#guestChat",
         "placement": "bottom-left",
-        "x": 34,
-        "y": -563,
-        "scale": 1,
+        "x": 5,
+        "y": -4,
+        "scale": 1.3,
         "rotation": -180,
         "flipX": true,
         "flipY": false,
@@ -274,11 +274,11 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевной уголок с розами #3"
       },
       "custom-06": {
-        "anchor": ".farewell-footer",
+        "anchor": "#guestChat",
         "placement": "bottom-right",
-        "x": -38,
-        "y": -574,
-        "scale": 1,
+        "x": -2,
+        "y": -10,
+        "scale": 1.3,
         "rotation": -180,
         "flipX": false,
         "flipY": false,
@@ -287,12 +287,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Кружевной уголок с розами #4"
       },
       "custom-07": {
-        "anchor": "#guestChat",
+        "anchor": "#rsvp",
         "placement": "chat-right",
-        "x": -39,
-        "y": -476,
-        "scale": 2.5,
-        "rotation": 91,
+        "x": -681,
+        "y": -38,
+        "scale": 2.3,
+        "rotation": -180,
         "flipX": true,
         "flipY": true,
         "hidden": false,
@@ -322,13 +322,13 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 2"
       },
       "custom-10": {
-        "x": 123,
-        "y": 2347,
+        "x": 125,
+        "y": 2326,
         "scale": 1.45,
         "rotation": 0,
         "flipX": false,
         "flipY": false,
-        "hidden": false,
+        "hidden": true,
         "src": "./assets/keepsakes/ruffle-lace-1.webp",
         "name": "Кружевная рюша 1"
       },
@@ -339,7 +339,7 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "rotation": 0,
         "flipX": false,
         "flipY": false,
-        "hidden": false,
+        "hidden": true,
         "src": "./assets/keepsakes/ruffle-lace-2.webp",
         "name": "Кружевная рюша 2"
       },
@@ -355,21 +355,25 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Россыпь бриллиантов"
       },
       "custom-13": {
-        "x": 975,
-        "y": 4730,
-        "scale": 0.9,
+        "anchor": "#timing .sm-timing__item.item-2",
+        "placement": "sparkle",
+        "x": 0,
+        "y": 0,
+        "scale": 1,
         "rotation": 0,
         "flipX": false,
         "flipY": false,
-        "hidden": false,
+        "hidden": true,
         "src": "./assets/keepsakes/diamonds.webp",
         "name": "Россыпь бриллиантов #2"
       },
       "custom-14": {
-        "x": 1082,
-        "y": 4783,
-        "scale": 1.35,
-        "rotation": -89,
+        "anchor": "#timing .sm-timing__item.item-2",
+        "placement": "ribbon-right",
+        "x": -3,
+        "y": 3,
+        "scale": 1.1,
+        "rotation": -90,
         "flipX": false,
         "flipY": false,
         "hidden": false,
@@ -388,10 +392,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 2 #2"
       },
       "custom-16": {
-        "x": 38,
-        "y": 5076,
-        "scale": 1.35,
-        "rotation": 91,
+        "anchor": "#timing .sm-timing__item.item-3",
+        "placement": "ribbon-left",
+        "x": 1,
+        "y": -1,
+        "scale": 1.05,
+        "rotation": 90,
         "flipX": false,
         "flipY": false,
         "hidden": false,
@@ -399,10 +405,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 1 #2"
       },
       "custom-17": {
-        "x": 1091,
-        "y": 5375,
-        "scale": 1.35,
-        "rotation": -89,
+        "anchor": "#timing .sm-timing__item.item-4",
+        "placement": "ribbon-right",
+        "x": 0,
+        "y": 0,
+        "scale": 1.1,
+        "rotation": -90,
         "flipX": false,
         "flipY": false,
         "hidden": false,
@@ -410,10 +418,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 1 #3"
       },
       "custom-18": {
-        "x": 39,
-        "y": 5669,
-        "scale": 1.4,
-        "rotation": 91,
+        "anchor": "#timing .sm-timing__item.item-5",
+        "placement": "ribbon-left",
+        "x": 0,
+        "y": 0,
+        "scale": 1.1,
+        "rotation": 90,
         "flipX": false,
         "flipY": false,
         "hidden": false,
@@ -421,10 +431,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 2 #3"
       },
       "custom-19": {
-        "x": 1089,
-        "y": 5965,
-        "scale": 1.4,
-        "rotation": -89,
+        "anchor": "#timing .sm-timing__item.item-6",
+        "placement": "ribbon-right",
+        "x": -6,
+        "y": -3,
+        "scale": 1.15,
+        "rotation": -90,
         "flipX": false,
         "flipY": false,
         "hidden": false,
@@ -432,10 +444,12 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 2 #4"
       },
       "custom-20": {
-        "x": 42,
-        "y": 4485,
-        "scale": 1.4,
-        "rotation": 91,
+        "anchor": "#timing .sm-timing__item.item-1",
+        "placement": "ribbon-left",
+        "x": 4,
+        "y": -2,
+        "scale": 1.1,
+        "rotation": 90,
         "flipX": false,
         "flipY": false,
         "hidden": false,
@@ -443,15 +457,48 @@ window.WEDDING_LAYOUT_DEFAULTS = {
         "name": "Бордовая атласная рюша 1 #4"
       },
       "custom-21": {
-        "x": 960,
-        "y": 8377,
-        "scale": 2.05,
-        "rotation": -1,
+        "x": 1148,
+        "y": 8244,
+        "scale": 1.15,
+        "rotation": -89,
         "flipX": false,
         "flipY": false,
-        "hidden": false,
+        "hidden": true,
         "src": "./assets/keepsakes/ruffle-organza-2.webp",
         "name": "Розовая рюша из органзы 2"
+      },
+      "custom-22": {
+        "x": 568,
+        "y": 8353,
+        "scale": 1.9,
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false,
+        "hidden": true,
+        "src": "./assets/keepsakes/ruffle-organza-1.webp",
+        "name": "Розовая рюша из органзы 1"
+      },
+      "custom-23": {
+        "x": 167,
+        "y": 8357,
+        "scale": 2.05,
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false,
+        "hidden": true,
+        "src": "./assets/keepsakes/ruffle-organza-2.webp",
+        "name": "Розовая рюша из органзы 2 #2"
+      },
+      "custom-24": {
+        "x": 1115,
+        "y": 8689,
+        "scale": 0.9,
+        "rotation": 0,
+        "flipX": false,
+        "flipY": false,
+        "hidden": true,
+        "src": "./assets/keepsakes/envelope.webp",
+        "name": "Конверт #2"
       }
     },
     "mobile": {

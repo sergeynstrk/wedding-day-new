@@ -100,7 +100,9 @@ test('RSVP reuses an unconfirmed request after reload and gives edited answers a
 
   async function send(expectedTitle) {
     await scrollToSection(page, '#rsvp');
+    assert.equal(await page.locator('#rsvpStepLabel').innerText(), 'Шаг 1 из 2');
     await page.locator('#rsvpNextBtn').click();
+    assert.equal(await page.locator('#rsvpStepLabel').innerText(), 'Шаг 2 из 2');
     await page.locator('#rsvpSubmitBtn').click();
     await page.getByText(expectedTitle, { exact: true }).waitFor();
     assert.equal(await page.locator('#guestFarewell').isVisible(), false);
@@ -283,7 +285,7 @@ test('invitation fits phone, tablet and desktop widths after images load', async
       return img.decode();
     }));
   });
-  for (const width of [320, 390, 768, 781, 800, 1024, 1199, 1200, 1440]) {
+  for (const width of [320, 375, 390, 768, 781, 800, 1024, 1199, 1200, 1440]) {
     await page.setViewportSize({ width, height: 860 });
     await scrollToSection(page, '#venue');
     await page.waitForFunction(() => document.querySelector('#venueRouteTrack').getTotalLength() > 0);
@@ -291,14 +293,31 @@ test('invitation fits phone, tablet and desktop widths after images load', async
     const metrics = await page.evaluate(() => {
       const ticket = document.querySelector('.story-ticket');
       const photo = document.querySelector('.photo-slot-card');
+      const address = document.querySelector('#venueAddressMuravyov').firstChild;
+      const house = document.createRange();
+      house.selectNodeContents(address);
+      house.setStart(address, address.textContent.lastIndexOf(',') + 2);
+      const copy = document.querySelectorAll(
+        '.story-ticket-text, .venue-address-text, .faq-scrap-text, .guest-chat-text, .dress-panel-lead, .choice-box'
+      );
       return {
         width: document.body.scrollWidth,
         copy: ticket.querySelector('.story-ticket-text').offsetWidth,
+        bodySize: Math.min(...Array.from(copy, el => parseFloat(getComputedStyle(el).fontSize))),
+        houseLines: house.getClientRects().length,
+        dressHeading: document.querySelector('#dresscode h2').offsetHeight,
+        clippedColors: Array.from(document.querySelectorAll('.swatch-name'))
+          .filter(el => el.scrollWidth > el.closest('.swatch-card').clientWidth)
+          .map(el => el.innerText),
         aligned: Math.abs(ticket.getBoundingClientRect().left - photo.getBoundingClientRect().left) < 20
       };
     });
     assert.equal(metrics.width, width, 'page width at ' + width);
     assert.ok(metrics.copy >= 180, 'readable story column at ' + width);
+    assert.ok(metrics.bodySize >= 16, 'readable body text at ' + width);
+    assert.equal(metrics.houseLines, 1, 'house number fits on one line at ' + width);
+    assert.ok(metrics.dressHeading > 0, 'visible dress code heading at ' + width);
+    assert.deepEqual(metrics.clippedColors, [], 'color names fit at ' + width);
     if (width > 780) assert.ok(metrics.aligned, 'photo below its story at ' + width);
   }
 });

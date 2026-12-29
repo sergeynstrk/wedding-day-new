@@ -67,7 +67,6 @@ html.fonts-loading .envelope-stage {
   align-items: center;
   justify-content: center;
 }
-.envelope-eyebrow { color: #e1ccd0; font: 400 11px/1.5 'Montserrat', sans-serif; margin-bottom: 14px; letter-spacing: .05em; text-wrap: balance; }
 .envelope-intro h2 { font-weight: 700; font-size: inherit; line-height: 1.2; white-space: nowrap; }
 .envelope-intro h2 > span {
   display: inline-block;
@@ -139,7 +138,7 @@ html.fonts-loading .envelope-stage {
 .letter-note { margin-top: 13px; color: #70414e; font: 700 clamp(17px, 2.4vw, 25px)/1.2 'Caveat', cursive; text-wrap: balance; }
 .letter-monogram-wrap { text-align: center; }
 .letter-date { display: inline-block; padding: 4px 10px 6px; background: #d0dee4; clip-path: var(--scissor-a); color: #4d343c; font: 600 18px/1.2 'Oswald', sans-serif; }
-.letter-location { margin-top: 6px; font: 400 10px/1.5 'Montserrat', sans-serif; }
+.letter-location { margin-top: 6px; font: 500 1rem/1.3 'Montserrat', sans-serif; }
 .envelope-front {
   z-index: 20;
   pointer-events: none;
@@ -235,7 +234,7 @@ html.fonts-loading .envelope-stage {
   filter: brightness(1.12) drop-shadow(0 3px 3px #41132145);
 }
 .envelope-caption { position: relative; z-index: 1; text-align: center; padding-top: 18px; min-height: 78px; }
-#envelopeOpenHint { color: #dbdfe2; font: 400 11px/1.6 'Montserrat', sans-serif; text-wrap: balance; }
+#envelopeOpenHint { color: #fff6ea; font: 500 1rem/1.5 'Montserrat', sans-serif; text-wrap: balance; }
 .envelope-signature { display: inline-block; margin-top: 10px; color: #c7dbe6; font: 700 26px/1.2 'Caveat', cursive; transform: rotate(-2deg); white-space: nowrap; }
 @media (hover: hover) {
   .wax-seal:not(:disabled):hover .wax-seal-image { transform: translateY(-2px) rotate(-3deg); filter: drop-shadow(0 5px 3px #41132145); }
@@ -252,27 +251,25 @@ html.fonts-loading .envelope-stage {
     white-space: normal;
   }
   .envelope-caption { min-height: 68px; }
-  .envelope-eyebrow { font-size: 12px; margin-bottom: 13px; }
   .envelope-intro h2 > span { font-size: 29px; }
   .envelope-intro h2 em { font-size: 38px; padding-left: 0; }
   .envelope-box { width: min(440px, calc(100vw - 46px), calc((100svh - 240px) * 1.5)); }
   .envelope-letter { padding: 11px 9px; inset: 8px 5%; }
-  .letter-top-label span { font-size: 12px; padding: 3px 8px 5px; }
+  .letter-top-label span { padding: 3px 8px 5px; }
   .letter-names { gap: 7px; }
-  .letter-note { margin-top: 9px; font-size: 18px; }
-  .letter-date { font-size: 14px; padding: 3px 8px 5px; }
-  .letter-location { font-size: 12px; margin-top: 4px; }
+  .letter-note { margin-top: 6px; font-size: 19px; }
+  .letter-date { font-size: 16px; padding: 3px 8px 5px; }
+  .letter-location { font-size: 15px; margin-top: 4px; }
   .envelope-address { bottom: 18px; left: 18px; font-size: 21px; }
   .envelope-postmark { width: 54px; height: 54px; right: 16px; bottom: 15px; font-size: 8.5px; }
   .envelope-postmark b { font-size: 16px; }
   .envelope-postmark small { font-size: 8.5px; }
   .wax-seal-image { width: 78px; }
-  #envelopeOpenHint { font-size: 12px; }
   .envelope-signature { font-size: 24px; }
 }
 @media (max-height: 560px) {
   .envelope-stage { padding-top: 52px; padding-bottom: 12px; }
-  .envelope-eyebrow, .envelope-signature { display: none; }
+  .envelope-signature { display: none; }
   .envelope-intro h2 > span { font-size: 24px; }
   .envelope-intro h2 em { font-size: 30px; }
   .envelope-box { width: min(400px, calc(100vw - 64px), calc((100svh - 190px) * 1.5)); }
@@ -295,7 +292,6 @@ html.fonts-loading .envelope-stage {
   .letter-name-second { font-size: 22px; }
   .letter-note { font-size: 17px; margin-top: 8px; }
   .letter-date { font-size: 14px; }
-  .letter-top-label span { font-size: 11px; }
 }
 
 .magazine-canvas:focus,

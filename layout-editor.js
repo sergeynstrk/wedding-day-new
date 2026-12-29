@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const STORAGE_KEY = 'wedding-decor-layout-v6';
+  const STORAGE_KEY = 'wedding-decor-layout-v9';
   const defaults = window.WEDDING_LAYOUT_DEFAULTS?.layouts || {};
   const editing = new URLSearchParams(location.search).get('edit') === '1';
   const canvas = document.querySelector('.magazine-canvas');
